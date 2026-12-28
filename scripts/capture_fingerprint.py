@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import queue
+import re
 import sys
 import threading
 import time
@@ -122,17 +123,91 @@ def capture_image(cancel: threading.Event, timeout: float = 20) -> np.ndarray:
         sdk.ZKFPM_Terminate()
 
 
-def save_capture(image: np.ndarray, member_id: str, purpose: str, finger: str) -> Path:
+FINGER_CODES = {
+    "右手食指": "right_index", "左手食指": "left_index",
+    "右手拇指": "right_thumb", "左手拇指": "left_thumb",
+    "右手中指": "right_middle", "左手中指": "left_middle",
+    "右手无名指": "right_ring", "左手无名指": "left_ring",
+    "右手小指": "right_little", "左手小指": "left_little",
+    "其他（见样本记录）": "other",
+}
+
+
+def capture_directory(member_id: str, purpose: str, batch_id: str | None = None,
+                      finger: str | None = None) -> Path:
+    if member_id not in {"001", "002", "003", "004", "005", "outside"}:
+        raise ValueError("请选择 001～005 或 outside。")
+    if purpose not in POSE_PLAN:
+        raise ValueError("采集用途无效。")
+    if batch_id is not None and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", batch_id):
+        raise ValueError("批次编号仅允许字母、数字、下划线和短横线。")
+    root = config.DATA_DIR / "captures"
+    member_root = (root / batch_id if batch_id else root) / member_id
+    if finger is None:
+        return member_root / purpose  # Legacy layout, read for safe organisation.
+    if finger not in FINGER_CODES:
+        raise ValueError("请选择明确的手指名称。")
+    return member_root / FINGER_CODES[finger] / purpose
+
+
+POSE_PLAN = {
+    "enrollment": ("正放", "抬起后正放", "平面轻微左转约 5°", "平面轻微右转约 5°", "抬起后正放"),
+    "development": ("正放", "平面左转约 10°", "平面右转约 10°"),
+    "evaluation": ("重新独立正放", "重新独立正放", "平面左转约 5～10°", "平面右转约 5～10°", "抬起后重新居中正放，不要求平移"),
+    "rotation_evaluation": ("平贴转约 45°", "平贴转约 90°", "反向平贴转约 90°", "平贴转约 180°"),
+}
+
+
+def organize_legacy_batch(batch_id: str) -> int:
+    """Copy labelled old images into finger folders, retaining every original.
+
+    Read only direct legacy-purpose folders. Already separated files cannot be
+    copied recursively or counted twice, and existing destinations are checked.
+    """
+    copied = 0
+    for member_id in ("001", "002", "003", "004", "005", "outside"):
+        for purpose in POSE_PLAN:
+            legacy = capture_directory(member_id, purpose, batch_id)
+            for sidecar in legacy.glob("*.json"):
+                try:
+                    metadata = json.loads(sidecar.read_text(encoding="utf-8"))
+                    if metadata.get("member_id") != member_id or metadata.get("purpose") != purpose:
+                        raise ValueError("原目录与记录中的成员或用途不一致")
+                    destination = capture_directory(member_id, purpose, batch_id, metadata["finger"])
+                    source = sidecar.with_suffix(".png")
+                    raw = source.read_bytes()
+                    destination.mkdir(parents=True, exist_ok=True)
+                    image_path = destination / source.name
+                    if image_path.exists():
+                        if image_path.read_bytes() != raw:
+                            raise ValueError("目标图片与原图存在同名冲突")
+                    else:
+                        with image_path.open("xb") as stream:
+                            stream.write(raw)
+                        copied += 1
+                    metadata["copied_from"] = source.relative_to(config.PROJECT_ROOT).as_posix()
+                    metadata["image_path"] = image_path.relative_to(config.PROJECT_ROOT).as_posix()
+                    new_sidecar = image_path.with_suffix(".json")
+                    if not new_sidecar.exists():
+                        with new_sidecar.open("x", encoding="utf-8") as stream:
+                            json.dump(metadata, stream, ensure_ascii=False, indent=2)
+                except (OSError, ValueError, KeyError) as error:
+                    raise CaptureError(f"旧样本归类未完成，原文件保留：{sidecar}；{error}") from error
+    return copied
+
+
+def save_capture(image: np.ndarray, member_id: str, purpose: str, finger: str,
+                 batch_id: str | None = None, planned_pose: str = "") -> Path:
     """Append a lossless raw image and its sample metadata under ignored data/."""
     if member_id not in {"001", "002", "003", "004", "005", "outside"}:
         raise ValueError("请选择 001～005 或 outside。")
-    if purpose not in {"enrollment", "development", "evaluation"}:
+    if purpose not in POSE_PLAN:
         raise ValueError("采集用途无效。")
     if not isinstance(image, np.ndarray) or image.dtype != np.uint8 or image.ndim != 2:
         raise ValueError("设备图像必须是 uint8 灰度图。")
     now = datetime.now(timezone.utc)
     sample_id = now.strftime("%Y%m%dT%H%M%S%fZ_") + uuid4().hex[:8]
-    directory = config.DATA_DIR / "captures" / member_id / purpose
+    directory = capture_directory(member_id, purpose, batch_id, finger)
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / f"{sample_id}.png"
     success, encoded = cv2.imencode(".png", image)
@@ -147,62 +222,90 @@ def save_capture(image: np.ndarray, member_id: str, purpose: str, finger: str) -
         "image_path": path.relative_to(config.PROJECT_ROOT).as_posix(),
         "width": int(image.shape[1]), "height": int(image.shape[0]),
         "source": "ZKFinger SDK 5 / raw grayscale", "preprocessed": False,
+        "batch_id": batch_id, "planned_pose": planned_pose,
     }
     with path.with_suffix(".json").open("x", encoding="utf-8") as stream:
         json.dump(metadata, stream, ensure_ascii=False, indent=2)
     return path.resolve()
 
 
-def main() -> None:
+def main(batch_id: str | None = None, initial_finger: str = "右手食指") -> None:
     import tkinter as tk
     from tkinter import ttk, messagebox
 
+    batch_id = batch_id or datetime.now(timezone.utc).strftime("batch_%Y%m%dT%H%M%SZ_") + uuid4().hex[:6]
+    batch_root = capture_directory("001", "enrollment", batch_id).parents[1]
+    organized = organize_legacy_batch(batch_id)
     root = tk.Tk()
     root.title("Live20R 指纹图片采集（本地）")
-    root.geometry("760x700")
-    root.minsize(700, 660)
+    height = min(780, root.winfo_screenheight() - 90)
+    root.geometry(f"800x{height}")
+    root.minsize(760, min(690, height))
     frame = ttk.Frame(root, padding=18)
     frame.pack(fill="both", expand=True)
     ttk.Label(frame, text="Live20R 指纹图片采集", font=("Microsoft YaHei", 17)).pack(anchor="w")
     ttk.Label(frame, text="每次按下“采集一张”后放好手指；保存后先抬起，再进行下一次独立采集。").pack(anchor="w", pady=8)
-    ttk.Label(frame, text="官方采集模式 v2 · 请先断开厂商 Demo，避免同时占用设备。").pack(anchor="w")
+    ttk.Label(frame, text="采集工具 v3 · 按手指分目录计数；请先断开厂商 Demo。").pack(anchor="w")
+    ttk.Label(frame, text=f"本轮批次：{batch_id}（旧图片保留，不计入本轮）").pack(anchor="w", pady=4)
     row = ttk.Frame(frame)
     row.pack(fill="x", pady=8)
-    member, purpose, finger = tk.StringVar(value="001"), tk.StringVar(value="登记"), tk.StringVar(value="右手食指")
+    member, purpose, finger = tk.StringVar(value="001"), tk.StringVar(value="登记"), tk.StringVar(value=initial_finger)
+    selectors = []
     ttk.Label(row, text="成员编号").pack(side="left")
-    ttk.Combobox(row, textvariable=member, values=("001", "002", "003", "004", "005", "outside"), state="readonly", width=9).pack(side="left", padx=8)
+    selectors.append(ttk.Combobox(row, textvariable=member, values=("001", "002", "003", "004", "005", "outside"), state="readonly", width=9))
+    selectors[-1].pack(side="left", padx=8)
     ttk.Label(row, text="用途").pack(side="left")
-    ttk.Combobox(row, textvariable=purpose, values=("登记", "调参", "最终测试"), state="readonly", width=10).pack(side="left", padx=8)
+    selectors.append(ttk.Combobox(row, textvariable=purpose, values=("登记", "调参", "最终测试", "旋转验证"), state="readonly", width=10))
+    selectors[-1].pack(side="left", padx=8)
     ttk.Label(row, text="手指").pack(side="left")
-    ttk.Combobox(row, textvariable=finger, values=("右手食指", "左手食指", "右手拇指", "左手拇指", "其他（见样本记录）"), state="readonly", width=18).pack(side="left", padx=8)
-    preview = tk.Label(frame, text="等待采集\n原始指纹预览", bg="#eeeeee", width=43, height=25)
-    preview.pack(pady=8)
-    status = tk.StringVar(value="设备已就绪时点击采集。建议每人：登记 5 次、调参 3 次、最终测试 5 次。")
+    selectors.append(ttk.Combobox(row, textvariable=finger, values=tuple(FINGER_CODES), state="readonly", width=18))
+    selectors[-1].pack(side="left", padx=8)
+    guide = tk.StringVar()
+    ttk.Label(frame, textvariable=guide, font=("Microsoft YaHei", 11), wraplength=740).pack(fill="x", pady=6)
+    preview = tk.Label(frame, text="等待采集\n指纹预览（保存原始尺寸）", bg="#eeeeee", width=36, height=18)
+    preview.pack(pady=6, expand=True)
+    status = tk.StringVar(value=f"已从旧目录按记录复制归类 {organized} 张，原图保留。常规 5+3+5 张；另选“旋转验证”补 4 张。")
     ttk.Label(frame, textvariable=status, wraplength=700).pack(fill="x", pady=8)
-    last_path = tk.StringVar(value=str((config.DATA_DIR / "captures").resolve()))
+    last_path = tk.StringVar(value=str(batch_root.resolve()))
     ttk.Entry(frame, textvariable=last_path, state="readonly").pack(fill="x")
     events, cancel = queue.Queue(), threading.Event()
     running = False
     closing = False
-    counts = {}
-    purpose_codes = {"登记": "enrollment", "调参": "development", "最终测试": "evaluation"}
+    purpose_codes = {"登记": "enrollment", "调参": "development", "最终测试": "evaluation", "旋转验证": "rotation_evaluation"}
+
+    def update_guide(*unused):
+        code = purpose_codes[purpose.get()]
+        count = len(list(capture_directory(member.get(), code, batch_id, finger.get()).glob("*.png")))
+        plan = POSE_PLAN[code]
+        hint = plan[count] if count < len(plan) else "本组建议数量已完成，可切换用途或成员"
+        guide.set(f"{member.get()} · {finger.get()} · {purpose.get()}：{count}/{len(plan)} 张；下一张：{hint}。指腹始终平贴。")
+
+    member.trace_add("write", update_guide)
+    purpose.trace_add("write", update_guide)
+    finger.trace_add("write", update_guide)
+    update_guide()
 
     def start():
         nonlocal running
         if running:
             return
         selected = (member.get(), purpose_codes[purpose.get()], finger.get())
+        count = len(list(capture_directory(selected[0], selected[1], batch_id, selected[2]).glob("*.png")))
+        plan = POSE_PLAN[selected[1]]
+        planned_pose = plan[count] if count < len(plan) else "额外样本"
         running = True
         cancel.clear()
         button.config(state="disabled")
-        status.set(f"正在采集 {selected[0]} / {purpose.get()}，请放好手指，最多等待 20 秒……")
+        for selector in selectors:
+            selector.config(state="disabled")
+        status.set(f"正在采集 {selected[0]} / {selected[2]} / {purpose.get()}，请放好手指，最多等待 20 秒……")
 
         def worker():
             try:
                 image = capture_image(cancel)
                 if cancel.is_set():
                     raise CaptureError("采集已取消。")
-                path = save_capture(image, *selected)
+                path = save_capture(image, *selected, batch_id=batch_id, planned_pose=planned_pose)
                 events.put(("saved", (image, path, selected)))
             except Exception as error:
                 events.put(("error", str(error)))
@@ -217,16 +320,21 @@ def main() -> None:
         else:
             running = False
             button.config(state="normal")
+            for selector in selectors:
+                selector.config(state="readonly")
             if kind == "saved":
                 image, path, selected = result
-                ok, png = cv2.imencode(".png", image)
+                scale = min(1.0, 300 / image.shape[0])
+                display = cv2.resize(image, (round(image.shape[1] * scale), round(image.shape[0] * scale)), interpolation=cv2.INTER_AREA)
+                ok, png = cv2.imencode(".png", display)
                 if ok:
                     photo = tk.PhotoImage(data=base64.b64encode(png.tobytes()).decode("ascii"))
-                    preview.configure(image=photo, text="", width=300, height=400)
+                    preview.configure(image=photo, text="", width=display.shape[1], height=display.shape[0])
                     preview.image = photo
-                counts[selected[:2]] = counts.get(selected[:2], 0) + 1
-                status.set(f"已保存！{selected[0]} / {selected[1]} 本次会话已采 {counts[selected[:2]]} 张。请抬起手指再采下一张，并检查纹路是否清晰。")
+                count = len(list(capture_directory(selected[0], selected[1], batch_id, selected[2]).glob("*.png")))
+                status.set(f"已保存！{selected[0]} / {selected[2]} / {selected[1]} 已采 {count} 张。请完全抬起手指，再采下一张，并检查纹路是否清晰。")
                 last_path.set(str(path))
+                update_guide()
             else:
                 status.set(result)
                 if not closing:
@@ -247,8 +355,8 @@ def main() -> None:
     button = ttk.Button(buttons, text="采集一张并保存", command=start)
     button.pack(side="left")
     ttk.Button(buttons, text="取消当前采集", command=cancel.set).pack(side="left", padx=10)
-    ttk.Button(buttons, text="打开图片目录", command=lambda: os.startfile(str(config.DATA_DIR / "captures"))).pack(side="left")
-    (config.DATA_DIR / "captures").mkdir(parents=True, exist_ok=True)
+    ttk.Button(buttons, text="打开本轮目录", command=lambda: os.startfile(str(batch_root))).pack(side="left")
+    batch_root.mkdir(parents=True, exist_ok=True)
     root.protocol("WM_DELETE_WINDOW", close)
     root.after(100, poll)
     root.mainloop()
@@ -256,5 +364,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    main()
+    parser.add_argument("--batch", help="继续一个已有批次；省略则每次启动创建新批次")
+    parser.add_argument("--finger", choices=tuple(FINGER_CODES), default="右手食指", help="窗口启动时选中的手指")
+    arguments = parser.parse_args()
+    main(arguments.batch, arguments.finger)

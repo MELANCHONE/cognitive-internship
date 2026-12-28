@@ -35,6 +35,6 @@ FINGERPRINT = {
     "min_coverage": 0.015,
     "min_scale": 0.80,
     "max_scale": 1.25,
-    "max_rotation_degrees": 35.0,
+    "max_rotation_degrees": 180.0,
     "min_member_margin": 0.04,
 }

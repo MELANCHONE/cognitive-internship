@@ -68,6 +68,17 @@ class FingerprintTests(unittest.TestCase):
         self.assertEqual(result["status"], "unknown")
         self.assertIsNone(result["member_id"])
 
+    def test_large_in_plane_rotations(self):
+        self.enroll()
+        for angle, mode in ((90, cv2.ROTATE_90_CLOCKWISE), (180, cv2.ROTATE_180), (-90, cv2.ROTATE_90_COUNTERCLOCKWISE)):
+            with self.subTest(angle=angle):
+                query = write_image(config.PROJECT_ROOT / f"rotate_{angle}.png", cv2.rotate(texture(), mode))
+                result = integration.identify("fingerprint", query)
+                self.assertEqual((result["status"], result["member_id"]), ("matched", "001"))
+        matrix = cv2.getRotationMatrix2D((150, 200), 45, 1.0)
+        query = write_image(config.PROJECT_ROOT / "rotate_45.png", cv2.warpAffine(texture(), matrix, (300, 400), borderValue=235))
+        self.assertEqual(fp.identify(query)["status"], "matched")
+
     def test_invalid_input_and_mixed_enrollment(self):
         blank = write_image(config.PROJECT_ROOT / "blank.png", np.full((400, 300), 255, np.uint8))
         result = integration.enroll("fingerprint", "001", [blank, self.source])
