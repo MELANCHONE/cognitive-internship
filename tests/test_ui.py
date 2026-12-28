@@ -1,0 +1,91 @@
+"""使用临时成员库和合成图检查 UI，不读取真实样本或模型。"""
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import cv2
+import numpy as np
+from streamlit.testing.v1 import AppTest
+
+import config
+import integration
+import member_store
+
+
+def result(mid=None, status="matched"):
+    return dict(status=status, member_id=mid, name="成员" + mid if mid else None,
+                message="测试", score=None, metric=None, visualization_path=None)
+
+
+class UiTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        data = Path(temp.name)
+        self.enterContext(patch.multiple(config, DATA_DIR=data, DB_PATH=data / "members.db"))
+        member_store.init_db()
+        for mid in ("001", "002"):
+            member_store.create_member(mid, "成员" + mid)
+        self.image = cv2.imencode(".png", np.zeros((32, 32, 3), np.uint8))[1].tobytes()
+        self.page = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
+                                      default_timeout=15).run()
+        self.enterContext(patch.object(integration, "identify_inputs", None, create=True))
+        self.query = self.enterContext(patch.object(integration, "identify", return_value=result("001")))
+
+    def click(self, label):
+        next(b for b in self.page.button if b.label == label).click().run()
+        self.assertFalse(self.page.exception or self.page.error)
+
+    def upload(self, i):
+        self.page.file_uploader[i].upload("样本.png", self.image, "image/png").run()
+        self.assertFalse(self.page.exception or self.page.error)
+
+    def html(self):
+        return "".join(e.value for e in self.page.get("html"))
+
+    def test_single_and_clear(self):
+        for i, mode in enumerate(("face", "fingerprint")):
+            self.upload(i)
+            self.click("开始识别")
+            self.assertEqual(self.query.call_args.args[0], mode)
+            self.assertIn("成员001", self.html())
+            self.assertFalse(self.query.call_args.args[1].exists())
+            self.page.file_uploader[i].clear().run()
+            self.assertNotIn("成员001", self.html())
+        self.assertEqual(self.query.call_count, 2)
+
+    def test_combined(self):
+        self.upload(0)
+        self.upload(1)
+        cases = [
+            (result("001"), result("001"), "综合识别通过"),
+            (result("001"), result("002"), "人脸与指纹结果不一致"),
+            (result("001"), result(status="unknown"), "综合验证未通过"),
+            (result(status="unknown"), result(status="unknown"), "组外成员"),
+            (result(status="invalid"), result("001"), "输入无效"),
+            (result("001"), RuntimeError("指纹模块缺失"), "识别服务异常"),
+        ]
+        for face, finger, expected in cases:
+            def identify(mode, path):
+                value = face if mode == "face" else finger
+                if isinstance(value, Exception):
+                    raise value
+                return value
+
+            with self.subTest(expected=expected):
+                self.query.side_effect = identify
+                self.click("开始识别")
+                self.assertIn(expected, self.html())
+                self.assertEqual('class="identity matched"' in self.html(), expected == "综合识别通过")
+
+    def test_unified_entry(self):
+        self.upload(0)
+        final = dict(status="matched", mode="face", member_id="001", name="成员001",
+                     face_result=result("001"), fingerprint_result=None, errors={}, message="通过")
+        with patch.object(integration, "identify_inputs", return_value=final) as dispatch:
+            self.click("开始识别")
+            self.assertIn("成员001", self.html())
+            dispatch.assert_called_once()
+            self.assertIsNone(dispatch.call_args.kwargs["fingerprint_image_path"])
+            self.query.assert_not_called()
