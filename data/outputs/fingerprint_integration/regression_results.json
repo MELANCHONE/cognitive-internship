@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-28T10:28:06.217381+00:00",
+  "successful": true,
+  "source_versions": {
+    "main": "91bfd7f",
+    "feature/members": "dee663b",
+    "feature/face": "488f4c4",
+    "feature/ui": "db52a9a",
+    "feature/fingerprint": "6c1e07b"
+  },
+  "scope": "真实人脸/指纹功能、正式GUI、成员库及综合决策矩阵；不评估真实同人双模态准确率",
+  "fingerprint_validation": {
+    "regression": "合成指纹算法测试，以及真实批次独立登记/查询的GUI功能测试",
+    "real_batch": "batch_20261228_152734_restart",
+    "full_batch_command": "python scripts/verify_fingerprint_api.py --batch batch_20261228_152734_restart",
+    "full_batch_included_in_this_run": false,
+    "groupout_false_accept_rate": null,
+    "combined_pairing": "公开人脸与组员指纹按测试编号配对，仅用于功能验证，并非同一真人"
+  },
+  "assets": [
+    {
+      "path": "models/face_detection_yunet_2026may.onnx",
+      "bytes": 229738,
+      "source": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx"
+    },
+    {
+      "path": "models/face_recognition_sface_2021dec.onnx",
+      "bytes": 38696353,
+      "source": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+    },
+    {
+      "path": "data/face_demo/samples/astronaut.png",
+      "bytes": 791555,
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png"
+    },
+    {
+      "path": "data/face_demo/samples/grace_hopper.jpg",
+      "bytes": 61306,
+      "source": "https://raw.githubusercontent.com/matplotlib/matplotlib/main/lib/matplotlib/mpl-data/sample_data/grace_hopper.jpg"
+    }
+  ],
+  "tests_run": 78,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "passed": 78
+}

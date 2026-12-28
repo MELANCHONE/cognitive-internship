@@ -11,8 +11,15 @@
 | `face_demo/samples/grace_hopper.jpg` | Matplotlib 公开样例，供功能测试使用 |
 | `demo_result.png` | OpenCV 与 NumPy 实验生成的彩色/灰度对照图 |
 | `outputs/member_debug_report.json` | 合成数据的成员管理自检报告，不代表真实识别准确率 |
+| `captures/batch_20261228_152734_restart/` | 5 人右手食指、右手拇指共 170 张独立采集原图及 170 份同名 JSON；按成员、手指与用途分目录 |
+| `member_names.json` | `001`～`005` 的成员姓名对应表，与本轮采集编号一致 |
+| `outputs/audit_batch_20261228_152734_restart/` | 本轮固定参数审查 JSON、样本清单、查询结果及报告；003、005 的测试姿态待核实 |
 
 两张公开图片的下载来源见 `scripts/run_integration_tests.py`。模型权重仍由 `.gitignore` 排除，按项目说明在本机准备。
+
+本轮指纹原图 SHA-256 记录在审查 JSON 中。登记 50 张、调参 30 张、常规测试 50 张、旋转验证 40 张。
+原始图片未旋转覆盖，测试样本不进入登记图库；003、005 实际姿态不确定，不用于精确角度分组结论。
+本次共享的是采集原图及审查材料，尚未向 `members.db` 写入这批成员或指纹模板。
 
 ## 后续数据协作
 
