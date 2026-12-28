@@ -1,4 +1,4 @@
-"""Shared records and errors used by storage, algorithms and acquisition."""
+"""Shared records and errors used by member storage and image algorithms."""
 
 from typing import Any, Literal, TypedDict
 
@@ -44,16 +44,6 @@ class TemplateRecord(TypedDict):
     metadata: dict[str, Any]
 
 
-class CaptureRecord(TypedDict):
-    capture_id: str
-    member_id: str | None
-    modality: Modality
-    source: str
-    image_path: str
-    metadata: dict[str, Any]
-    created_at: str
-
-
 class RecognitionError(RuntimeError):
     """An operational failure, distinct from an unknown identity."""
 
@@ -71,20 +61,4 @@ class StorageError(RecognitionError):
 
 
 class InvalidImageError(ValueError):
-    pass
-
-
-class DeviceError(RecognitionError):
-    pass
-
-
-class DeviceNotFoundError(DeviceError):
-    pass
-
-
-class DeviceBusyError(DeviceError):
-    pass
-
-
-class DeviceTimeoutError(DeviceError):
     pass

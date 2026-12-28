@@ -1,4 +1,4 @@
-"""SQLite members, algorithm-template indexes and captured source images."""
+"""SQLite member management and algorithm-template indexes."""
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -8,11 +8,8 @@ import re
 import sqlite3
 from uuid import uuid4
 
-import numpy as np
-
 import config
-from contracts import CaptureRecord, MemberRecord, StorageError, TemplateRecord
-from image_utils import write_image
+from contracts import MemberRecord, StorageError, TemplateRecord
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS members (
@@ -23,13 +20,6 @@ CREATE TABLE IF NOT EXISTS templates (
     member_id TEXT NOT NULL REFERENCES members(member_id),
     modality TEXT NOT NULL CHECK (modality IN ('face', 'fingerprint')),
     template_path TEXT NOT NULL UNIQUE, source_image_path TEXT NOT NULL,
-    metadata TEXT NOT NULL, created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS captures (
-    capture_id TEXT PRIMARY KEY,
-    member_id TEXT REFERENCES members(member_id),
-    modality TEXT NOT NULL CHECK (modality IN ('face', 'fingerprint')),
-    source TEXT NOT NULL, image_path TEXT NOT NULL UNIQUE,
     metadata TEXT NOT NULL, created_at TEXT NOT NULL
 );
 """
@@ -178,65 +168,6 @@ def list_templates(modality: str) -> list[TemplateRecord]:
         record = dict(row)
         record["template_path"] = _absolute(record["template_path"])
         record["source_image_path"] = _absolute(record["source_image_path"])
-        record["metadata"] = json.loads(record["metadata"])
-        records.append(record)
-    return records
-
-
-def save_capture(member_id: str | None, modality: str, image: np.ndarray,
-                 source: str, metadata: dict | None = None) -> CaptureRecord:
-    """Save a source image only; this does not enroll an algorithm template."""
-    _check_modality(modality)
-    if source not in {"camera", "zkfinger", "upload"}:
-        raise ValueError("采集来源必须是 camera、zkfinger 或 upload。")
-    metadata = {} if metadata is None else metadata
-    encoded_metadata = _metadata_json(metadata)
-    path = None
-    try:
-        with _connection() as connection:
-            if member_id is not None:
-                _require_member(connection, member_id)
-            capture_id = uuid4().hex
-            directory = (config.DATA_DIR / "enrollment" / member_id / modality
-                         if member_id is not None else config.DATA_DIR / "outputs" / "captures" / modality)
-            path = (directory / f"{capture_id}.png").resolve()
-            write_image(path, image)
-            created_at = _now()
-            connection.execute(
-                "INSERT INTO captures VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (capture_id, member_id, modality, source, _relative(path), encoded_metadata, created_at),
-            )
-    except Exception:
-        if path is not None:
-            try:
-                path.unlink(missing_ok=True)
-            except OSError:
-                pass
-        raise
-    return {"capture_id": capture_id, "member_id": member_id, "modality": modality,
-            "source": source, "image_path": str(path), "metadata": metadata, "created_at": created_at}
-
-
-def list_captures(member_id: str | None = None, modality: str | None = None) -> list[CaptureRecord]:
-    conditions, parameters = [], []
-    if member_id is not None:
-        _check_id(member_id)
-        conditions.append("member_id = ?")
-        parameters.append(member_id)
-    if modality is not None:
-        _check_modality(modality)
-        conditions.append("modality = ?")
-        parameters.append(modality)
-    query = "SELECT * FROM captures"
-    if conditions:
-        query += " WHERE " + " AND ".join(conditions)
-    query += " ORDER BY created_at DESC, capture_id"
-    with _connection() as connection:
-        rows = connection.execute(query, parameters).fetchall()
-    records = []
-    for row in rows:
-        record = dict(row)
-        record["image_path"] = _absolute(record["image_path"])
         record["metadata"] = json.loads(record["metadata"])
         records.append(record)
     return records
