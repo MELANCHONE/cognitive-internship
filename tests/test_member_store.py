@@ -1,3 +1,9 @@
+"""成员库与集成接口回归测试，全部使用临时数据和模拟算法。
+
+运行：python -m unittest discover -s tests -v
+页面测试使用 Streamlit AppTest，不打开浏览器或调用真实识别模型。
+"""
+
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -15,24 +21,30 @@ import member_store
 
 
 class IsolatedStore(unittest.TestCase):
+    """共用测试基类：为每个测试准备独立成员库，结束后自动还原环境。"""
+
     def setUp(self):
+        """临时替换配置路径，避免测试成员进入项目真实 data/。"""
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         for name, value in {"PROJECT_ROOT": self.root, "DATA_DIR": self.root / "data",
                             "DB_PATH": self.root / "data" / "members.db"}.items():
+            # addCleanup 即使在断言失败时也会执行，防止路径替换影响后续测试。
             patcher = patch.object(config, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
         member_store.init_db()
 
     def source_image(self):
+        """生成小型合成源图，仅用于文件归档和索引测试。"""
         return write_image(
             config.DATA_DIR / "enrollment" / "001" / "face" / "source.png",
             np.zeros((8, 8, 3), np.uint8),
         )
 
     def face_template(self):
+        """登记一个归一化的四维合成模板，返回索引号、模板路径和源图路径。"""
         source = self.source_image()
         path = member_store.new_template_path("001", "face")
         np.savez_compressed(path, embedding=np.full(4, 0.5, dtype=np.float32))
@@ -41,7 +53,10 @@ class IsolatedStore(unittest.TestCase):
 
 
 class StoreTests(IsolatedStore):
+    """验证成员维护、模板关联、文件约束和完整性检查。"""
+
     def test_members_persist_across_connections_and_duplicate_does_not_overwrite(self):
+        """重复初始化保留资料，重复编号不会覆盖原姓名。"""
         member_store.create_member("001", "测试成员")
         member_store.init_db()
         with self.assertRaises(ValueError):
@@ -50,16 +65,19 @@ class StoreTests(IsolatedStore):
         self.assertEqual(len(member_store.list_members()), 1)
 
     def test_invalid_identifier_and_empty_name_are_rejected(self):
+        """编号不能携带目录跳转，姓名不能只包含空白。"""
         for identifier, name in [("../outside", "测试"), ("001", " "), ("", "测试")]:
             with self.subTest(identifier=identifier), self.assertRaises(ValueError):
                 member_store.create_member(identifier, name)
 
     def test_unknown_member_cannot_allocate_template(self):
+        """未创建成员前，不能为其分配模板目录。"""
         with self.assertRaises(ValueError):
             member_store.new_template_path("001", "face")
         self.assertEqual(member_store.list_templates("face"), [])
 
     def test_template_round_trip_preserves_identity_paths_and_metadata(self):
+        """索引保存相对路径，查询恢复身份、绝对路径和字典元数据。"""
         member_store.create_member("001", "测试成员")
         source = self.source_image()
         template = member_store.new_template_path("001", "face")
@@ -77,6 +95,7 @@ class StoreTests(IsolatedStore):
         self.assertFalse(Path(relative).is_absolute())
 
     def test_template_for_another_member_cannot_be_mislabelled(self):
+        """不能把成员 001 目录的模板错误登记给成员 002。"""
         for identifier in ("001", "002"):
             member_store.create_member(identifier, identifier)
         source = self.source_image()
@@ -86,6 +105,7 @@ class StoreTests(IsolatedStore):
             member_store.add_template("002", "face", template, source, {})
 
     def test_template_outside_data_directory_is_rejected(self):
+        """拒绝把 data/ 目录外的特征文件加入索引。"""
         member_store.create_member("001", "测试成员")
         source = self.source_image()
         template = self.root / "outside.npz"
@@ -94,6 +114,7 @@ class StoreTests(IsolatedStore):
             member_store.add_template("001", "face", template, source, {})
 
     def test_unicode_image_paths_and_invalid_files(self):
+        """中文目录可正常读写，非图片内容会被拒绝。"""
         path = self.root / "中文目录" / "图片.png"
         image = np.full((8, 9, 3), 127, np.uint8)
         write_image(path, image)
@@ -103,6 +124,7 @@ class StoreTests(IsolatedStore):
             read_bgr(path)
 
     def test_update_search_and_template_join_use_current_name(self):
+        """改名保留创建时间，搜索和模板关联查询立即使用新姓名。"""
         original = member_store.create_member("001", "旧姓名")
         self.face_template()
         updated = member_store.update_member("001", " 新姓名 ")
@@ -114,6 +136,7 @@ class StoreTests(IsolatedStore):
             member_store.update_member("002", "不存在")
 
     def test_member_deletion_protects_indexes_and_retains_files(self):
+        """默认阻止删除有模板的成员；确认级联后只删记录、保留文件。"""
         member_store.create_member("001", "测试成员")
         identifier, template, source = self.face_template()
         with self.assertRaises(ValueError):
@@ -125,6 +148,7 @@ class StoreTests(IsolatedStore):
         self.assertEqual(member_store.get_statistics()["template_count"], 0)
 
     def test_template_deletion_and_duplicate_registration(self):
+        """同一路径不能重复登记，重复移除索引返回 False 而不删除文件。"""
         member_store.create_member("001", "测试成员")
         identifier, template, source = self.face_template()
         with self.assertRaises(ValueError):
@@ -134,6 +158,7 @@ class StoreTests(IsolatedStore):
         self.assertTrue(template.is_file())
 
     def test_delete_member_keeps_legacy_history_and_clears_reference(self):
+        """模拟旧库历史表，确认删除成员仅解除关联而不丢失历史记录。"""
         member_store.create_member("001", "测试成员")
         with member_store._connection() as connection:
             connection.execute("CREATE TABLE captures (id INTEGER PRIMARY KEY, member_id TEXT REFERENCES members(member_id))")
@@ -143,6 +168,7 @@ class StoreTests(IsolatedStore):
             self.assertIsNone(connection.execute("SELECT member_id FROM captures").fetchone()[0])
 
     def test_invalid_npz_and_inconsistent_fingerprint_arrays_are_rejected(self):
+        """拒绝未归一化人脸特征和行数不一致的指纹特征。"""
         member_store.create_member("001", "测试成员")
         source = self.source_image()
         template = member_store.new_template_path("001", "face")
@@ -156,6 +182,7 @@ class StoreTests(IsolatedStore):
         self.assertEqual(member_store.get_statistics()["template_count"], 0)
 
     def test_archive_does_not_overwrite_source_and_uses_unique_names(self):
+        """同一图片多次归档产生不同路径，原始文件字节保持不变。"""
         member_store.create_member("001", "测试成员")
         source = self.source_image()
         original = source.read_bytes()
@@ -166,6 +193,7 @@ class StoreTests(IsolatedStore):
         self.assertTrue(first.is_file() and second.is_file())
 
     def test_integrity_check_is_read_only_and_detects_missing_files(self):
+        """检查不修改数据库字节，删除临时特征文件后能定位坏索引。"""
         member_store.create_member("001", "测试成员")
         identifier, template, source = self.face_template()
         before = config.DB_PATH.read_bytes()
@@ -177,11 +205,13 @@ class StoreTests(IsolatedStore):
         self.assertIn(identifier, report["issues"][0])
 
     def test_integrity_check_does_not_create_missing_database(self):
+        """数据库缺失时报告问题，而不是创建一个空库来掩盖问题。"""
         config.DB_PATH.unlink()
         self.assertFalse(member_store.check_integrity()["ok"])
         self.assertFalse(config.DB_PATH.exists())
 
     def test_corrupt_metadata_is_a_storage_error(self):
+        """模拟元数据被手动改坏，查询和完整性检查都应明确报告。"""
         member_store.create_member("001", "测试成员")
         identifier, _, _ = self.face_template()
         with member_store._connection() as connection:
@@ -192,19 +222,24 @@ class StoreTests(IsolatedStore):
 
 
 class IntegrationTests(IsolatedStore):
+    """模拟算法返回值，检查跨模块约定，不测试识别准确率。"""
+
     def result(self, **changes):
+        """构造合法 unknown 结果，再通过 changes 注入待验证字段。"""
         result = {"status": "unknown", "member_id": None, "name": None, "score": 0.2,
                   "metric": "cosine_similarity", "message": "test fixture", "visualization_path": None}
         result.update(changes)
         return result
 
     def test_missing_algorithm_is_not_reported_as_unknown_person(self):
+        """缺少算法模块必须抛出未就绪异常，不能伪装成组外成员。"""
         error = ModuleNotFoundError("No module named face", name="face")
         with patch("integration.import_module", side_effect=error):
             with self.assertRaises(AlgorithmNotReadyError):
                 integration.identify("face", "unused.png")
 
     def test_algorithm_placeholder_raises_not_ready(self):
+        """占位函数的 NotImplementedError 会转换成统一未就绪提示。"""
         def placeholder(path):
             raise NotImplementedError
 
@@ -213,6 +248,7 @@ class IntegrationTests(IsolatedStore):
                 integration.identify("face", "unused.png")
 
     def test_invalid_result_fields_and_scores_are_rejected(self):
+        """覆盖非法状态、NaN、越界、布尔分数和身份泄漏等接口错误。"""
         cases = [self.result(status=[]), self.result(score=float("nan")), self.result(score=2),
                  self.result(score=True), self.result(metric="inlier_ratio"),
                  self.result(member_id="001"), self.result(status="invalid")]
@@ -223,6 +259,7 @@ class IntegrationTests(IsolatedStore):
         self.assertIsInstance(valid["score"], float)
 
     def test_matched_identity_must_agree_with_current_member_record(self):
+        """即使算法声称匹配成功，姓名与当前成员库不一致也必须报错。"""
         member_store.create_member("001", "正确姓名")
         algorithm = SimpleNamespace(identify=lambda path: self.result(
             status="matched", member_id="001", name="错误姓名", score=0.9))
@@ -231,6 +268,7 @@ class IntegrationTests(IsolatedStore):
                 integration.identify("face", "unused.png")
 
     def test_enrollment_verifies_actual_inserted_template_count(self):
+        """区分真实新增索引和只返回 saved_count 的虚假成功。"""
         member_store.create_member("001", "测试成员")
         source = self.source_image()
 
@@ -250,7 +288,10 @@ class IntegrationTests(IsolatedStore):
 
 
 class WorkbenchTests(IsolatedStore):
+    """通过稳定的控件 key 操作成员管理页面，验证完整维护流程。"""
+
     def test_member_only_page_creates_members_and_rejects_duplicate(self):
+        """在 AppTest 中完成创建、拒绝重复、改名和确认删除。"""
         from streamlit.testing.v1 import AppTest
 
         page_path = Path(__file__).resolve().parents[1] / "member_debug.py"
