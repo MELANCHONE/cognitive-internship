@@ -12,7 +12,7 @@ GUI 支持人脸图片与指纹图片分别上传、预览：输入一种时独�
 .\.venv\Scripts\python.exe -X utf8 scripts/run_integration_tests.py --prepare-assets
 ```
 
-资源准备后可省略 `--prepare-assets`。JSON 报告输出到 `data/outputs/integration/test_results.json`，模型和图片均保存在本机，不上传 Git。测试使用临时成员库，公开图片仅验证功能流程，不代表组员识别准确率。
+资源准备后可省略 `--prepare-assets`。JSON 报告输出到 `data/outputs/integration/test_results.json`。用户已允许共享 `data/` 中的图片、模板、数据库快照和报告；模型权重仍在本机准备。测试使用临时成员库，公开图片仅验证功能流程，不代表组员识别准确率。
 
 启动合并后的正式界面：
 
@@ -68,7 +68,7 @@ JSON 报告导出与对接示例见[成员管理与集成](docs/成员管理与�
 .\.venv\Scripts\python.exe scripts/face_report.py
 ```
 
-入库前请确认编号与姓名对应。验证与测试明细保存在本机 `data/outputs/face/`，不随代码提交。
+入库前请确认编号与姓名对应。验证与测试明细保存在 `data/outputs/face/`，需要协同时可与对应数据和版本一同提交。
 
 ## 环境
 
@@ -112,4 +112,4 @@ py -3.11 -m venv .venv
 
 成员共享代码和 `requirements.txt`，各自在本机创建 `.venv`，不要复制或提交虚拟环境。
 
-本地成员图片、指纹和生成的成员文件统一放在 `data/` 中，该目录已加入 `.gitignore`。
+成员图片、指纹、特征模板及数据库统一放在 `data/` 中，已允许通过 GitHub 共享。临时上传目录、SQLite 日志和本地补丁备份仍被忽略，具体清单见 [data/README.md](data/README.md)。

@@ -6,11 +6,28 @@ __pycache__/
 .env.*
 !.env.example
 
-# Local biometric samples and generated member data
-data/
+# Database files outside the shared data directory stay local.
 *.db
 *.sqlite
 *.sqlite3
+
+# Project data may be shared, including database snapshots.
+!data/**/*.db
+!data/**/*.sqlite
+!data/**/*.sqlite3
+
+# Runtime uploads, local backups and SQLite journals are not shared.
+data/uploads/
+data/outputs/git_backups/
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
 
 # Vendor SDK, binaries and bundled fingerprint samples stay local.
 SDK/

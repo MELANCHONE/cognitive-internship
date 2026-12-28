@@ -182,7 +182,7 @@ def write_reports(report: dict, directory: Path) -> None:
             lines.append(f"| {row['sample_id']} | {row['member_id']} | {row['finger']} | {labels.get(row['purpose'], row['purpose'])} | {row['status']} | {row.get('reason', '')} |")
     lines += ["", "## 适用范围", ""] + [f"- {note}" for note in report["limitations"]]
     lines += ["", "详细记录见同目录 `audit.json`、`sample_manifest.csv`、`query_results.csv`。",
-              "这些报告和姓名资料均留在本机 data/，不进入代码提交。", ""]
+              "报告位于 data/；按本轮用户授权选择共享范围，保留图片、清单与用途对应关系。", ""]
     (directory / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
 

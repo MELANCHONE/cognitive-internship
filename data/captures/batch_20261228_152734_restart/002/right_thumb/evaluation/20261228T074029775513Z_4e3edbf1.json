@@ -1,0 +1,14 @@
+{
+  "sample_id": "20261228T074029775513Z_4e3edbf1",
+  "member_id": "002",
+  "purpose": "evaluation",
+  "finger": "右手拇指",
+  "captured_at_utc": "2026-12-28T07:40:29.775513+00:00",
+  "image_path": "data/captures/batch_20261228_152734_restart/002/right_thumb/evaluation/20261228T074029775513Z_4e3edbf1.png",
+  "width": 300,
+  "height": 400,
+  "source": "ZKFinger SDK 5 / raw grayscale",
+  "preprocessed": false,
+  "batch_id": "batch_20261228_152734_restart",
+  "planned_pose": "平面右转约 5～10°"
+}
