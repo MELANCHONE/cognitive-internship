@@ -1,7 +1,7 @@
 """界面与单路算法之间的统一调用、校验入口。
 
 算法负责人提供 face.py / fingerprint.py，本模块负责按需加载并检查其返回值。
-当前实现的是单路 identify/enroll；GUI 双输入综合接口仍按分工文档另行实现。
+identify/enroll 提供单路入口，identify_inputs 按实际输入调度并进行身份一致性判断。
 """
 
 from importlib import import_module
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import config
 from contracts import (AlgorithmContractError, AlgorithmNotReadyError,
-                       EnrollmentResult, RecognitionError, RecognitionResult)
+                       EnrollmentResult, InputRecognitionResult, RecognitionError, RecognitionResult)
 import member_store
 
 # 固定方式与模块的对应关系，界面不需要直接依赖算法内部结构。
@@ -159,3 +159,70 @@ def enroll(modality: str, member_id: str, image_paths: list[str | Path]) -> Enro
     if not before.issubset(after) or len(after - before) != saved:
         raise AlgorithmContractError("登记返回数量与实际新增模板索引数量不一致。")
     return dict(result)
+
+
+def identify_inputs(
+    *,
+    face_image_path: str | Path | None = None,
+    fingerprint_image_path: str | Path | None = None,
+) -> InputRecognitionResult:
+    """统一处理单输入和双输入，不改变单路算法阈值或平均两路分数。
+
+    仅调度实际提供的输入；各路独立捕获异常，尽量保留另一项的结果。
+    综合优先级为系统错误、输入无效、同人确认、身份冲突、均未匹配、
+    单项未确认。只有 matched 状态提供最终身份。
+    """
+    paths = {mode: path for mode, path in (
+        ("face", face_image_path), ("fingerprint", fingerprint_image_path)
+    ) if path is not None}
+    if not paths:
+        raise ValueError("请至少上传一种图片。")
+    if any(not isinstance(path, (str, Path)) or not str(path).strip() for path in paths.values()):
+        raise ValueError("输入必须是非空图片路径字符串或 Path。")
+    mode = "combined" if len(paths) == 2 else next(iter(paths))
+    results = {"face": None, "fingerprint": None}
+    errors = {}
+    for channel, path in paths.items():
+        try:
+            results[channel] = identify(channel, path)
+        except Exception as error:
+            # 异常只能形成系统错误，不能作为“组外成员”或静默降级的依据。
+            errors[channel] = str(error) or type(error).__name__
+
+    final: InputRecognitionResult = {
+        "mode": mode, "status": "error", "member_id": None, "name": None,
+        "message": "", "face_result": results["face"],
+        "fingerprint_result": results["fingerprint"], "errors": errors,
+    }
+    if errors:
+        labels = {"face": "人脸", "fingerprint": "指纹"}
+        final["message"] = "；".join(f"{labels[key]}识别异常：{value}" for key, value in errors.items())
+        return final
+
+    submitted = [results[channel] for channel in paths]
+    statuses = [result["status"] for result in submitted]
+    if "invalid" in statuses:
+        final.update(status="invalid", message="输入无效，请检查单项结果并重新上传。")
+    elif len(submitted) == 1:
+        final.update(status=submitted[0]["status"], message=submitted[0]["message"])
+    elif statuses == ["matched", "matched"]:
+        if submitted[0]["member_id"] == submitted[1]["member_id"]:
+            final.update(status="matched", message="综合识别通过。")
+        else:
+            final.update(status="conflict", message="人脸与指纹结果不一致，请重新上传。")
+    elif statuses == ["unknown", "unknown"]:
+        final.update(status="unknown", message="组外成员")
+    else:
+        final.update(status="unconfirmed", message="综合验证未通过，请重新上传或检查登记样本。")
+
+    if final["status"] == "matched":
+        # 在两路均处理完成后再读取姓名，避免最终展示已删除成员或过期资料。
+        try:
+            member = member_store.get_member(submitted[0]["member_id"])
+            if member is None:
+                raise AlgorithmContractError("成员已不存在，请重新识别。")
+            final.update(member_id=member["member_id"], name=member["name"])
+        except (RecognitionError, ValueError) as error:
+            final.update(status="error", message=f"无法确认最终成员资料：{error}")
+            errors["member_store"] = str(error)
+    return final
