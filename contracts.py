@@ -11,7 +11,7 @@ Modality = Literal["face", "fingerprint"]
 
 
 class RecognitionResult(TypedDict):
-    """单路识别结果；综合识别的外层结构仍按需求文档另行实现。"""
+    """单路算法结果；多输入判断使用外层 InputRecognitionResult。"""
 
     status: Literal["matched", "unknown", "invalid"]  # 已匹配 / 未匹配 / 无效输入。
     member_id: str | None  # 只有 matched 状态允许提供成员身份。
@@ -20,6 +20,19 @@ class RecognitionResult(TypedDict):
     metric: str | None  # 说明分数含义，避免把人脸和指纹分数直接比较。
     message: str  # 界面可直接展示的简短说明。
     visualization_path: str | None  # 算法生成的标注图或匹配图路径。
+
+
+class InputRecognitionResult(TypedDict):
+    """GUI 统一输入结果；各路保留独立分数，外层只给身份结论。"""
+
+    mode: Literal["face", "fingerprint", "combined"]
+    status: Literal["matched", "unknown", "unconfirmed", "conflict", "invalid", "error"]
+    member_id: str | None
+    name: str | None
+    message: str
+    face_result: RecognitionResult | None
+    fingerprint_result: RecognitionResult | None
+    errors: dict[str, str]
 
 
 class RejectedSample(TypedDict):
