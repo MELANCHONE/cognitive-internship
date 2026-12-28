@@ -35,6 +35,25 @@ AI 开发任务会在修改前同步当前分支，完成验证后自动提交�
 
 JSON 报告导出与对接示例见[成员管理与集成](docs/成员管理与集成.md)。
 
+## 人脸识别
+
+首次运行请参考[模型目录、接口约定与测试说明](docs/face_api.md)。模型准备好后，在 Windows 下双击 `scripts\start_face_demo.cmd` 或从仓库根目录执行：
+
+```powershell
+.\scripts\start_face_demo.cmd
+```
+
+「正式库识别」通过 `integration.identify("face", image_path)` 查询持久化人脸库。另有独立的「个人测试」临时库和样例演示。按说明准备照片后，在项目根目录按顺序执行以下命令。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/face_experiment.py enroll
+.\.venv\Scripts\python.exe scripts/face_experiment.py validate
+.\.venv\Scripts\python.exe scripts/face_experiment.py test
+.\.venv\Scripts\python.exe scripts/face_report.py
+```
+
+入库前请确认编号与姓名对应。验证与测试明细保存在本机 `data/outputs/face/`，不随代码提交。
+
 ## 环境
 
 - Python 3.11（64 位）
