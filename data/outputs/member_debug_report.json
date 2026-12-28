@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "mode": "temporary_sandbox",
+  "steps": [
+    {
+      "step": "Initialize isolated SQLite database",
+      "ok": true
+    },
+    {
+      "step": "Create member; reject duplicate and invalid identifiers",
+      "ok": true
+    },
+    {
+      "step": "Update member and search by name",
+      "ok": true
+    },
+    {
+      "step": "Archive images; register both template formats; verify statistics",
+      "ok": true
+    },
+    {
+      "step": "Reject duplicate template registration",
+      "ok": true
+    },
+    {
+      "step": "Reopen database and verify records/files",
+      "ok": true
+    },
+    {
+      "step": "Reject invalid algorithm result contracts",
+      "ok": true
+    },
+    {
+      "step": "Detect a missing template file",
+      "ok": true
+    },
+    {
+      "step": "Remove indexes/member while retaining files",
+      "ok": true
+    }
+  ],
+  "note": "Synthetic fixtures validate plumbing only, not recognition accuracy."
+}

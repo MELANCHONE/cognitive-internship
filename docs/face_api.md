@@ -16,7 +16,7 @@ models/
 └── face_recognition_sface_2021dec.onnx
 ```
 
-也可设置环境变量 `FACE_MODEL_DIR` 指定模型根目录。显式设置优先，其次使用项目模型目录。如两个项目模型都不存在，兼容原工作区的 `work/models/cognitive-internship/`，前提是仓库在 `work/program/` 下。外部目录支持两个权重平放，或分别保存在 `face_detection_yunet/` 和 `face_recognition_sface/` 下。模型、数据库、照片、模板及本地报告均不上传。
+也可设置环境变量 `FACE_MODEL_DIR` 指定模型根目录。显式设置优先，其次使用项目模型目录。如两个项目模型都不存在，兼容原工作区的 `work/models/cognitive-internship/`，前提是仓库在 `work/program/` 下。外部目录支持两个权重平放，或分别保存在 `face_detection_yunet/` 和 `face_recognition_sface/` 下。模型权重仍不上传；用户已允许 `data/` 中的数据库快照、照片、模板及报告按项目需要共享。
 
 ## 批量登记与实验
 
@@ -42,7 +42,7 @@ models/
 2. `validate` 固定最小分差 0.03，在验证集比较 10 个候选阈值。最小化组内未正确识别比例与组外误接受比例之和。并列时先选组外误接受率低者，再选最接近默认值 0.363 者。参数写入 `data/face_parameters.json`。验证集和测试集会检查文件内容重复，不能发现同一人的不同图片或重新编码的副本。
 3. `test` 用固定参数通过公共接口测量每张图，核对模板快照及验证集清单。组内、组外指标分别以各自有效输入为分母，无效输入单独统计。不要根据最终测试结果反复调参。若要迭代，请准备新一轮独立测试集。
 4. `face_report.py` 生成 `data/outputs/face/report.html`，含阈值对比、每人结果及需复查样本。该目录还有 enrollment.csv、validate.csv、test.csv、thresholds.csv 和两份 JSON 摘要。再次运行同一阶段会更新对应文件，需要保留多轮结果时请先归档。
-5. `--inspect` 只读检查实际数据库、索引和文件。所有成员仍需分别准备本地模型及数据，其他电脑只同步代码。
+5. `--inspect` 只读检查实际数据库、索引和文件。成员可同步代码和已提交的 `data/` 项目数据；模型权重仍需在各自电脑准备，数据库与源图、模板路径需配套。
 
 ## 成员 3 和成员 4 的调用方式
 
