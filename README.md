@@ -1,8 +1,37 @@
 # 小组成员人脸与指纹识别
 
-本目录目前完成 Python 开发环境准备，尚未添加识别程序和界面。
+本目录已完成 Python 环境准备、成员增删改查、模板索引维护、文件完整性检查、算法联调入口和成员管理调试页面。基于上传图片的人脸/指纹识别算法和最终业务界面由对应小组成员实现。
 
 开发前请先阅读：[接口设计与五人分工](docs/接口设计与五人分工.md)。其中统一了登记与识别接口、返回格式、成员库、模板保存格式、分工和验收要求。
+
+AI 开发任务会在修改前同步当前分支，完成验证后自动提交和推送，执行约定见 [AGENTS.md](AGENTS.md)。
+
+你负责的成员管理与系统集成，请阅读：[成员管理与集成](docs/成员管理与集成.md)。
+
+## 启动成员管理调试页面
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run member_debug.py
+```
+
+页面支持成员增删改查、筛选和移除模板索引、查看算法文件接入状态及执行数据完整性检查。你的工作范围为公共接口、成员库、模板索引和模块集成；摄像头及指纹仪采集功能已移除。
+
+## Debug 测试脚本
+
+默认在临时目录验证完整流程，不修改真实成员库：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/debug_members.py
+```
+
+只读检查实际数据，或执行自动回归测试：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/debug_members.py --inspect
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+JSON 报告导出与对接示例见[成员管理与集成](docs/成员管理与集成.md)。
 
 ## 环境
 

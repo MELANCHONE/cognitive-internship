@@ -11,3 +11,6 @@ data/
 *.db
 *.sqlite
 *.sqlite3
+
+# Vendor SDK, binaries and bundled fingerprint samples stay local.
+SDK/
