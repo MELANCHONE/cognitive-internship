@@ -14,3 +14,6 @@ data/
 
 # Vendor SDK, binaries and bundled fingerprint samples stay local.
 SDK/
+
+# Local OpenCV model weights
+*.onnx
