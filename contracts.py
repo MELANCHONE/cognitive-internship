@@ -62,3 +62,11 @@ class StorageError(RecognitionError):
 
 class InvalidImageError(ValueError):
     pass
+
+
+class AlgorithmNotReadyError(RecognitionError):
+    pass
+
+
+class AlgorithmContractError(RecognitionError):
+    pass
