@@ -158,7 +158,8 @@ class RealFaceGuiTests(IsolatedGuiCase):
         self.assertFalse(list((config.DATA_DIR / "uploads").iterdir()))
 
         self.page.file_uploader[1].clear().run()
-        self.upload(0, B.read_bytes(), "other.jpg")
+        # 共享组外数据中确有名为 .jpg 的图片，GUI 应当能够暂存和解码。
+        self.upload(0, B.read_bytes(), ".jpg")
         self.click("开始识别")
         self.assertEqual(self.page.session_state["last"][3]["status"], "unknown")
 

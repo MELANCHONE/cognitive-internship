@@ -117,7 +117,8 @@ def report(exc):
 
 
 def stage_file(folder, file, index):
-    suffix = Path(file.name).suffix.lower()
+    # 一些源图的完整文件名就是 .jpg，Path.suffix 对这种名字返回空串。
+    suffix = Path(file.name).suffix.lower() or file.name.lower()
     if suffix[1:] not in FORMATS:
         raise ValueError("不支持的图片格式")
     path = Path(folder) / f"sample_{index}{suffix}"

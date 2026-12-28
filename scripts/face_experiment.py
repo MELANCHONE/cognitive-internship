@@ -15,6 +15,7 @@ import face
 import integration
 import member_store as store
 from contracts import InvalidImageError, RecognitionError
+from member_mapping import face_member_mapping
 
 IDS = ("001", "002", "003", "004", "005")
 THRESHOLDS = (0.30, 0.35, 0.363, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70)
@@ -24,6 +25,7 @@ OUT = config.DATA_DIR / "outputs" / "face"
 
 def inputs(split):
     parent = config.DATA_DIR / "raw_faces" / split
+    mapping = face_member_mapping()
     groups = IDS if split == "enrollment" else (*IDS, "unknown")
     for label in groups:
         directory = parent / label
@@ -31,7 +33,8 @@ def inputs(split):
             for path in sorted(directory.iterdir()):
                 # 用完整文件名识别扩展名，以兼容名为 .jpg 的相机文件。
                 if path.is_file() and path.name.lower().endswith(EXTENSIONS):
-                    yield label, path
+                    # 原始目录不改名，业务标签统一到指纹成员编号；组外标签保留。
+                    yield mapping.get(label, label), path
 
 
 def digest(path):

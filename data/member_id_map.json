@@ -1,0 +1,13 @@
+{
+  "confirmed_by": "user",
+  "confirmed_on": "2026-12-28",
+  "canonical_ids": "fingerprint",
+  "face_raw_to_member": {
+    "001": "003",
+    "002": "001",
+    "003": "004",
+    "004": "002",
+    "005": "005"
+  },
+  "note": "raw_faces 目录保留人脸原编号；成员库、模板和综合识别使用指纹编号及 member_names.json 的姓名。"
+}

@@ -2,7 +2,7 @@
   "threshold": 0.363,
   "margin": 0.03,
   "source": "validation",
-  "gallery": "5795b589ded826ebaee0e209abeaf13c98c85cd1660d8f15cd9974695a7234d1",
+  "gallery": "e4d596df66e6c3b51248aa2bd5cb9a692d551711c7af026ac14e8aa98d0d05ee",
   "model": {
     "model": "face_recognition_sface_2021dec.onnx",
     "detector": "face_detection_yunet_2026may.onnx",
@@ -45,5 +45,12 @@
     "f6a4d826f22c6d1dfe5b7e99aec1810d87d843d96ece48c2e4db5e16c3821267",
     "f80ec8bf34a3e66444aebc3adf4daf6378afcfa3c8cff859aeb837eb1f47b34b",
     "ff63e0579a399958d7b04539d4b61d203290708089de9031574d444e29d93bca"
-  ]
+  ],
+  "member_id_mapping": {
+    "001": "003",
+    "002": "001",
+    "003": "004",
+    "004": "002",
+    "005": "005"
+  }
 }
