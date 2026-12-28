@@ -30,8 +30,9 @@ class CaptureError(RuntimeError):
 def capture_image(cancel: threading.Event, timeout: float = 20) -> np.ndarray:
     """Read one raw grayscale image using the vendor's stdcall C API.
 
-    No proprietary template or vendor matching is used. All handles belong to
-    this call/thread and are closed before returning, including cancellation.
+    The official combined acquisition API also fills a temporary vendor
+    template, which is discarded. No vendor matching is used. All handles
+    belong to this thread and are closed before returning or cancelling.
     """
     if sys.platform != "win32":
         raise CaptureError("Live20R 采集仅支持已安装厂商驱动的 Windows。")
@@ -47,10 +48,14 @@ def capture_image(cancel: threading.Event, timeout: float = 20) -> np.ndarray:
         "ZKFPM_GetDeviceCount": ([], ct.c_int),
         "ZKFPM_OpenDevice": ([ct.c_int], ct.c_void_p),
         "ZKFPM_CloseDevice": ([ct.c_void_p], ct.c_int),
+        "ZKFPM_DBInit": ([], ct.c_void_p),
+        "ZKFPM_DBFree": ([ct.c_void_p], ct.c_int),
+        "ZKFPM_SetParameters": ([ct.c_void_p, ct.c_int, ct.POINTER(ct.c_ubyte),
+                                  ct.c_uint], ct.c_int),
         "ZKFPM_GetParameters": ([ct.c_void_p, ct.c_int, ct.POINTER(ct.c_ubyte),
                                   ct.POINTER(ct.c_uint)], ct.c_int),
-        "ZKFPM_AcquireFingerprintImage": ([ct.c_void_p, ct.POINTER(ct.c_ubyte),
-                                            ct.c_uint], ct.c_int),
+        "ZKFPM_AcquireFingerprint": ([ct.c_void_p, ct.POINTER(ct.c_ubyte), ct.c_uint,
+                                       ct.POINTER(ct.c_ubyte), ct.POINTER(ct.c_uint)], ct.c_int),
     }
     for name, (args, result) in signatures.items():
         try:
@@ -63,13 +68,22 @@ def capture_image(cancel: threading.Event, timeout: float = 20) -> np.ndarray:
         if code == 1:
             raise CaptureError("SDK 已被初始化，请关闭其他采集程序后重试。")
         raise CaptureError(f"设备初始化失败（{code}），请检查 USB 连接和驱动。")
-    device = None
+    device = database = None
     try:
         if sdk.ZKFPM_GetDeviceCount() < 1:
             raise CaptureError("未发现指纹采集器，请接入 USB。")
         device = sdk.ZKFPM_OpenDevice(0)
         if not device:
             raise CaptureError("无法打开设备，请关闭其他采集软件。")
+        # Follow the supplied C demo: initialise the algorithm and enable the
+        # sensor's anti-fake acquisition, rather than assuming image-only mode.
+        database = sdk.ZKFPM_DBInit()
+        if not database:
+            raise CaptureError("厂商采集算法初始化失败。")
+        enabled = (ct.c_ubyte * 4)(1, 0, 0, 0)
+        code = sdk.ZKFPM_SetParameters(device, 2002, enabled, 4)
+        if code != 0:
+            raise CaptureError(f"设备防伪采集初始化失败（{code}）。")
         dimensions = []
         for param in (1, 2):
             value, size = (ct.c_ubyte * 4)(), ct.c_uint(4)
@@ -81,16 +95,28 @@ def capture_image(cancel: threading.Event, timeout: float = 20) -> np.ndarray:
         if not (32 <= width <= 4096 and 32 <= height <= 4096):
             raise CaptureError(f"设备返回异常图像尺寸：{width}×{height}。")
         buffer = (ct.c_ubyte * (width * height))()
+        template = (ct.c_ubyte * 2048)()
         deadline = time.monotonic() + timeout
         while not cancel.is_set() and time.monotonic() < deadline:
-            code = sdk.ZKFPM_AcquireFingerprintImage(device, buffer, len(buffer))
+            template_size = ct.c_uint(len(template))
+            code = sdk.ZKFPM_AcquireFingerprint(device, buffer, len(buffer), template, ct.byref(template_size))
             if code == 0:
+                value, size = (ct.c_ubyte * 4)(), ct.c_uint(4)
+                status = sdk.ZKFPM_GetParameters(device, 2004, value, ct.byref(size))
+                if status != 0 or size.value != 4:
+                    raise CaptureError(f"读取设备防伪状态失败（{status}）。")
+                if int.from_bytes(bytes(value), "little") & 31 != 31:
+                    raise CaptureError("设备防伪检查未通过，请抬起并重新放置手指。")
                 return np.ctypeslib.as_array(buffer).reshape(height, width).copy()
+            if code == -9:
+                raise CaptureError("已取图但厂商特征提取失败，请清洁采集面并重新放置手指。")
             if code != -8:  # SDK: ZKFP_ERR_CAPTURE (no usable frame yet).
                 raise CaptureError(f"指纹取图失败（{code}），请检查设备。")
             cancel.wait(0.15)
         raise CaptureError("采集已取消。" if cancel.is_set() else "采集超时，请抬起手指后重新采集。")
     finally:
+        if database:
+            sdk.ZKFPM_DBFree(database)
         if device:
             sdk.ZKFPM_CloseDevice(device)
         sdk.ZKFPM_Terminate()
@@ -139,6 +165,7 @@ def main() -> None:
     frame.pack(fill="both", expand=True)
     ttk.Label(frame, text="Live20R 指纹图片采集", font=("Microsoft YaHei", 17)).pack(anchor="w")
     ttk.Label(frame, text="每次按下“采集一张”后放好手指；保存后先抬起，再进行下一次独立采集。").pack(anchor="w", pady=8)
+    ttk.Label(frame, text="官方采集模式 v2 · 请先断开厂商 Demo，避免同时占用设备。").pack(anchor="w")
     row = ttk.Frame(frame)
     row.pack(fill="x", pady=8)
     member, purpose, finger = tk.StringVar(value="001"), tk.StringVar(value="登记"), tk.StringVar(value="右手食指")
