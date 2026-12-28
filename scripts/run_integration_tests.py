@@ -70,7 +70,7 @@ def source_versions():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="运行真实人脸、GUI、成员管理和模拟双路判定的完整回归。")
+    parser = argparse.ArgumentParser(description="运行真实人脸/指纹、GUI、成员管理和综合判定的完整回归。")
     parser.add_argument("--prepare-assets", action="store_true", help="显式补齐官方权重和公开测试图片")
     parser.add_argument("--report", type=Path, default=ROOT / "data/outputs/integration/test_results.json")
     arguments = parser.parse_args()
@@ -78,8 +78,15 @@ def main():
         parser.error("报告路径必须以 .json 结尾")
     report = {"created_at": datetime.now(timezone.utc).isoformat(), "successful": False,
               "source_versions": source_versions(),
-              "scope": "真实人脸功能/GUI/成员库；综合逻辑使用模拟指纹，不评估真实指纹和组员准确率",
-              "fingerprint_real_acceptance": "pending"}
+              "scope": "真实人脸/指纹功能、正式GUI、成员库及综合决策矩阵；不评估真实同人双模态准确率",
+              "fingerprint_validation": {
+                  "regression": "合成指纹算法测试，以及真实批次独立登记/查询的GUI功能测试",
+                  "real_batch": "batch_20261228_152734_restart",
+                  "full_batch_command": "python scripts/verify_fingerprint_api.py --batch batch_20261228_152734_restart",
+                  "full_batch_included_in_this_run": False,
+                  "groupout_false_accept_rate": None,
+                  "combined_pairing": "公开人脸与组员指纹按测试编号配对，仅用于功能验证，并非同一真人",
+              }}
     try:
         if arguments.prepare_assets:
             prepare_assets()

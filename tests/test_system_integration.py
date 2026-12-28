@@ -1,4 +1,4 @@
-"""跨分支联调：综合判定用模拟单路，正式 GUI 用真实人脸推理。"""
+"""跨分支联调：决策矩阵、真实人脸/指纹及正式 GUI；数据均隔离。"""
 
 from pathlib import Path
 import tempfile
@@ -17,6 +17,7 @@ import member_store
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "data" / "face_demo" / "samples"
 A, B = SAMPLES / "astronaut.png", SAMPLES / "grace_hopper.jpg"
+FINGERPRINT_BATCH = ROOT / "data/captures/batch_20261228_152734_restart"
 
 
 def single_result(modality, status="matched", member_id="001"):
@@ -101,12 +102,12 @@ class CombinedDispatchTests(unittest.TestCase):
         self.assertIsNone(final["member_id"])
 
 
-@unittest.skipUnless(A.is_file() and B.is_file(), "需准备公开人脸测试图片")
-class RealFaceGuiTests(unittest.TestCase):
+class IsolatedGuiCase(unittest.TestCase):
     def setUp(self):
         # 保持真实项目根路径，使 GUI 能发现 face.py；数据隔离在被忽略的目录内。
-        (ROOT / "data").mkdir(exist_ok=True)
-        directory = tempfile.TemporaryDirectory(prefix="system-test-", dir=ROOT / "data")
+        scratch = ROOT / "data/uploads"
+        scratch.mkdir(parents=True, exist_ok=True)
+        directory = tempfile.TemporaryDirectory(prefix="system-test-", dir=scratch)
         self.addCleanup(directory.cleanup)
         data = Path(directory.name)
         self.enterContext(patch.multiple(config, DATA_DIR=data, DB_PATH=data / "members.db"))
@@ -121,7 +122,10 @@ class RealFaceGuiTests(unittest.TestCase):
         self.page.file_uploader[index].upload(name, data, "image/png").run()
         self.assertFalse(self.page.exception)
 
-    def test_create_enroll_real_face_query_and_missing_fingerprint(self):
+
+@unittest.skipUnless(A.is_file() and B.is_file(), "需准备公开人脸测试图片")
+class RealFaceGuiTests(IsolatedGuiCase):
+    def test_create_enroll_real_face_query_and_empty_fingerprint_gallery(self):
         self.click("成员管理")
         self.page.text_input[0].set_value("公开样例成员")
         self.click("新建成员")
@@ -166,6 +170,107 @@ class RealFaceGuiTests(unittest.TestCase):
         self.click("重置")
         self.assertFalse(self.page.error)
         self.assertNotIn("last", self.page.session_state)
+
+
+@unittest.skipUnless(FINGERPRINT_BATCH.is_dir() and A.is_file() and B.is_file(),
+                     "需准备真实指纹批次和公开人脸功能样例")
+class RealFingerprintGuiTests(IsolatedGuiCase):
+    def samples(self, member_id, purpose):
+        paths = sorted((FINGERPRINT_BATCH / member_id / "right_index" / purpose).glob("*.png"))
+        self.assertTrue(paths, f"缺少 {member_id}/{purpose} 样本")
+        return paths
+
+    def enroll_fingerprints(self, member_ids=("001",)):
+        for mid in member_ids:
+            member_store.create_member(mid, "功能测试成员" + mid)
+            paths = self.samples(mid, "enrollment")
+            result = integration.enroll("fingerprint", mid, paths)
+            self.assertEqual(result["saved_count"], len(paths))
+            self.assertFalse(result["rejected"])
+
+    def test_gui_real_fingerprint_enrollment_query_clear_and_reset(self):
+        self.click("成员管理")
+        self.page.text_input[0].set_value("指纹功能测试成员")
+        self.click("新建成员")
+        self.page.radio[0].set_value("指纹").run()
+        paths = self.samples("001", "enrollment")
+        for path in paths:
+            self.page.file_uploader[0].upload(path.name, path.read_bytes(), "image/png")
+        self.page.run()
+        self.click("追加登记")
+        self.assertEqual(member_store.get_statistics()["fingerprint_template_count"], len(paths))
+        self.click("身份识别")
+        self.upload(1, self.samples("001", "evaluation")[0].read_bytes())
+        self.click("开始识别")
+        final = self.page.session_state["last"][3]
+        self.assertEqual((final["mode"], final["status"], final["member_id"]),
+                         ("fingerprint", "matched", "001"))
+        self.assertIsNone(final["face_result"])
+        self.assertTrue(Path(final["fingerprint_result"]["visualization_path"]).is_file())
+        self.page.file_uploader[1].clear().run()
+        self.assertNotIn("last", self.page.session_state)
+        self.assertTrue(next(item for item in self.page.button if item.label == "开始识别").disabled)
+        self.upload(1, self.samples("001", "evaluation")[0].read_bytes())
+        self.click("开始识别")
+        self.click("重置")
+        self.assertNotIn("last", self.page.session_state)
+        self.assertTrue(all(item.value is None for item in self.page.file_uploader))
+        self.assertTrue(member_store.check_integrity()["ok"])
+        self.assertFalse(list((config.DATA_DIR / "uploads").iterdir()))
+
+    def test_fingerprint_invalid_image_and_corrupt_upload(self):
+        self.enroll_fingerprints()
+        blank = cv2.imencode(".png", np.zeros((300, 300), np.uint8))[1].tobytes()
+        self.upload(1, blank)
+        self.click("开始识别")
+        final = self.page.session_state["last"][3]
+        self.assertEqual(final["status"], "invalid")
+        self.assertIsNone(final["member_id"])
+        self.assertIsNone(final["face_result"])
+        self.upload(1, b"not an image")
+        self.assertNotIn("last", self.page.session_state)
+        self.assertTrue(self.page.error)
+        self.assertTrue(next(item for item in self.page.button if item.label == "开始识别").disabled)
+        self.click("重置")
+        self.assertFalse(self.page.error)
+
+    def test_real_algorithms_combined_gui_decisions(self):
+        # 公开人脸与真实指纹只按测试编号配对，不能作为同一真人的双模态准确率。
+        self.enroll_fingerprints(("001", "002"))
+        self.assertEqual(integration.enroll("face", "001", [A])["saved_count"], 1)
+        self.upload(0, A.read_bytes(), "public-face.png")
+        self.upload(1, self.samples("001", "evaluation")[0].read_bytes())
+        self.click("开始识别")
+        final = self.page.session_state["last"][3]
+        self.assertEqual((final["mode"], final["status"], final["member_id"]),
+                         ("combined", "matched", "001"))
+        self.assertNotIn("score", final)
+
+        self.upload(1, self.samples("002", "evaluation")[0].read_bytes())
+        self.assertNotIn("last", self.page.session_state)
+        self.click("开始识别")
+        final = self.page.session_state["last"][3]
+        self.assertEqual(final["status"], "conflict")
+        self.assertIsNone(final["member_id"])
+        self.assertEqual(final["face_result"]["member_id"], "001")
+        self.assertEqual(final["fingerprint_result"]["member_id"], "002")
+
+        self.upload(0, B.read_bytes(), "other.jpg")
+        self.click("开始识别")
+        final = self.page.session_state["last"][3]
+        self.assertEqual(final["status"], "unconfirmed")
+        self.assertIsNone(final["member_id"])
+        self.assertEqual(final["face_result"]["status"], "unknown")
+        self.assertEqual(final["fingerprint_result"]["status"], "matched")
+
+        self.upload(1, cv2.imencode(".png", np.zeros((300, 300), np.uint8))[1].tobytes())
+        self.click("开始识别")
+        final = self.page.session_state["last"][3]
+        self.assertEqual(final["status"], "invalid")
+        self.assertIsNone(final["member_id"])
+        self.assertEqual(final["fingerprint_result"]["status"], "invalid")
+        self.assertTrue(member_store.check_integrity()["ok"])
+        self.assertFalse(list((config.DATA_DIR / "uploads").iterdir()))
 
 
 if __name__ == "__main__":
