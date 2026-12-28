@@ -1,0 +1,86 @@
+# 人脸识别模块与实验操作
+
+## 打开已登记的成员库
+
+双击 `scripts\start_face_demo.cmd`，保持终端打开。浏览器默认进入「正式库识别」，核对成员数和模板数，上传一张新照片后点击「开始识别」。切换输入后旧结果会清空。这个页面只查正式库，上传的临时文件在调用后自动清理。停止时按 Ctrl+C。
+
+如需维护成员，在仓库根目录运行 `.\.venv\Scripts\python.exe -m streamlit run member_debug.py`。编号与指纹共用，改名后下一次识别会显示最新姓名。移除索引后不再使用对应模板。仅使用已获授权的照片和成员资料。
+
+## 首次部署
+
+先按 README 安装 Python 3.11 及项目依赖。从 OpenCV Zoo 下载 [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) 和 [SFace](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) 的原始 ONNX 文件，避免 Git LFS 文本指针。默认按 `config.py` 放置在仓库根目录的 `models/` 中。
+
+```text
+models/
+├── face_detection_yunet_2026may.onnx
+└── face_recognition_sface_2021dec.onnx
+```
+
+也可设置环境变量 `FACE_MODEL_DIR` 指定模型根目录。显式设置优先，其次使用项目模型目录。如两个项目模型都不存在，兼容原工作区的 `work/models/cognitive-internship/`，前提是仓库在 `work/program/` 下。外部目录支持两个权重平放，或分别保存在 `face_detection_yunet/` 和 `face_recognition_sface/` 下。模型、数据库、照片、模板及本地报告均不上传。
+
+## 批量登记与实验
+
+在 `data/raw_faces/` 下按用途建目录。文件夹名必须保留编号前导零。每张图只放一个集合，不用同一张图的复制、镜像或连拍近重复图跨集合。组外人员不登记。
+
+| 子目录 | 存放内容 |
+|---|---|
+| `enrollment/001/` 至 `005/` | 每名成员的单人登记照 |
+| `validation/001/` 至 `005/` 和 `validation/unknown/` | 新拍的组内验证照及已获授权的组外验证照 |
+| `test/001/` 至 `005/` 和 `test/unknown/` | 独立采集的最终测试照 |
+
+在项目根目录依次运行以下命令。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/face_experiment.py enroll
+.\.venv\Scripts\python.exe scripts/face_experiment.py validate
+.\.venv\Scripts\python.exe scripts/face_experiment.py test
+.\.venv\Scripts\python.exe scripts/face_report.py
+.\.venv\Scripts\python.exe scripts/debug_members.py --inspect
+```
+
+1. `enroll` 自动为有登记照片、尚未建档的编号新建成员，显示名暂用“成员001”等，已有姓名保持不变。每张通过检测的源图单独归档，保存一份 NPZ 并新增一条 SQLite 索引。重复运行时按源文件 SHA-256 跳过已登记的相同文件。会追加新图，移走原始文件不会删除已登记模板。
+2. `validate` 固定最小分差 0.03，在验证集比较 10 个候选阈值。最小化组内未正确识别比例与组外误接受比例之和。并列时先选组外误接受率低者，再选最接近默认值 0.363 者。参数写入 `data/face_parameters.json`。验证集和测试集会检查文件内容重复，不能发现同一人的不同图片或重新编码的副本。
+3. `test` 用固定参数通过公共接口测量每张图，核对模板快照及验证集清单。组内、组外指标分别以各自有效输入为分母，无效输入单独统计。不要根据最终测试结果反复调参。若要迭代，请准备新一轮独立测试集。
+4. `face_report.py` 生成 `data/outputs/face/report.html`，含阈值对比、每人结果及需复查样本。该目录还有 enrollment.csv、validate.csv、test.csv、thresholds.csv 和两份 JSON 摘要。再次运行同一阶段会更新对应文件，需要保留多轮结果时请先归档。
+5. `--inspect` 只读检查实际数据库、索引和文件。所有成员仍需分别准备本地模型及数据，其他电脑只同步代码。
+
+## 成员 3 和成员 4 的调用方式
+
+界面将图片保存到独立的临时路径，调用后清理。组内单路识别使用公共入口，双路综合结论由集成层处理。编号应已在成员库存在。
+
+```python
+import integration
+from contracts import RecognitionError
+
+def register(member_id, image_paths):
+    return integration.enroll("face", member_id, image_paths)
+
+def query(image_path):
+    try:
+        result = integration.identify("face", image_path)
+    except RecognitionError as error:
+        return f"识别服务异常 · {error}"
+    if result["status"] == "matched":
+        return f"{result['member_id']} · {result['name']}"
+    if result["status"] == "unknown":
+        return "组外成员"
+    return result["message"]
+```
+
+- `face.enroll(member_id, image_paths)` 返回 member_id、modality、saved_count、rejected、message。每个失败项含 path 与 reason。空列表或成员不存在抛出 ValueError。系统异常前已成功登记的模板仍保留，重新运行跳过重复项。
+- `face.identify(image_path)` 返回 status、member_id、name、score、metric、message、visualization_path。仅 matched 返回身份。低分或候选不明确返回 unknown。坏图、无人脸和多人脸返回 invalid，不给分。分数采用 cosine_similarity，未计算时分数与指标为 None。默认不写待查照片和标注图，visualization_path 为 None。
+- 模型缺失、空库和模板损坏分别抛出 ModelLoadError、GalleryEmptyError、StorageError。公共基类为 RecognitionError。单张登记生成归一化的 128 维 float32 数组 embedding，使用 `allow_pickle=False` 读取。模板元数据记录模型、预处理版本、维度和源图摘要。版本不兼容时请重新登记。
+
+单独联调可在 PowerShell 中运行以下示例，将路径替换为本机文件。手工登记前需先创建成员。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo_face.py enroll 001 "待登记照片.jpg"
+.\.venv\Scripts\python.exe scripts/demo_face.py identify "待识别照片.jpg"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+## 独立测试与算法
+
+YuNet 在最长边不超过 1280 的图上检测人脸，分数门限 0.85。将关键点还原至原图后使用 SFace 对齐到 112×112，得到单位特征向量。比较所有模板，每名成员取最高分。低于识别阈值、前两名并列或不同成员的分差小于最小分差时拒识。分数不等于身份概率。本项目未实现活体检测。
+
+「个人测试」使用当前会话的临时库，可手动调参，不改动正式登记或正式参数。「样例演示」可使用本地 `data/face_demo/samples/` 下的 scikit-image astronaut.png 和 Matplotlib grace_hopper.jpg。缺少样例时相应用例会跳过。低层调试函数 extract_face_feature、match_feature 和 recognize_face 仅用于内存实验，它们的详细状态与正式接口不同。
