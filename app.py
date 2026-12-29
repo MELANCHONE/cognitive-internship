@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from time import perf_counter, sleep
+from time import perf_counter
 
 import cv2
 import streamlit as st
@@ -37,6 +37,7 @@ header[data-testid=stHeader]{visibility:hidden;height:0}
 .st-key-top button:is([kind=secondary],[kind=primary]){background:none;color:#46596e;border:0;border-radius:0}
 .st-key-top button[kind=primary]{color:#154f8c;border-bottom:2px solid #245994}
 .st-key-inputs,.st-key-output,.st-key-reg,.st-key-library{background:white;border:1px solid #d6dde6;border-radius:6px;padding:18px 22px}
+.resultBlank{min-height:140px;background:#f8fafc;border:1px solid #dce3eb;border-radius:7px}
 .sectionTitle{font-size:17px;font-weight:650;color:#1f3248}
 .helpText,.stApp [data-testid=stCaptionContainer] p{color:#556579;font-size:14px}
 .emptyImage,.sample{height:clamp(160px,24vh,242px);display:flex;flex-direction:column;justify-content:center;
@@ -67,8 +68,8 @@ background:#f5f7fa!important;color:#233d61!important;-webkit-text-fill-color:#23
 .brand{border-color:#087e77;color:#163a44}
 .st-key-top button[kind=primary]{color:#076b65;border-color:#087e77}
 .stApp :is(.st-key-inputs,.st-key-reg,.st-key-library) button:is([kind=primary],[kind=primaryFormSubmit]):enabled{background:#086e66;border-color:#086e66}
-.st-key-face,.compare.face{--ink:#00766b;--tint:#ecf7f5}
-.st-key-fingerprint,.compare.fingerprint{--ink:#a65621;--tint:#fff4e8}
+.st-key-face{--ink:#00766b;--tint:#ecf7f5}
+.st-key-fingerprint{--ink:#a65621;--tint:#fff4e8}
 :is(.st-key-face,.st-key-fingerprint) .sectionTitle{display:flex;align-items:center;gap:9px}
 :is(.st-key-face,.st-key-fingerprint) .sectionTitle:before{content:"";height:14px;width:4px;background:var(--ink)}
 .emptyImage,.sample{border-radius:6px;background:var(--tint);position:relative;color:var(--ink);
@@ -78,34 +79,21 @@ border-color:color-mix(in srgb,var(--ink) 18%,white)}
 .emptyImage:before{left:12px;top:12px;border-left:2px solid;border-top:2px solid}
 .emptyImage:after{right:12px;bottom:12px;border-bottom:2px solid;border-right:2px solid}
 :is(.st-key-face,.st-key-fingerprint) [data-testid=stFileUploaderDropzone] button[kind=secondary]{color:var(--ink)}
-.compare{display:flex;align-items:center;gap:12px;margin:8px 0 14px;color:#51616e;font-size:13px}
-.query,.candidate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.query{min-width:68px;font-weight:600;color:var(--ink)}
-.query img{height:50px;width:58px;object-fit:contain;border-radius:4px;background:var(--tint)}
-.queue{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:1;gap:8px}
-.candidate{background:#f4f6f8;min-height:73px;border:1px solid #dde4e8;border-radius:6px;
-font:14px Consolas,monospace;position:relative;transition:background .15s}
-.candidate img{width:38px;height:38px;object-fit:contain;opacity:.58;filter:grayscale(1)}
-.candidate.on{color:var(--ink);border:2px solid var(--ink);background:var(--tint);font-weight:bold}
-.candidate.on img{filter:none;opacity:1}
-.candidate.on:after{content:"";position:absolute;top:38%;width:72%;height:2px;background:var(--ink);
-box-shadow:0 0 6px var(--ink);animation:lineScan .35s ease-in-out alternate infinite}
-@keyframes lineScan{from{top:12%}to{top:65%}}
-.compare strong{color:var(--ink);font-size:20px}
 .identity{padding:15px;gap:22px;background:#e8f6f1;border:1px solid #99cdbb;border-radius:7px;
-margin-bottom:6px;animation:arrive .3s ease-out}
-@keyframes arrive{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+margin-bottom:6px}
 .identity .portrait{width:96px;height:108px;object-fit:contain;background:#fff;border-radius:5px;border:2px solid white}
 .identity b{color:#036453;font-size:15px;margin:0}
 .identity strong{display:block;color:#0c3535;font-size:27px;line-height:1.4;margin:5px 0}
 .identity span{font-size:14px;color:#34545b}
+.identity.unknown{background:#fcebec;border-color:#efb6bb}
+.identity.unknown strong{color:#872737;letter-spacing:.05em}
+.identity.unknown b{color:#a43b49}
+.identity .anonymous{width:96px;height:108px;overflow:hidden;border-radius:6px;
+background:#f3e8ea;border:2px solid #ffffff80;flex-shrink:0}
+.identity .anonymous img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) blur(5px);transform:scale(1.14)}
 .identity.problem{background:#fff5e9;border-color:#e9ceab}
 .problem b{color:#91441e;font-size:18px}
-.resultHead{font-size:16px;font-weight:600;color:#153c48}
-.st-key-example button{background:none!important;border:none!important;color:#316585!important;padding:0}
-@media(prefers-reduced-motion:reduce){.candidate.on:after,.identity{animation:none}}
-@media(max-width:680px){.compare{gap:4px}.queue{gap:3px}.query{min-width:42px}.query img,.candidate img{width:30px;height:32px}
-.candidate{min-height:59px;font-size:11px}.identity strong{font-size:21px}.identity{gap:12px}}
+@media(max-width:680px){.identity strong{font-size:21px}.identity{gap:12px}}
 </style>""")
 
 
@@ -169,7 +157,7 @@ def summary(results):
         if result["status"] == "matched" and result.get("member_id"):
             return label+"识别成功", f'{result["name"]} · 编号 {result["member_id"]}', False
         if result["status"] == "unknown":
-            return "组外成员", f"未匹配到已登记的{label}样本。", True
+            return "非组内成员", f"未匹配到已登记的{label}样本。", True
         return "输入无效，请重新上传" if result["status"] == "invalid" else "识别服务异常", result.get("message") or "请检查输入或算法接口。", True
     first, second = results.values()
     statuses = {first["status"], second["status"]}
@@ -184,7 +172,7 @@ def summary(results):
             return "综合识别通过", f'均匹配到 {first["name"]} · 编号 {first["member_id"]}', False
         return "人脸与指纹结果不一致，请重新上传", "", True
     if statuses == {"unknown"}:
-        return "组外成员", "两项均未匹配到已登记成员。", True
+        return "非组内成员", "两项均未匹配到已登记成员。", True
     return "综合验证未通过，请重新上传或检查登记样本", "", True
 
 
@@ -264,68 +252,27 @@ def image_input(mode, label, hint):
         return file, uri
 
 
-def example_portrait(index):
-    hair = ["M13 28Q9 4 31 6Q55 2 50 29L41 15L19 23Z",
-            "M10 48V24Q10 4 32 4Q54 4 54 25V48L46 46V22L31 12L17 22V46Z",
-            "M14 27Q7 4 33 5Q56 3 49 28L44 17H20Z"][index % 3]
-    color = ["#578f9b", "#6d83a6", "#318977", "#886e93", "#9a714e"][index % 5]
-    return svg_uri(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+def anonymous_portrait():
+    return svg_uri("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
       <rect width="64" height="64" fill="#edf3f5"/>
-      <path d="M2 65Q6 48 32 49Q58 48 62 65" fill="{color}"/>
+      <path d="M2 65Q6 48 32 49Q58 48 62 65" fill="#578f9b"/>
       <rect x="26" y="39" width="12" height="15" rx="4" fill="#e0ae8e"/>
       <ellipse cx="32" cy="29" rx="16" ry="20" fill="#f4cdb1"/>
-      <path d="{hair}" fill="#29424c"/><g fill="#193544">
+      <path d="M13 28Q9 4 31 6Q55 2 50 29L41 15L19 23Z" fill="#29424c"/><g fill="#193544">
       <circle cx="24" cy="29" r="1.5"/><circle cx="40" cy="29" r="1.5"/></g>
       <path d="M27 38q5 4 10 0" stroke="#995d53" fill="none"/></svg>""")
 
 
-def gallery_ids(modes):
-    """界面只取有模板的成员编号，不向浏览器发送未匹配成员的登记图。"""
-    return {mode: sorted({r["member_id"] for r in member_store.list_templates(mode)})
-            for mode in modes}
-
-
-def show_gallery(slot, galleries, previews, demo=False):
-    """轮播登记编号，不假定算法的内部遍历顺序或逐人得分。"""
-    total = max((len(ids) for ids in galleries.values()), default=0)
-    if not total:
-        slot.info("正在查询成员库…")
-        return
-    rows = []
-    for mode, ids in galleries.items():
-        if not ids:
-            continue
-        label = "人脸" if mode == "face" else "指纹"
-        icon = channel_icon(mode)
-        source = previews.get(mode) or icon
-        tiles = []
-        for i, mid in enumerate(ids):
-            img = example_portrait(i) if demo and mode == "face" else icon
-            tiles.append(f'<img src="{img}" alt="">{escape(str(mid))}')
-        rows.append((mode, label, source, tiles))
-    for step in range(total):
-        parts = ['<div class="resultHead">' + ("比对示例" if demo else "资料库比对") + '</div>']
-        for mode, label, source, tiles in rows:
-            items = "".join(f'<div class="candidate {"on" if i == step else ""}">{tile}</div>'
-                            for i, tile in enumerate(tiles))
-            parts.append(f'<div class="compare {mode}"><div class="query"><img src="{source}" alt="待测图">'
-                         f'{label}样本</div><strong>→</strong><div class="queue">{items}</div></div>')
-        slot.html("".join(parts))
-        sleep((.32 if demo else .19) + .18 * (step / max(1, total-1))**2)
+def unknown_card():
+    st.html(f'<div class="identity unknown" role="status">'
+            f'<div class="anonymous"><img src="{anonymous_portrait()}" alt="匿名头像"></div>'
+            '<div><b>匹配失败</b><strong>非组内成员</strong></div></div>')
 
 
 def matched_card(name, mid, photo, source, heading):
     picture = f'<img class="portrait" src="{photo}" alt="{source}" title="{source}">' if photo else ""
     st.html(f'<div class="identity matched">{picture}<div><b>✓　{escape(heading)}</b>'
             f'<strong>{escape(str(name))}</strong><span>成员编号　{escape(str(mid))}</span></div></div>')
-
-
-def show_example(slot, modes):
-    ids = [f"{i:03d}" for i in range(1, 6)]
-    show_gallery(slot, {mode: ids for mode in modes}, {}, demo=True)
-    slot.empty()
-    matched_card("示例成员", "003", example_portrait(2), "示例头像", "匹配成功 · 演示")
-    st.caption("示例数据，不使用上传的图片。")
 
 
 def query_files(files):
@@ -358,14 +305,18 @@ def result_panel(results, timings, final, previews):
         member = final
         heading = {
             "matched": "综合识别通过" if len(results)==2 else "识别成功",
-            "unknown": "组外成员", "invalid": "输入无效，请重新上传",
+            "unknown": "非组内成员", "invalid": "输入无效，请重新上传",
             "conflict": "人脸与指纹结果不一致，请重新上传",
             "unconfirmed": "综合验证未通过，请重新上传或检查登记样本",
             "error": "识别服务异常",
         }[final["status"]]
         message = final["message"] if final["message"] != heading else ""
         row("识别总耗时", f'{timings["total"]:.0f} ms')
-    if not warn:
+    unknown = (final["status"] == "unknown" if final is not None
+               else all(r["status"] == "unknown" for r in results.values()))
+    if unknown:
+        unknown_card()
+    elif not warn:
         mid = member["member_id"]
         member = member_store.get_member(mid)
         if not member:
@@ -385,7 +336,7 @@ def result_panel(results, timings, final, previews):
             if result["status"] == "matched":
                 detail = f'{result["name"]}（{result["member_id"]}）'
             elif result["status"] == "unknown":
-                detail = "组外成员"
+                detail = "非组内成员"
             row(kind+"识别", detail)
             if result.get("score") is not None:
                 metric = {"cosine_similarity": "余弦相似度", "inlier_ratio": "内点比例"}
@@ -406,7 +357,6 @@ def request_query():
 
 def recognition():
     files, previews = {}, {}
-    modules = integration.get_algorithm_status()
     with st.container(key="inputs"):
         st.html('<div class="helpText">上传人脸或指纹即可识别，同时上传可核对是否为同一人。</div>')
         inputs = [("face", "人脸照片", "单人正面照"), ("fingerprint", "指纹图像", "与登记时相同的手指")]
@@ -428,26 +378,15 @@ def recognition():
             st.button("重置", on_click=reset)
             st.button("开始识别", type="primary", disabled=not ready or run, on_click=request_query)
     with st.container(key="output"):
-        with st.container(horizontal=True, vertical_alignment="center"):
-            with st.container(width="stretch"):
-                title("识别结果")
-            example = st.button("查看比对示例", key="example", icon=":material/play_circle:")
-        gallery = st.empty()
-        if example:
-            state.pop("last", None)
-            show_example(gallery, tuple(files) or tuple(MODES.values()))
+        title("识别结果")
+        if "last" not in state:
+            st.html('<div class="resultBlank" aria-hidden="true"></div>')
+        if not files:
             return
         if run:
             state.pop("last", None)
             try:
-                galleries = gallery_ids(files)
-                with st.spinner("正在识别…"), ThreadPoolExecutor(max_workers=1) as pool:
-                    job = pool.submit(query_files, files)
-                    show_gallery(gallery, galleries, previews)
-                    if not job.done():
-                        gallery.info("正在获取识别结果…")
-                    state["last"] = (token, *job.result())
-                    gallery.empty()
+                state["last"] = (token, *query_files(files))
             except Exception as exc:
                 errors = {m: {"status": "error", "message": str(exc)} for m in files}
                 state["last"] = (token, errors, {}, None)
@@ -456,13 +395,7 @@ def recognition():
             _, results, timings, final = state["last"]
             result_panel(results, timings, final, previews)
         else:
-            unavailable = [label[:2] for label,m in MODES.items()
-                           if not modules[m]["source_present"] and (not files or m in files)]
-            if unavailable:
-                st.caption("、".join(unavailable)+"识别模块尚未接入。")
-            elif not files:
-                st.caption("请至少上传一种图片。")
-            elif ready:
+            if ready:
                 st.caption("图片已载入，点击「开始识别」。")
             else:
                 st.caption("请更换或移除无法读取的图片。")
