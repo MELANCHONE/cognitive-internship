@@ -44,6 +44,46 @@ class UiTests(unittest.TestCase):
     def html(self):
         return "".join(e.value for e in self.page.get("html"))
 
+    def test_empty_result_panel(self):
+        self.assertIn("识别结果", self.html())
+        self.assertIn('class="resultBlank"', self.html())
+        self.upload(0)
+        self.click("重置")
+        self.assertIn("识别结果", self.html())
+        self.assertIn('class="resultBlank"', self.html())
+        self.assertFalse(any("未接入" in c.value or "无法读取" in c.value for c in self.page.caption))
+
+    def test_no_examples(self):
+        self.assertFalse(any("示例" in button.label for button in self.page.button))
+        self.assertNotIn('class="identity matched"', self.html())
+        self.assertNotIn('class="identity unknown"', self.html())
+        self.query.assert_not_called()
+
+    def test_unknown_card(self):
+        self.query.return_value = result(status="unknown")
+        for i in (0, 1):
+            self.upload(i)
+            self.click("开始识别")
+            self.assertIn("非组内成员", self.html())
+            self.assertIn('class="anonymous"', self.html())
+            self.assertNotIn("成员001", self.html())
+            self.click("重置")
+
+    def test_no_animation_on_recognition(self):
+        for inputs in ((0,), (1,), (0, 1)):
+            with self.subTest(inputs=inputs):
+                for i in inputs:
+                    self.upload(i)
+                self.click("开始识别")
+                self.assertIn('class="identity matched"', self.html())
+                self.assertIn("成员001", self.html())
+                self.assertNotIn('class="resultBlank"', self.html())
+                self.assertNotIn("animation:arrive", self.html())
+                self.assertNotIn("lineScan", self.html())
+                if 0 in inputs:
+                    self.assertIn('class="portrait"', self.html())
+                self.click("重置")
+
     def test_single_and_clear(self):
         for i, mode in enumerate(("face", "fingerprint")):
             self.upload(i)
@@ -62,7 +102,7 @@ class UiTests(unittest.TestCase):
             (result("001"), result("001"), "综合识别通过"),
             (result("001"), result("002"), "人脸与指纹结果不一致"),
             (result("001"), result(status="unknown"), "综合验证未通过"),
-            (result(status="unknown"), result(status="unknown"), "组外成员"),
+            (result(status="unknown"), result(status="unknown"), "非组内成员"),
             (result(status="invalid"), result("001"), "输入无效"),
             (result("001"), RuntimeError("指纹模块缺失"), "识别服务异常"),
         ]
@@ -77,7 +117,19 @@ class UiTests(unittest.TestCase):
                 self.query.side_effect = identify
                 self.click("开始识别")
                 self.assertIn(expected, self.html())
+                self.assertEqual('class="identity unknown"' in self.html(), expected == "非组内成员")
                 self.assertEqual('class="identity matched"' in self.html(), expected == "综合识别通过")
+
+    def test_fingerprint_uses_registered_portrait(self):
+        photo = config.DATA_DIR / "enrollment" / "face.png"
+        photo.parent.mkdir(parents=True, exist_ok=True)
+        photo.write_bytes(self.image)
+        self.upload(1)
+        templates = [dict(member_id="001", source_image_path=str(photo))]
+        with patch.object(member_store, "list_templates", return_value=templates):
+            self.click("开始识别")
+            self.assertIn('alt="登记照"', self.html())
+            self.assertIn("成员001", self.html())
 
     def test_unified_entry(self):
         self.upload(0)
