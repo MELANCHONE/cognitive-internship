@@ -1,0 +1,25 @@
+{
+  "sample_id": "20261229T065505668068Z_5488ef56",
+  "member_id": "003",
+  "name": "赵亿",
+  "finger": "右手食指",
+  "purpose": "supplemental_enrollment",
+  "planned_pose": "指腹靠指尖区域",
+  "pose_index": 3,
+  "actual_pose_verified": false,
+  "captured_at_utc": "2026-12-29T06:55:05.668068+00:00",
+  "quality_passed": true,
+  "quality_reasons": [],
+  "quality_metrics": {
+    "foreground_fraction": 0.4106,
+    "foreground_contrast": 235.0,
+    "foreground_laplacian_variance": 21401.9,
+    "foreground_orb_points": 2000,
+    "gate_version": "local-basic-quality-v1"
+  },
+  "raw_pixel_sha256": "472f101eb4ffef15485e41f69d2dd8bf47a52e5de058cba8579035a01f553fe0",
+  "image_path": "data/captures/supplement_20261229_144916_7b3b/003/right_index/enrollment/04_tip_20261229T065505668068Z_5488ef56.png",
+  "note": "基础质量筛查通过不保证身份匹配；采集身份及指腹部位由操作者核对。",
+  "batch_id": "supplement_20261229_144916_7b3b",
+  "sha256": "6f91395e732ecbef729de0c0d961e0bb644286533bbad7e76912a68e5690bb31"
+}

@@ -1,0 +1,25 @@
+{
+  "sample_id": "20261229T065817469412Z_e3f0921c",
+  "member_id": "005",
+  "name": "王艺琳",
+  "finger": "右手拇指",
+  "purpose": "supplemental_enrollment",
+  "planned_pose": "指腹居中",
+  "pose_index": 0,
+  "actual_pose_verified": false,
+  "captured_at_utc": "2026-12-29T06:58:17.469412+00:00",
+  "quality_passed": true,
+  "quality_reasons": [],
+  "quality_metrics": {
+    "foreground_fraction": 0.7347,
+    "foreground_contrast": 232.0,
+    "foreground_laplacian_variance": 15269.56,
+    "foreground_orb_points": 2000,
+    "gate_version": "local-basic-quality-v1"
+  },
+  "raw_pixel_sha256": "871cdd46763265d60f2d2bf6481c8f9735729f23449ca0548c0f3df2fa640e0d",
+  "image_path": "data/captures/supplement_20261229_144916_7b3b/005/right_thumb/enrollment/01_center_20261229T065817469412Z_e3f0921c.png",
+  "note": "基础质量筛查通过不保证身份匹配；采集身份及指腹部位由操作者核对。",
+  "batch_id": "supplement_20261229_144916_7b3b",
+  "sha256": "c17261150b3dab9d6d4ef8566f32a33b40aab65b9ac6f0d11e4c86c9710b150d"
+}

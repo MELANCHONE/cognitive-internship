@@ -1,0 +1,25 @@
+{
+  "sample_id": "20261229T065254024533Z_8a69a284",
+  "member_id": "001",
+  "name": "雷铠荣",
+  "finger": "右手拇指",
+  "purpose": "supplemental_enrollment",
+  "planned_pose": "指腹靠指尖区域",
+  "pose_index": 3,
+  "actual_pose_verified": false,
+  "captured_at_utc": "2026-12-29T06:52:54.024533+00:00",
+  "quality_passed": true,
+  "quality_reasons": [],
+  "quality_metrics": {
+    "foreground_fraction": 0.3324,
+    "foreground_contrast": 236.0,
+    "foreground_laplacian_variance": 15912.37,
+    "foreground_orb_points": 2000,
+    "gate_version": "local-basic-quality-v1"
+  },
+  "raw_pixel_sha256": "d6d7429a8a4bfe8d9eea09c84cda3afd190f2c0a1170cf51f363142679d0c63a",
+  "image_path": "data/captures/supplement_20261229_144916_7b3b/001/right_thumb/enrollment/04_tip_20261229T065254024533Z_8a69a284.png",
+  "note": "基础质量筛查通过不保证身份匹配；采集身份及指腹部位由操作者核对。",
+  "batch_id": "supplement_20261229_144916_7b3b",
+  "sha256": "4ef8c79776ea400641cced9cd8bf329c1c840b58d9b659919d749b28c304293b"
+}
