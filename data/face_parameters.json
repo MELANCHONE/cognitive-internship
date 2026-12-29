@@ -1,5 +1,5 @@
 {
-  "threshold": 0.363,
+  "threshold": 0.5,
   "margin": 0.03,
   "source": "validation",
   "gallery": "5795b589ded826ebaee0e209abeaf13c98c85cd1660d8f15cd9974695a7234d1",
