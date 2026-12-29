@@ -51,6 +51,23 @@ class TestFaceStorage(unittest.TestCase):
         stats = summarize(rows)
         self.assertEqual((stats["accuracy"], stats["far"], stats["invalid"]), (0.5, 1, 2))
 
+    def test_low_score_rejected_even_with_clear_lead(self):
+        # 用合成单位向量复现组外误认的分数区间，不需要当事人的照片。
+        query, other = np.eye(128)[:2]
+        gallery = {mid: score * query + np.sqrt(1 - score**2) * other
+                   for mid, score in (("001", 0.4275), ("002", 0.3929))}
+        old = face.match_feature(query, gallery, threshold=0.363)
+        self.assertEqual(old["status"], "matched")
+        self.assertGreater(old["gap"], face.DEFAULT_MARGIN)
+        with patch("face._engine"), patch("face._extract", return_value=query), \
+                patch("face._gallery", return_value=(gallery, {"001": "测试一"})):
+            result = integration.identify_inputs(face_image_path="query.jpg")
+        for item in (result, result["face_result"]):
+            self.assertEqual(item["status"], "unknown")
+            self.assertIsNone(item["member_id"])
+            self.assertIsNone(item["name"])
+        self.assertAlmostEqual(result["face_result"]["score"], 0.4275)
+
     def test_repeat_across_splits(self):
         for split in ["validation", "test"]:
             folder = config.DATA_DIR / "raw_faces" / split / "unknown"

@@ -5,8 +5,8 @@ from numbers import Real
 
 import numpy as np
 
-# OpenCV SFace 教程的 LFW 起点。组内采集后请用独立验证集标定。
-DEFAULT_THRESHOLD = 0.363
+# 当前五人库按每人最高模板分匹配。采用验证集组内、组外分数间隙中部的候选值。
+DEFAULT_THRESHOLD = 0.50
 DEFAULT_MARGIN = 0.03
 DIMENSION = 128
 

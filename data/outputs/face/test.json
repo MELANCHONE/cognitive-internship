@@ -1,9 +1,9 @@
 {
   "stage": "test",
-  "threshold": 0.363,
+  "threshold": 0.5,
   "margin": 0.03,
   "gallery": "5795b589ded826ebaee0e209abeaf13c98c85cd1660d8f15cd9974695a7234d1",
-  "mean_ms": 85.72,
+  "mean_ms": 84.16,
   "total": 31,
   "valid_member": 26,
   "valid_unknown": 3,
