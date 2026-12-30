@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import cv2
 import numpy as np
@@ -69,6 +69,20 @@ class TestMatching(unittest.TestCase):
 
 
 class TestEnvironment(unittest.TestCase):
+    def test_detection_retries_only_for_empty_results(self):
+        engine = get_engine()
+        detector = Mock()
+        pair = np.ones((2, 15), np.float32)
+        detector.detect.side_effect = [(1, None), (1, pair)]
+        with patch.object(engine, "detector", detector):
+            rows, aligned, vector = engine.analyze(np.zeros((480, 640, 3), np.uint8))
+        self.assertEqual([c.args[0] for c in detector.setInputSize.call_args_list],
+                         [(640, 480), (320, 240)])
+        np.testing.assert_array_equal(rows[:, :14], np.full((2, 14), 2))
+        np.testing.assert_array_equal(rows[:, 14], [1, 1])
+        self.assertIsNone(aligned)
+        self.assertIsNone(vector)
+
     def test_bad_image(self):
         for source in (b"", b"bad jpg", None, ROOT / "missing.jpg",
                        np.ones((10, 10), np.float32), np.zeros((2, 3, 2), np.uint8)):
@@ -96,6 +110,20 @@ class TestEnvironment(unittest.TestCase):
 
 @unittest.skipUnless(A.is_file() and B.is_file(), "请按接口说明准备两张可选样例图片")
 class TestPhotos(unittest.TestCase):
+    def test_close_up_camera_portrait(self):
+        # 从公开样例模拟近距离竖拍，单次长边 1280 检测会漏掉这张大脸。
+        portrait = cv2.resize(decode_image(A)[30:185, 161:285], (1024, 1280))
+        enrolled = extract_face_feature(A)["feature"]
+        result = recognize_face(portrait, {"001": [enrolled]}, return_images=True)
+        self.assertEqual(result["status"], "matched")
+        self.assertEqual(result["face_count"], 1)
+        self.assertEqual(result["aligned"].shape, (112, 112, 3))
+        detected = result["faces"][0]
+        x, y, w, h = detected["bbox"]
+        self.assertTrue(x < 512 < x + w and y < 800 < y + h)
+        # 样例鼻尖约为 (220, 125)，应按裁剪、放大后的原图坐标返回。
+        np.testing.assert_allclose(detected["landmarks"][2], (487, 785), atol=90)
+
     def test_feature_inputs(self):
         data = A.read_bytes()
         original = decode_image(A)

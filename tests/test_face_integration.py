@@ -105,6 +105,17 @@ class TestFaceStorage(unittest.TestCase):
             integration.identify("face", new_photo)
 
     @unittest.skipUnless(A.exists(), "需要本地样例图片")
+    def test_gallery_accepts_legacy_preprocessing_only_for_same_model(self):
+        integration.enroll("face", "001", [A])
+        template = store.list_templates("face")[0]
+        template["metadata"]["preprocessing"] = "yunet-1280-0.85-sface-align112-l2-v1"
+        with patch.object(store, "list_templates", return_value=[template]):
+            self.assertIn("001", face._gallery()[0])
+            template["metadata"]["model"] = "unknown.onnx"
+            with self.assertRaises(StorageError):
+                face._gallery()
+
+    @unittest.skipUnless(A.exists(), "需要本地样例图片")
     def test_failure_cleanup(self):
         with patch("face.store.add_template", side_effect=StorageError("写入失败")):
             with self.assertRaises(StorageError):
@@ -126,4 +137,15 @@ class TestFaceStorage(unittest.TestCase):
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertEqual(app.warning[0].value, "组外成员")
+        app.main.radio[0].set_value("摄像头拍照").run()
+        self.assertFalse(app.warning)
+        self.assertFalse(app.file_uploader)
+        portrait = cv2.resize(decode_image(A)[30:185, 161:285], (1024, 1280))
+        jpeg = cv2.imencode(".jpg", portrait)[1].tobytes()
+        app.camera_input[0].upload("camera.jpg", jpeg, "image/jpeg").run()
+        app.button[0].click().run()
+        self.assertFalse(app.exception)
+        self.assertIn("001", app.success[0].value)
+        app.camera_input[0].clear().run()
+        self.assertFalse(app.success)
         self.assertFalse(list((config.DATA_DIR / "uploads").iterdir()))

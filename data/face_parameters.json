@@ -2,12 +2,12 @@
   "threshold": 0.5,
   "margin": 0.03,
   "source": "validation",
-  "gallery": "5795b589ded826ebaee0e209abeaf13c98c85cd1660d8f15cd9974695a7234d1",
+  "gallery": "44cd57af096197a18a77a27c429a65509f97ca57c274902112ac765555fdadea",
   "model": {
     "model": "face_recognition_sface_2021dec.onnx",
     "detector": "face_detection_yunet_2026may.onnx",
     "dimension": 128,
-    "preprocessing": "yunet-1280-0.85-sface-align112-l2-v1"
+    "preprocessing": "yunet-1280-640-320-0.85-sface-align112-l2-v2"
   },
   "validation_hashes": [
     "00c7ba3b5ca6254afa1f41b59b4b0ef5760fa13e93897274045df02111394a4b",

@@ -14,6 +14,7 @@ DEFAULT_MODELS = Path(__file__).resolve().parents[3] / "models" / "cognitive-int
 YUNET = Path("face_detection_yunet/face_detection_yunet_2026may.onnx")
 SFACE = Path("face_recognition_sface/face_recognition_sface_2021dec.onnx")
 MAX_SIDE = 1280
+RETRY_SIDES = (640, 320)
 DETECTION_SCORE = 0.85
 
 
@@ -54,25 +55,33 @@ class FaceEngine:
         )
         self.lock = Lock()
 
-    def analyze(self, image):
+    def _detect(self, image):
+        """持锁调用。只有完全漏检时才缩小重试，保留首次检测到的所有人脸。"""
         height, width = image.shape[:2]
-        if min(height, width) < 16:
-            return [], None, None
-        scale = min(1.0, MAX_SIDE / max(width, height))
-        small = image
-        if scale < 1:
-            size = (max(1, round(width * scale)), max(1, round(height * scale)))
-            small = cv2.resize(image, size, interpolation=cv2.INTER_AREA)
-        h, w = small.shape[:2]
-        # 同一进程内的 Streamlit 会话共享模型。改变输入尺寸和推理要一起加锁。
-        with self.lock:
+        long_side = max(width, height)
+        for limit in (MAX_SIDE, *RETRY_SIDES):
+            if limit != MAX_SIDE and long_side <= limit:
+                continue  # 不放大或重复检测小图
+            scale = min(1.0, limit / long_side)
+            size = (round(width * scale), round(height * scale))
+            if min(size) < 16:
+                break
+            small = image if scale == 1 else cv2.resize(image, size, interpolation=cv2.INTER_AREA)
+            h, w = small.shape[:2]
             self.detector.setInputSize((w, h))
             _, faces = self.detector.detect(small)
             if faces is None or len(faces) == 0:
-                return [], None, None
+                continue
             # 将矩形框和 5 个关键点还原到原图坐标，使用原图进行对齐。
             faces[:, 0:14:2] *= width / w
             faces[:, 1:14:2] *= height / h
+            return faces
+        return []
+
+    def analyze(self, image):
+        # 同一进程内的 Streamlit 会话共享模型。改变输入尺寸和推理要一起加锁。
+        with self.lock:
+            faces = self._detect(image)
             if len(faces) != 1:
                 return faces, None, None
             aligned = self.recognizer.alignCrop(image, faces[0])

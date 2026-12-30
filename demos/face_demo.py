@@ -75,6 +75,13 @@ def example(threshold, margin):
     st.caption("镜像图与录入图来自同一照片，只用于检查流程。两张样例来自 scikit-image 和 Matplotlib。")
 
 
+def query_photo(key):
+    mode = st.radio("图片来源", ["本地上传", "摄像头拍照"], horizontal=True, key=f"source{key}")
+    if mode == "摄像头拍照":
+        return st.camera_input("拍摄一张单人照", key=f"camera{key}")
+    return st.file_uploader("待识别照片", type=EXTENSIONS, key=f"query{key}", max_upload_size=16)
+
+
 def personal(threshold, margin):
     db = st.session_state.setdefault("templates", {})
     if "generation" not in st.session_state:
@@ -115,11 +122,7 @@ def personal(threshold, margin):
         st.session_state.generation += 1
         st.rerun()
     st.subheader("2　识别一张新照片")
-    mode = st.radio("图片来源", ["本地上传", "摄像头拍照"], horizontal=True, key=f"source{epoch}")
-    if mode == "本地上传":
-        photo = st.file_uploader("待识别照片", type=EXTENSIONS, key=f"query{epoch}", max_upload_size=16)
-    else:
-        photo = st.camera_input("拍摄一张单人照", key=f"camera{epoch}")
+    photo = query_photo(epoch)
     if photo is not None:
         result = recognize_face(photo, db, threshold=threshold, margin=margin, return_images=True)
         show_match(result, threshold)
@@ -139,7 +142,7 @@ def persistent():
     st.caption(f"{len(counts)} 名成员 · {len(records)} 个模板 · 识别阈值 {threshold:.3f} · 最小分差 {margin:.3f}")
     with st.expander("查看已登记样本数"):
         st.table([{"成员编号": m, "模板数": n} for m, n in sorted(counts.items())])
-    photo = st.file_uploader("上传一张新的单人照", type=EXTENSIONS, key="official", max_upload_size=16)
+    photo = query_photo("official")
     if photo is None:
         return
     try:

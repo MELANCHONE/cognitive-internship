@@ -15,12 +15,15 @@ from contracts import (EnrollmentResult, GalleryEmptyError, InvalidImageError,
                        ModelLoadError, RecognitionError, RecognitionResult, StorageError)
 from face_core import (DEFAULT_MARGIN, DEFAULT_THRESHOLD, extract_face_feature,
                        match_feature, recognize_face)
-from face_core.engine import SFACE, YUNET, get_engine
+from face_core.engine import DETECTION_SCORE, MAX_SIDE, RETRY_SIDES, SFACE, YUNET, get_engine
 from image_utils import read_bgr
 from template_utils import validate_template_file
 
+_SIZES = "-".join(map(str, (MAX_SIDE, *RETRY_SIDES)))
 MODEL_INFO = {"model": SFACE.name, "detector": YUNET.name, "dimension": 128,
-              "preprocessing": "yunet-1280-0.85-sface-align112-l2-v1"}
+              "preprocessing": f"yunet-{_SIZES}-{DETECTION_SCORE}-sface-align112-l2-v2"}
+# v1 已成功登记的图片仍在首次检测时命中，对齐、特征提取和归一化都未改变。
+_V1_INFO = {**MODEL_INFO, "preprocessing": "yunet-1280-0.85-sface-align112-l2-v1"}
 
 
 def _engine():
@@ -119,7 +122,8 @@ def _gallery():
     for record in templates:
         path = Path(record["template_path"])
         try:
-            if any(record["metadata"].get(k) != v for k, v in MODEL_INFO.items()):
+            info = {key: record["metadata"].get(key) for key in MODEL_INFO}
+            if info not in (MODEL_INFO, _V1_INFO):
                 raise ValueError("模型或预处理版本不一致")
             validate_template_file(path, "face")
             with np.load(path, allow_pickle=False) as data:
