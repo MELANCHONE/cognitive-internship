@@ -1,5 +1,6 @@
 """隔离的真实模型与集成层测试，不修改真实成员资料或模板。"""
 
+from base64 import b64encode
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -62,11 +63,13 @@ class TestFaceStorage(unittest.TestCase):
         with patch("face._engine"), patch("face._extract", return_value=query), \
                 patch("face._gallery", return_value=(gallery, {"001": "测试一"})):
             result = integration.identify_inputs(face_image_path="query.jpg")
-        for item in (result, result["face_result"]):
+        face_result = result["face_result"]
+        assert face_result is not None and face_result["score"] is not None
+        for item in (result, face_result):
             self.assertEqual(item["status"], "unknown")
             self.assertIsNone(item["member_id"])
             self.assertIsNone(item["name"])
-        self.assertAlmostEqual(result["face_result"]["score"], 0.4275)
+        self.assertAlmostEqual(face_result["score"], 0.4275)
 
     def test_repeat_across_splits(self):
         for split in ["validation", "test"]:
@@ -140,12 +143,22 @@ class TestFaceStorage(unittest.TestCase):
         app.main.radio[0].set_value("摄像头拍照").run()
         self.assertFalse(app.warning)
         self.assertFalse(app.file_uploader)
+        self.assertEqual(len(app.get("bidi_component")), 1)
         portrait = cv2.resize(decode_image(A)[30:185, 161:285], (1024, 1280))
         jpeg = cv2.imencode(".jpg", portrait)[1].tobytes()
-        app.camera_input[0].upload("camera.jpg", jpeg, "image/jpeg").run()
+        # AppTest 不执行浏览器脚本，模拟拍照、切换设备时组件提交的状态。
+        app.session_state["cameraofficial"] = {"photo": b64encode(jpeg).decode("ascii")}
+        app.run()
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertIn("001", app.success[0].value)
-        app.camera_input[0].clear().run()
+        app.session_state["cameraofficial"] = {"photo": ""}
+        app.run()
         self.assertFalse(app.success)
+        self.assertFalse(app.button)
+        app.session_state["cameraofficial"] = {"photo": "bad-data"}
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertIn("请重拍", app.warning[0].value)
+        self.assertFalse(app.button)
         self.assertFalse(list((config.DATA_DIR / "uploads").iterdir()))

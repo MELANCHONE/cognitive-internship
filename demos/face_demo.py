@@ -11,6 +11,7 @@ import config
 import integration
 import member_store
 from contracts import RecognitionError
+from demos.camera_input import camera_input
 from face import DEFAULT_MARGIN, DEFAULT_THRESHOLD, extract_face_feature, parameters, recognize_face
 from face_core.engine import decode_image
 
@@ -78,7 +79,7 @@ def example(threshold, margin):
 def query_photo(key):
     mode = st.radio("图片来源", ["本地上传", "摄像头拍照"], horizontal=True, key=f"source{key}")
     if mode == "摄像头拍照":
-        return st.camera_input("拍摄一张单人照", key=f"camera{key}")
+        return camera_input(key=f"camera{key}")
     return st.file_uploader("待识别照片", type=EXTENSIONS, key=f"query{key}", max_upload_size=16)
 
 
@@ -150,7 +151,7 @@ def persistent():
     except (ValueError, cv2.error):
         st.warning("无法解码图片，请更换文件。")
         return
-    st.image(image, channels="BGR", width=320)
+    st.image(image, channels="BGR", width=320, alt="本次待识别的单人照片")
     if not st.button("开始识别", type="primary"):
         return
     uploads = config.DATA_DIR / "uploads"
