@@ -28,9 +28,53 @@ data/outputs/git_backups/
 *.sqlite3-wal
 *.sqlite3-shm
 *.sqlite3-journal
-
+offline_packages/
+*.pptx
+cpp_reference/
+docs/成员管理与集成Python代码讲解_Cpp对照.md
 # Vendor SDK, binaries and bundled fingerprint samples stay local.
 SDK/
 
 # Local OpenCV model weights
 *.onnx
+
+# Keep only deployment/startup and team requirements as tracked prose.
+*.md
+*.markdown
+*.rst
+*.adoc
+*.txt
+!/README.md
+!/docs/接口设计与五人分工.md
+!/requirements.txt
+
+# Local presentation, office, diagram and exported document files.
+*.ppt
+*.pptx
+*.pptm
+*.pps
+*.ppsx
+*.potx
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+*.pdf
+*.rtf
+*.vsd
+*.vsdx
+*.vsdm
+*.drawio
+*.xmind
+*.xls
+*.xlsx
+*.xlsm
+*.odt
+*.odp
+*.ods
+*.wps
+*.et
+*.dps
+*.html
+*.htm

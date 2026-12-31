@@ -1,0 +1,36 @@
+{
+  "kept_markdown": [
+    "README.md",
+    "docs/接口设计与五人分工.md"
+  ],
+  "untracked_documents": [
+    "AGENTS.md",
+    "SDK/c/MFC Demo/libzkfpDemo2/ReadMe.txt",
+    "SDK/c/MFC Demo/libzkfpDemo2/test.txt",
+    "SDK/c/ZKFinger Reader SDK C API_cn_V2.pdf",
+    "SDK/c/ZKFinger Reader SDK C API_en_V2.pdf",
+    "cpp_reference/README.md",
+    "data/README.md",
+    "data/outputs/audit_batch_20261228_152734_restart/report.md",
+    "data/outputs/face/report.html",
+    "data/outputs/supplement_supplement_20261229_144916_7b3b/report.md",
+    "docs/face_api.md",
+    "docs/人脸识别与混合识别知识点讲解.md",
+    "docs/成员管理与集成.md",
+    "docs/成员管理与集成Python代码讲解_Cpp对照.md",
+    "docs/指纹联调测试报告.md",
+    "docs/指纹采集与模块设计.md",
+    "docs/模块更新联调测试报告_20261229.md",
+    "docs/联调测试报告.md",
+    "docs/识别方案选型与MATLAB对比.md",
+    "docs/项目目标验收与main发布_20261229.md",
+    "docs/首个正式版测试报告.md",
+    "专业实践I-答辩PPT_简化版.pptx"
+  ],
+  "untracked_count": 22,
+  "all_documents_preserved_locally": true,
+  "ignore_rules_verified": true,
+  "retained_document_links_verified": true,
+  "requirements_txt_still_tracked": true,
+  "student_profile_database_ignored": true
+}

@@ -46,7 +46,10 @@ def check_unknown_page(mode, path):
 
 def verify_goals(report):
     source = config.DATA_DIR.resolve()
-    protected = [ROOT / name for name in ("AGENTS.md", "integration.py", "member_store.py", "app.py")]
+    protected = [ROOT / name for name in ("integration.py", "member_store.py", "app.py")]
+    # AI 协作约定仅在本机保留；全新克隆不能依赖它存在。
+    if (ROOT / "AGENTS.md").is_file():
+        protected.append(ROOT / "AGENTS.md")
     protected.extend(source / name for name in ("members.db", "face_parameters.json", "member_names.json"))
     protected.extend((source / "outputs").glob("fingerprint_*.png"))
     before = {path: digest(path) for path in protected}

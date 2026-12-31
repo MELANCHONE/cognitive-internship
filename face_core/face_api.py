@@ -1,4 +1,4 @@
-"""输入和输出约定见 docs/face_api.md。默认结果可 JSON 序列化。"""
+"""公共接口约定见 docs/接口设计与五人分工.md。默认结果可 JSON 序列化。"""
 
 import cv2
 

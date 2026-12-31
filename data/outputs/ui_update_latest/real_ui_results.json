@@ -1,0 +1,183 @@
+{
+  "execution_ok": true,
+  "created_at": "2026-12-31T07:06:41.612382+00:00",
+  "app_sha256": "ac34022df6192b8b6414d57b9e0d0e31a725e10ea2179dd0e2b7c8d41d80a82b",
+  "positive_cases": [
+    {
+      "mode": "face",
+      "member_id": "001",
+      "name": "雷铠荣",
+      "student_no": "2412020412",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "fingerprint",
+      "member_id": "001",
+      "name": "雷铠荣",
+      "student_no": "2412020412",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "combined",
+      "member_id": "001",
+      "name": "雷铠荣",
+      "student_no": "2412020412",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "face",
+      "member_id": "002",
+      "name": "杨星晨",
+      "student_no": "2412020414",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "fingerprint",
+      "member_id": "002",
+      "name": "杨星晨",
+      "student_no": "2412020414",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "combined",
+      "member_id": "002",
+      "name": "杨星晨",
+      "student_no": "2412020414",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "face",
+      "member_id": "003",
+      "name": "赵亿",
+      "student_no": "2412020416",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "fingerprint",
+      "member_id": "003",
+      "name": "赵亿",
+      "student_no": "2412020416",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "combined",
+      "member_id": "003",
+      "name": "赵亿",
+      "student_no": "2412020416",
+      "major": "机器人工程 24-4",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "face",
+      "member_id": "004",
+      "name": "李天硕",
+      "student_no": "2412020316",
+      "major": "机器人工程 24-3",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "fingerprint",
+      "member_id": "004",
+      "name": "李天硕",
+      "student_no": "2412020316",
+      "major": "机器人工程 24-3",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "combined",
+      "member_id": "004",
+      "name": "李天硕",
+      "student_no": "2412020316",
+      "major": "机器人工程 24-3",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "face",
+      "member_id": "005",
+      "name": "王艺琳",
+      "student_no": "2412020304",
+      "major": "机器人工程 24-3",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "fingerprint",
+      "member_id": "005",
+      "name": "王艺琳",
+      "student_no": "2412020304",
+      "major": "机器人工程 24-3",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    },
+    {
+      "mode": "combined",
+      "member_id": "005",
+      "name": "王艺琳",
+      "student_no": "2412020304",
+      "major": "机器人工程 24-3",
+      "matched": true,
+      "registered_portrait_shown": true,
+      "other_member_profile_absent": true
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "组外人脸",
+      "status": "unknown",
+      "no_success_identity_or_student_profile": true
+    },
+    {
+      "case": "不同成员",
+      "status": "conflict",
+      "no_success_identity_or_student_profile": true
+    },
+    {
+      "case": "组外人脸与已登记指纹",
+      "status": "unconfirmed",
+      "no_success_identity_or_student_profile": true
+    },
+    {
+      "case": "无效指纹",
+      "status": "invalid",
+      "no_success_identity_or_student_profile": true
+    }
+  ],
+  "scope": "五名真实登记成员的单人脸、单指纹、双输入，以及组外、冲突、未确认和无效图片的界面展示；不重新估计识别率",
+  "checks_passed": 19,
+  "formal_data_unchanged": true,
+  "local_student_profiles_unchanged": true
+}
