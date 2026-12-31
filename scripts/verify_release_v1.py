@@ -24,7 +24,7 @@ import config
 import face
 from image_utils import read_bgr
 import integration
-from member_mapping import IDS, face_member_mapping
+from member_ids import IDS, NUMBERING_STANDARD
 import member_store
 from scripts import face_experiment
 
@@ -50,8 +50,8 @@ def fingerprint_samples(data):
 
 
 @contextmanager
-def prepared_snapshot(source, mapping):
-    """只在独立库中调整身份/路径，保留模板编号、特征内容和全部其他数据库表。"""
+def prepared_snapshot(source):
+    """复制已统一编号的独立库，只调整副本路径，不重新分配成员身份。"""
     scratch = source / "uploads"
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="release-v1-", dir=scratch) as directory:
@@ -63,21 +63,18 @@ def prepared_snapshot(source, mapping):
         with closing(sqlite3.connect(source / "members.db")) as original, closing(sqlite3.connect(db)) as copied:
             original.backup(copied)
         settings = json.loads((source / "face_parameters.json").read_text(encoding="utf-8"))
-        previous = settings.get("member_id_mapping")
-        if previous is not None and previous != mapping:
-            raise ValueError("数据库已使用另一份编号映射，停止自动迁移。")
+        if settings.get("member_id_standard") != NUMBERING_STANDARD:
+            raise ValueError("数据尚未统一到指纹编号，请先核对数据版本；验收脚本不转换身份。")
         names = json.loads((source / "member_names.json").read_text(encoding="utf-8"))
         assert set(names) == set(IDS)
         with closing(sqlite3.connect(db)) as connection, connection:
             connection.row_factory = sqlite3.Row
             rows = connection.execute("SELECT * FROM templates").fetchall()
-            if previous is None and any(r["modality"] == "fingerprint" for r in rows):
-                raise ValueError("旧库已有指纹但没有编号迁移记录，需要人工核对。")
             assert {r[0] for r in connection.execute("SELECT member_id FROM members")} == set(IDS)
             for mid in IDS:
                 connection.execute("UPDATE members SET name=? WHERE member_id=?", (names[mid], mid))
             for row in rows:
-                mid = mapping[row["member_id"]] if row["modality"] == "face" and previous is None else row["member_id"]
+                mid = row["member_id"]
                 targets = []
                 for field, folder in (("template_path", "templates"), ("source_image_path", "enrollment")):
                     original = (ROOT / row[field]).resolve()
@@ -88,11 +85,10 @@ def prepared_snapshot(source, mapping):
                     targets.append(target.relative_to(ROOT).as_posix())
                 connection.execute("UPDATE templates SET member_id=?,template_path=?,source_image_path=? WHERE template_id=?",
                                    (mid, *targets, row["template_id"]))
-        shutil.copy2(source / "member_id_map.json", data / "member_id_map.json")
+        shutil.copy2(source / "member_names.json", data / "member_names.json")
         with patch.multiple(config, DATA_DIR=data, DB_PATH=db):
-            # 只有身份标签及路径迁移；不改变验证阶段选定的阈值或特征文件。
+            # 只更新隔离副本的模板签名；不改变成员编号、阈值或特征文件。
             settings["gallery"] = face_experiment.signature()
-            settings["member_id_mapping"] = mapping
             (data / "face_parameters.json").write_text(json.dumps(settings, ensure_ascii=False, indent=2), encoding="utf-8")
             added = 0
             samples = fingerprint_samples(source)
@@ -251,10 +247,10 @@ def publish_snapshot(snapshot, source):
 
 def verify(apply=False):
     source = config.DATA_DIR.resolve()
-    mapping = face_member_mapping()
-    assert (source / "member_id_map.json").is_file(), "必须先保存用户确认的编号映射。"
+    assert not (source / "member_id_map.json").exists(), "当前数据不应保留旧编号映射文件。"
     assert member_store.check_integrity()["ok"]
     settings = json.loads((source / "face_parameters.json").read_text(encoding="utf-8"))
+    assert settings.get("member_id_standard") == NUMBERING_STANDARD
     assert settings["gallery"] == face_experiment.signature() and settings["model"] == face.MODEL_INFO
     face_files = {split: list(face_experiment.inputs(split)) for split in ("enrollment", "validation", "test")}
     assert settings["validation_hashes"] == sorted(digest(p) for _, p in face_files["validation"])
@@ -262,14 +258,14 @@ def verify(apply=False):
     assert len({digest(p) for p in paths}) == len(paths), "人脸原图存在同内容重复或跨集合使用。"
     for folder in ("captures", "templates", "enrollment"):
         paths.extend(p for p in (source / folder).rglob("*") if p.is_file())
-    paths += [source / name for name in ("members.db", "face_parameters.json", "member_names.json", "member_id_map.json")]
+    paths += [source / name for name in ("members.db", "face_parameters.json", "member_names.json")]
     before = {p: digest(p) for p in paths}
     samples = fingerprint_samples(source)
     report = {"created_at": datetime.now(timezone.utc).isoformat(), "execution_ok": False,
-              "applied": False, "member_mapping": mapping, "mapping_confirmed_by_user": True,
+              "applied": False, "member_id_standard": NUMBERING_STANDARD,
               "fixed_face_threshold": settings["threshold"], "fixed_face_margin": settings["margin"],
               "fingerprint_settings": config.FINGERPRINT, "face": {}, "fingerprint": {}, "combined": {}}
-    with prepared_snapshot(source, mapping) as (snapshot, added):
+    with prepared_snapshot(source) as (snapshot, added):
         report["prepared_statistics"] = member_store.get_statistics()
         report["fingerprint_templates_added"] = added
         for split in ("validation", "test"):
@@ -317,7 +313,7 @@ def verify(apply=False):
             report["local_backup"] = publish_snapshot(snapshot, source)
             report["applied"] = True
     if apply:
-        with prepared_snapshot(source, mapping) as (_, added):
+        with prepared_snapshot(source) as (_, added):
             assert added == 0
         report["preparation_is_idempotent"] = True
         report["formal_statistics"] = member_store.get_statistics()
@@ -326,7 +322,7 @@ def verify(apply=False):
     report["raw_data_and_original_templates_unchanged"] = True
     report["limitations"] = ["人脸组外最终测试仅3张，观测0次误接受不能推断总体FAR为0。",
         "没有组外指纹样本；不能评估指纹或双路均为组外的误接受率。",
-        "同人配对按确认的身份映射与固定顺序循环组合，部分照片复用，不是新增独立采集样本。",
+        "同人配对直接按统一成员编号与固定顺序循环组合，部分照片复用，不是新增独立采集样本。",
         "planned_pose不是实测角度；003、005部分姿态仍需核实。",
         "人脸测试集已在原分支评估过，本轮为固定参数复测，不能视为新的盲测。"]
     report["execution_ok"] = True

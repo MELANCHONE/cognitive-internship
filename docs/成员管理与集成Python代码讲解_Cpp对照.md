@@ -19,11 +19,11 @@
 | [image_utils.py](../image_utils.py) | 用 OpenCV 读写图片，支持中文路径 | `read_bgr()`、`write_image()` |
 | [template_utils.py](../template_utils.py) | 检查 NPZ 特征文件是否符合约定 | 数组类型、形状、有限数值和归一化 |
 | [member_debug.py](../member_debug.py) | 你自己的成员管理与联调调试页面 | 表单、lambda、状态、刷新 |
-| [member_mapping.py](../member_mapping.py) | 把人脸原目录编号转换为统一成员编号 | JSON、集合、一一对应检查 |
+| [member_ids.py](../member_ids.py) | 定义统一的三位成员编号与指纹编号标准 | 元组、字符串常量 |
 | [scripts/debug_members.py](../scripts/debug_members.py) | 临时库自检、真实库只读检查、导出报告 | 嵌套函数、lambda、`try/finally`、命令行参数 |
 | [scripts/verify_release_v1.py](../scripts/verify_release_v1.py) | 用真实数据验证正式版，并可准备统一成员库 | 上下文管理器、数据库备份、`patch`、固定参数测试 |
 | [tests/test_member_store.py](../tests/test_member_store.py) | 检查成员、模板、接口和调试页面 | 测试类、`self`、`setUp()`、模拟模块 |
-| [tests/test_member_mapping.py](../tests/test_member_mapping.py) | 检查编号映射不能漏项、重复或未经确认 | 测试方法与预期异常 |
+| [tests/test_member_ids.py](../tests/test_member_ids.py) | 检查直接使用目录编号、组外标签与非法目录 | 测试方法与预期异常 |
 
 正式识别页面是 [app.py](../app.py)，属于与界面负责人交接的部分。它通过 `integration.py` 调用算法，通过 `member_store.py` 读取姓名和登记图片。
 
@@ -669,20 +669,13 @@ NPZ 可以保存多个具名 NumPy 数组，类似一个装着若干数组的压
 
 此公共校验器不限定人脸必须 128 维，实际模型维数由人脸模块进一步检查，所以自检可以使用 4 维单位向量验证存储格式。它也不判断这份合成数组真的能识别人。
 
-### 9.3 `member_mapping.py`：把数据标签统一起来
+### 9.3 `member_ids.py`：直接使用统一编号
 
-当前已确认的映射是：人脸原目录 `001→003、002→001、003→004、004→002、005→005`，箭头右侧为正式成员／指纹编号。姓名来自 `data/member_names.json`。原始图片目录保留不改名。
+2026-12-30 已将人脸目录实际整理为指纹编号，不再读取 `member_id_map.json` 或调用 `face_member_mapping()`。`001` 雷铠荣、`002` 杨星晨、`003` 赵亿、`004` 李天硕、`005` 王艺琳的姓名清单在 `data/member_names.json`。
 
-`face_member_mapping()` 使用 `json.loads(path.read_text(...))` 把 JSON 文本转成 Python 对象，然后核对确认来源、编号范围和一一对应关系。
+`IDS = ("001", "002", "003", "004", "005")` 是字符串元组，可类比 C++ 中保存五个编号的常量数组。字符串保留前导零；`NUMBERING_STANDARD = "fingerprint"` 记录标准来源。
 
-```python
-same_keys = set(mapping) == set(IDS)
-same_values = set(mapping.values()) == set(IDS)
-```
-
-`set(mapping)` 取得字典所有键的去重集合；`.values()` 取得值视图。五个键和五个目标都恰好覆盖 IDS，才能在当前五人场景下形成一一对应。代码还会检查值确实为字符串。
-
-文件不存在时，辅助函数返回恒等映射，兼容旧的隔离测试。文件存在却损坏、缺项或未经确认时会报错；正式版验收脚本另外要求确认文件必须存在，不能把恒等回退当成正式数据已确认。
+`scripts/face_experiment.py` 直接执行 `yield label, path`，其中 `label` 就是图片父目录名，不再先查一个旧编号到新编号的字典。遇到 `1` 等不规范目录会报错，`unknown` 保持为组外标签。C++ 教学目录里的旧映射代码只保留历史示例。
 
 ## 10. `member_debug.py`：页面、对象和 lambda 的实际结合
 
@@ -776,7 +769,7 @@ with self.assertRaises(ValueError):
 
 意思是“这段代码应该抛 ValueError”；若没有抛出，测试反而失败。`addCleanup()` 注册测试结束后的恢复操作，即使断言失败也会尽量执行。`patch.object()` 或 `patch.multiple()` 用于暂时替换路径、函数或模块行为，不能据此把模拟测试的结果说成真实算法准确率。
 
-`tests/test_member_store.py` 使用临时库，包含成员和模板维护、接口字段、错误分数、模拟算法及页面操作等检查。`tests/test_member_mapping.py` 重点防止编号被漏填、重复映射、错误类型或未确认映射污染。
+`tests/test_member_store.py` 使用临时库，包含成员和模板维护、接口字段、错误分数、模拟算法及页面操作等检查。`tests/test_member_ids.py` 检查所有集合直接使用统一目录编号，并保留组外标签、拒绝不规范编号。
 
 ## 13. 一个可以安全练习的完整例子
 
@@ -822,7 +815,7 @@ with tempfile.TemporaryDirectory(prefix="learning-", dir=scratch) as directory:
 4. `integration.py`：从 identify 一次调用开始，再看动态加载、校验和双输入矩阵。
 5. `member_debug.py`：找出输入、提交、函数调用、提示和刷新之间的关系。
 6. `scripts/debug_members.py`：理解为什么临时库中的测试不会修改正式库。
-7. `member_mapping.py`、`scripts/verify_release_v1.py`：最后看真实数据身份统一和正式验收。
+7. `member_ids.py`、`scripts/verify_release_v1.py`：最后看真实数据身份统一和正式验收。
 
 项目根目录可运行：
 
@@ -844,6 +837,6 @@ with tempfile.TemporaryDirectory(prefix="learning-", dir=scratch) as directory:
 
 可以按实际实现这样描述：
 
-> 我负责成员管理与系统集成。通过 SQLite 保存成员资料及模板索引，让人脸和指纹共享统一身份；通过公共结果类型和运行时检查约束两种算法接口；根据两路身份是否一致做综合判定，区分未知、无效输入和系统异常；同时实现图片和特征格式校验、编号映射、调试页面及隔离测试。人脸和指纹的特征提取由各自算法模块完成，我负责使它们在统一的数据和接口下正确协作。
+> 我负责成员管理与系统集成。通过 SQLite 保存成员资料及模板索引，让人脸和指纹共享统一身份；通过公共结果类型和运行时检查约束两种算法接口；根据两路身份是否一致做综合判定，区分未知、无效输入和系统异常；同时实现图片和特征格式校验、统一编号约束、调试页面及隔离测试。人脸和指纹的特征提取由各自算法模块完成，我负责使它们在统一的数据和接口下正确协作。
 
 面对具体代码时，优先回答三件事：输入是什么、函数做了哪些检查和操作、正常或异常时给调用者什么结果。能把 `create_member()` 与 `identify_inputs()` 两条流程说清楚，就能串起你负责部分的主要功能。

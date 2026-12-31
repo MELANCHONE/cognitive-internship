@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-31T02:01:24.608705+00:00",
+  "ok": true,
+  "numbering_standard": "fingerprint",
+  "members": {
+    "001": "雷铠荣",
+    "002": "杨星晨",
+    "003": "赵亿",
+    "004": "李天硕",
+    "005": "王艺琳"
+  },
+  "formal_statistics": {
+    "member_count": 5,
+    "template_count": 77,
+    "face_template_count": 27,
+    "fingerprint_template_count": 50
+  },
+  "raw_face_counts": {
+    "enrollment": {
+      "001": 7,
+      "002": 5,
+      "003": 7,
+      "004": 5,
+      "005": 5
+    },
+    "validation": {
+      "001": 7,
+      "002": 5,
+      "003": 6,
+      "004": 5,
+      "005": 5,
+      "unknown": 7
+    },
+    "test": {
+      "001": 7,
+      "002": 5,
+      "003": 6,
+      "004": 5,
+      "005": 5,
+      "unknown": 3
+    }
+  },
+  "additional_unregistered_face_counts": {
+    "003": 22,
+    "001": 18,
+    "004": 16,
+    "002": 22,
+    "005": 15
+  },
+  "raw_and_additional_image_bytes_preserved": true,
+  "enrollment_labels_match_indexed_identities": true,
+  "fingerprint_sidecar_ids_match_directories": true,
+  "formal_integrity_ok": true
+}

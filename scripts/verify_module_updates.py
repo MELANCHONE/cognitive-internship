@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 import config
 import face
-from member_mapping import IDS, face_member_mapping
+from member_ids import IDS, NUMBERING_STANDARD
 import integration
 import member_store
 from scripts import face_experiment
@@ -86,14 +86,13 @@ def fingerprint_queries(source, samples, label):
 
 def verify(report, batch):
     source = config.DATA_DIR.resolve()
-    mapping = face_member_mapping()
     settings = json.loads((source / "face_parameters.json").read_text(encoding="utf-8"))
     assert member_store.check_integrity()["ok"]
     assert settings["gallery"] == face_experiment.signature() and settings["model"] == face.MODEL_INFO
     faces = {split: list(face_experiment.inputs(split)) for split in ("enrollment", "validation", "test")}
     assert settings["validation_hashes"] == sorted(digest(p) for _, p in faces["validation"])
     assert len({digest(p) for files in faces.values() for _, p in files}) == sum(map(len, faces.values()))
-    paths = [source / name for name in ("members.db", "face_parameters.json", "member_names.json", "member_id_map.json")]
+    paths = [source / name for name in ("members.db", "face_parameters.json", "member_names.json")]
     for folder in ("raw_faces", "captures", "templates", "enrollment"):
         paths.extend(p for p in (source / folder).rglob("*") if p.is_file())
     before = {p: digest(p) for p in paths}
@@ -102,13 +101,13 @@ def verify(report, batch):
     supplement = supplemental_samples(source, batch)
     assert not ({r["sample_id"] for r in samples} & {r["sample_id"] for r in supplement})
     assert not ({pixel_digest(r["path"]) for r in samples} & {pixel_digest(r["path"]) for r in supplement})
-    report.update(created_at=datetime.now(timezone.utc).isoformat(), member_mapping=mapping,
+    report.update(created_at=datetime.now(timezone.utc).isoformat(), member_id_standard=NUMBERING_STANDARD,
         face_parameters={"threshold": settings["threshold"], "margin": settings["margin"]},
         fingerprint_settings=copy.deepcopy(config.FINGERPRINT), supplement_batch=batch,
         supplement_samples=len(supplement), formal_statistics=member_store.get_statistics(),
         source_versions={branch: subprocess.check_output(["git", "rev-parse", "--short", "origin/" + branch],
             cwd=ROOT, text=True).strip() for branch in ("feature/face", "feature/fingerprint", "feature/ui")})
-    with prepared_snapshot(source, mapping):
+    with prepared_snapshot(source):
         report["before_statistics"] = member_store.get_statistics()
         report["fingerprint_before"] = fingerprint_queries(source, samples, "Before supplement")
         report["supplement_templates_added"] = enroll_supplement(supplement)
