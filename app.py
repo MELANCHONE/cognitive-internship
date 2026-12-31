@@ -1,6 +1,8 @@
 """专业实践Ⅰ：人脸与指纹识别界面。"""
 import base64
 import hashlib
+import sqlite3
+from contextlib import closing
 import integration
 import member_store
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +19,7 @@ from image_utils import read_bgr
 
 st.set_page_config(page_title="人脸与指纹识别系统", layout="wide")
 DATA = config.DATA_DIR
+PROFILE_DB = config.PROJECT_ROOT / "student_profiles.sqlite3"
 UPLOADS = DATA / "uploads"
 FORMATS = ["jpg", "jpeg", "png", "bmp"]
 MODES = {"人脸识别": "face", "指纹识别": "fingerprint"}
@@ -84,7 +87,8 @@ margin-bottom:6px}
 .identity .portrait{width:96px;height:108px;object-fit:contain;background:#fff;border-radius:5px;border:2px solid white}
 .identity b{color:#036453;font-size:15px;margin:0}
 .identity strong{display:block;color:#0c3535;font-size:27px;line-height:1.4;margin:5px 0}
-.identity span{font-size:14px;color:#34545b}
+.identity span{display:block;font-size:14px;line-height:1.65;color:#34545b;overflow-wrap:anywhere}
+.identity.matched>div{min-width:0}
 .identity.unknown{background:#fcebec;border-color:#efb6bb}
 .identity.unknown strong{color:#872737;letter-spacing:.05em}
 .identity.unknown b{color:#a43b49}
@@ -105,7 +109,8 @@ def report(exc):
 
 
 def stage_file(folder, file, index):
-    suffix = Path(file.name).suffix.lower()
+    # 一些源图的完整文件名就是 .jpg，Path.suffix 对这种名字返回空串。
+    suffix = Path(file.name).suffix.lower() or file.name.lower()
     if suffix[1:] not in FORMATS:
         raise ValueError("不支持的图片格式")
     path = Path(folder) / f"sample_{index}{suffix}"
@@ -154,7 +159,7 @@ def summary(results):
         mode, result = next(iter(results.items()))
         label = "人脸" if mode == "face" else "指纹"
         if result["status"] == "matched" and result.get("member_id"):
-            return label+"识别成功", f'{result["name"]} · 编号 {result["member_id"]}', False
+            return label+"识别成功", result["name"], False
         if result["status"] == "unknown":
             return "非组内成员", f"未匹配到已登记的{label}样本。", True
         return "输入无效，请重新上传" if result["status"] == "invalid" else "识别服务异常", result.get("message") or "请检查输入或算法接口。", True
@@ -168,7 +173,7 @@ def summary(results):
         if not first.get("member_id") or not second.get("member_id"):
             return "缺少成员编号", "请检查识别接口的返回值。", True
         if first["member_id"] == second["member_id"]:
-            return "综合识别通过", f'均匹配到 {first["name"]} · 编号 {first["member_id"]}', False
+            return "综合识别通过", f'均匹配到 {first["name"]}', False
         return "人脸与指纹结果不一致，请重新上传", "", True
     if statuses == {"unknown"}:
         return "非组内成员", "两项均未匹配到已登记成员。", True
@@ -268,10 +273,54 @@ def unknown_card():
             '<div><b>匹配失败</b><strong>非组内成员</strong></div></div>')
 
 
-def matched_card(name, mid, photo, source, heading):
+def student_info(member):
+    if not PROFILE_DB.is_file():
+        return "", ""
+    with closing(sqlite3.connect(PROFILE_DB)) as db:
+        info = db.execute(
+            "SELECT student_no, major FROM profiles WHERE member_id=? AND created_at=?",
+            (member["member_id"], member["created_at"]),
+        ).fetchone()
+    return info or ("", "")
+
+
+def save_student_info(member, student_no, major):
+    with closing(sqlite3.connect(PROFILE_DB)) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS profiles (
+            member_id TEXT PRIMARY KEY, created_at TEXT NOT NULL,
+            student_no TEXT NOT NULL, major TEXT NOT NULL)""")
+        db.execute("""INSERT INTO profiles (member_id, created_at, student_no, major)
+            VALUES (?, ?, ?, ?) ON CONFLICT(member_id) DO UPDATE SET
+            created_at=excluded.created_at, student_no=excluded.student_no, major=excluded.major""",
+            (member["member_id"], member["created_at"], student_no.strip(), major.strip()))
+
+
+def edit_student_info(records):
+    people = {m["member_id"]: m for m in records}
+    st.divider()
+    title("学籍信息")
+    mid = st.selectbox("编辑成员", list(people), format_func=lambda n: n + " · " + people[n]["name"])
+    person = people[mid]
+    number, major = student_info(person)
+    with st.form(f'profile_{mid}_{person["created_at"]}', border=False):
+        number = st.text_input("学号", value=number, max_chars=32)
+        major = st.text_input("专业", value=major, max_chars=64)
+        if st.form_submit_button("保存学籍信息", width="stretch"):
+            save_student_info(person, number, major)
+            st.success("已保存到本机。")
+
+
+def matched_card(member, photo, source, heading):
+    try:
+        number, major = student_info(member)
+    except sqlite3.Error:
+        number, major = "", ""
+        st.warning("暂时无法读取学籍信息。")
     picture = f'<img class="portrait" src="{photo}" alt="{source}" title="{source}">' if photo else ""
     st.html(f'<div class="identity matched">{picture}<div><b>✓　{escape(heading)}</b>'
-            f'<strong>{escape(str(name))}</strong><span>成员编号　{escape(str(mid))}</span></div></div>')
+            f'<strong>{escape(member["name"])}</strong>'
+            f'<span>学号　{escape(number or "未填写")}</span>'
+            f'<span>专业　{escape(major or "未填写")}</span></div></div>')
 
 
 def query_files(files):
@@ -323,7 +372,7 @@ def result_panel(results, timings, final, previews):
             return
         src = reference_photo("face", mid)
         source = "登记照" if src else "本次上传"
-        matched_card(member["name"], mid, src or previews.get("face"), source, heading)
+        matched_card(member, src or previews.get("face"), source, heading)
     else:
         st.html(f'<div class="identity problem"><div><b>{escape(heading)}</b>'
                 f'{escape(message)}</div></div>')
@@ -333,7 +382,7 @@ def result_panel(results, timings, final, previews):
             kind = "人脸" if mode == "face" else "指纹"
             detail = result.get("message", "")
             if result["status"] == "matched":
-                detail = f'{result["name"]}（{result["member_id"]}）'
+                detail = result["name"]
             elif result["status"] == "unknown":
                 detail = "非组内成员"
             row(kind+"识别", detail)
@@ -409,7 +458,7 @@ def members(store):
         title("成员档案")
         ids = [f"{n:03d}" for n in range(1,6) if all(m["member_id"] != f"{n:03d}" for m in records)]
         with st.form("create", border=False, clear_on_submit=True):
-            mid = st.selectbox("成员编号", ids, placeholder="编号已用完")
+            mid = st.selectbox("内部编号", ids, placeholder="编号已用完")
             name = st.text_input("姓名", placeholder="请输入成员姓名")
             if st.form_submit_button("新建成员", type="primary", width="stretch",
                                      disabled=not ids):
@@ -426,6 +475,7 @@ def members(store):
             st.caption(f"已建档 {len(records)} / 5")
             for m in records:
                 row(escape(m["member_id"]), m["name"])
+            edit_student_info(records)
     with right, st.container(key="reg"):
         title("登记样本")
         names = {m["member_id"]: m["name"] for m in records}
