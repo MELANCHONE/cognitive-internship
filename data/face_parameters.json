@@ -2,7 +2,8 @@
   "threshold": 0.5,
   "margin": 0.03,
   "source": "validation",
-  "gallery": "44cd57af096197a18a77a27c429a65509f97ca57c274902112ac765555fdadea",
+  "member_id_standard": "fingerprint",
+  "gallery": "14b0cef442ab10c252e7f1b92756a66d7c365702480816d78fcf7cbba55fe572",
   "model": {
     "model": "face_recognition_sface_2021dec.onnx",
     "detector": "face_detection_yunet_2026may.onnx",

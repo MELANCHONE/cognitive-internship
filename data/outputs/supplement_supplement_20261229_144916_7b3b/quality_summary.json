@@ -1,0 +1,112 @@
+{
+  "batch_id": "supplement_20261229_144916_7b3b",
+  "accepted_count": 50,
+  "rejected_attempt_count": 3,
+  "accepted_groups": [
+    {
+      "member": "001",
+      "finger": "右手拇指",
+      "count": 5
+    },
+    {
+      "member": "001",
+      "finger": "右手食指",
+      "count": 5
+    },
+    {
+      "member": "002",
+      "finger": "右手拇指",
+      "count": 5
+    },
+    {
+      "member": "002",
+      "finger": "右手食指",
+      "count": 5
+    },
+    {
+      "member": "003",
+      "finger": "右手拇指",
+      "count": 5
+    },
+    {
+      "member": "003",
+      "finger": "右手食指",
+      "count": 5
+    },
+    {
+      "member": "004",
+      "finger": "右手拇指",
+      "count": 5
+    },
+    {
+      "member": "004",
+      "finger": "右手食指",
+      "count": 5
+    },
+    {
+      "member": "005",
+      "finger": "右手拇指",
+      "count": 5
+    },
+    {
+      "member": "005",
+      "finger": "右手食指",
+      "count": 5
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "sample_id": "20261229T065052402489Z_b8a5f4a0",
+      "member_id": "001",
+      "finger": "右手食指",
+      "planned_pose": "指腹轻微偏右",
+      "quality_reasons": [
+        "指纹接触区域太小，请向中央回移一些"
+      ],
+      "quality_metrics": {
+        "foreground_fraction": 0.1772,
+        "foreground_contrast": 234.0,
+        "foreground_laplacian_variance": 19686.39,
+        "foreground_orb_points": 1971,
+        "gate_version": "local-basic-quality-v1"
+      },
+      "captured_at_utc": "2026-12-29T06:50:52.402489+00:00"
+    },
+    {
+      "sample_id": "20261229T065116365590Z_2c80f5b9",
+      "member_id": "001",
+      "finger": "右手食指",
+      "planned_pose": "指腹靠指尖区域",
+      "quality_reasons": [
+        "指纹接触区域太小，请向中央回移一些"
+      ],
+      "quality_metrics": {
+        "foreground_fraction": 0.1693,
+        "foreground_contrast": 235.0,
+        "foreground_laplacian_variance": 17662.46,
+        "foreground_orb_points": 1970,
+        "gate_version": "local-basic-quality-v1"
+      },
+      "captured_at_utc": "2026-12-29T06:51:16.365590+00:00"
+    },
+    {
+      "sample_id": "20261229T065135155437Z_25ff0480",
+      "member_id": "001",
+      "finger": "右手食指",
+      "planned_pose": "指腹靠指尖区域",
+      "quality_reasons": [
+        "指纹接触区域太小，请向中央回移一些"
+      ],
+      "quality_metrics": {
+        "foreground_fraction": 0.2031,
+        "foreground_contrast": 235.0,
+        "foreground_laplacian_variance": 18821.1,
+        "foreground_orb_points": 1984,
+        "gate_version": "local-basic-quality-v1"
+      },
+      "captured_at_utc": "2026-12-29T06:51:35.155437+00:00"
+    }
+  ],
+  "rejected_images_shared": false,
+  "quality_gate": "Basic foreground, contrast, sharpness and ORB checks; does not verify actual identity, precise finger position or guarantee matching."
+}

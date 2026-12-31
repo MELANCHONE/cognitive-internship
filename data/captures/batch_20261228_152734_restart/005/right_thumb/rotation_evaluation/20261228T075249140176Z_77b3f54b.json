@@ -1,0 +1,14 @@
+{
+  "sample_id": "20261228T075249140176Z_77b3f54b",
+  "member_id": "005",
+  "purpose": "rotation_evaluation",
+  "finger": "右手拇指",
+  "captured_at_utc": "2026-12-28T07:52:49.140176+00:00",
+  "image_path": "data/captures/batch_20261228_152734_restart/005/right_thumb/rotation_evaluation/20261228T075249140176Z_77b3f54b.png",
+  "width": 300,
+  "height": 400,
+  "source": "ZKFinger SDK 5 / raw grayscale",
+  "preprocessed": false,
+  "batch_id": "batch_20261228_152734_restart",
+  "planned_pose": "平贴转约 180°"
+}

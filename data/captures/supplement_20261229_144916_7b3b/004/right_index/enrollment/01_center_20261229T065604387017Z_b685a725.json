@@ -1,0 +1,25 @@
+{
+  "sample_id": "20261229T065604387017Z_b685a725",
+  "member_id": "004",
+  "name": "李天硕",
+  "finger": "右手食指",
+  "purpose": "supplemental_enrollment",
+  "planned_pose": "指腹居中",
+  "pose_index": 0,
+  "actual_pose_verified": false,
+  "captured_at_utc": "2026-12-29T06:56:04.387017+00:00",
+  "quality_passed": true,
+  "quality_reasons": [],
+  "quality_metrics": {
+    "foreground_fraction": 0.7673,
+    "foreground_contrast": 196.0,
+    "foreground_laplacian_variance": 16284.16,
+    "foreground_orb_points": 2000,
+    "gate_version": "local-basic-quality-v1"
+  },
+  "raw_pixel_sha256": "9a9ecbacb0e20a617ecf6848c978dbb136cc09141d41d7e7403125b069cc6bae",
+  "image_path": "data/captures/supplement_20261229_144916_7b3b/004/right_index/enrollment/01_center_20261229T065604387017Z_b685a725.png",
+  "note": "基础质量筛查通过不保证身份匹配；采集身份及指腹部位由操作者核对。",
+  "batch_id": "supplement_20261229_144916_7b3b",
+  "sha256": "4969f836152e8deccc9a84f5d6bff44e13935ad9a30545a9eab330876dfa9212"
+}

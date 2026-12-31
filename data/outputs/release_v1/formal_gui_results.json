@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "真实人脸单项",
+    "真实指纹单项",
+    "真实同人双输入",
+    "真实不同人双输入",
+    "组外人脸与组内指纹",
+    "无效指纹双输入",
+    "更换清空及重置不保留旧结果",
+    "统一成员档案页面正常加载"
+  ],
+  "passed": 8,
+  "database_unchanged": true,
+  "statistics": {
+    "member_count": 5,
+    "template_count": 77,
+    "face_template_count": 27,
+    "fingerprint_template_count": 50
+  },
+  "match_visualizations": [
+    "data/outputs/release_v1/gui_match_01.png",
+    "data/outputs/release_v1/gui_match_02.png",
+    "data/outputs/release_v1/gui_match_03.png",
+    "data/outputs/release_v1/gui_match_04.png"
+  ]
+}

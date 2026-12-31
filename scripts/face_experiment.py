@@ -15,8 +15,8 @@ import face
 import integration
 import member_store as store
 from contracts import InvalidImageError, RecognitionError
+from member_ids import IDS, NUMBERING_STANDARD
 
-IDS = ("001", "002", "003", "004", "005")
 THRESHOLDS = (0.30, 0.35, 0.363, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70)
 EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
 OUT = config.DATA_DIR / "outputs" / "face"
@@ -25,12 +25,18 @@ OUT = config.DATA_DIR / "outputs" / "face"
 def inputs(split):
     parent = config.DATA_DIR / "raw_faces" / split
     groups = IDS if split == "enrollment" else (*IDS, "unknown")
+    if parent.is_dir():
+        unexpected = sorted(p.name for p in parent.iterdir()
+                            if p.is_dir() and p.name not in groups)
+        if unexpected:
+            raise ValueError(f"{split} 含非标准成员目录：{unexpected}；请使用三位指纹编号。")
     for label in groups:
         directory = parent / label
         if directory.is_dir():
             for path in sorted(directory.iterdir()):
                 # 用完整文件名识别扩展名，以兼容名为 .jpg 的相机文件。
                 if path.is_file() and path.name.lower().endswith(EXTENSIONS):
+                    # 数据目录已与指纹编号一致，直接使用目录标签；unknown 保留。
                     yield label, path
 
 
@@ -167,6 +173,7 @@ def validate():
                                      abs(r["threshold"] - face.DEFAULT_THRESHOLD)))
     write_csv("thresholds.csv", curve)
     settings = dict(threshold=best["threshold"], margin=face.DEFAULT_MARGIN, source="validation",
+                    member_id_standard=NUMBERING_STANDARD,
                     gallery=signature(), model=face.MODEL_INFO,
                     validation_hashes=sorted(digest(p) for _, p in files))
     write_json(config.DATA_DIR / "face_parameters.json", settings)

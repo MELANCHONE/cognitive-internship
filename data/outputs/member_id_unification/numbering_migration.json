@@ -1,0 +1,1289 @@
+{
+  "created_at": "2026-12-30T08:18:13.855773+00:00",
+  "numbering_standard": "fingerprint",
+  "members": {
+    "001": "雷铠荣",
+    "002": "杨星晨",
+    "003": "赵亿",
+    "004": "李天硕",
+    "005": "王艺琳"
+  },
+  "raw_face_files": 95,
+  "raw_face_files_relocated": 70,
+  "raw_face_bytes_unchanged": true,
+  "fingerprint_files_unchanged": true,
+  "formal_database_unchanged": true,
+  "indexed_templates_and_sources_unchanged": true,
+  "old_wrong_directory_duplicate_files_archived": 44,
+  "runtime_mapping_removed": true,
+  "face_threshold": 0.5,
+  "face_margin": 0.03,
+  "formal_statistics": {
+    "member_count": 5,
+    "face_template_count": 27,
+    "fingerprint_template_count": 50
+  },
+  "raw_face_manifest": [
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134211-957.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134211-957.jpg",
+      "sha256": "9fa8c4bcb9cb003a02fefa22acc37e0f72a93e1d6ec25d867c80b525ccf6d3d1"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134225-713.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134225-713.jpg",
+      "sha256": "2dbdecefa9fafea601e059749555376bc5ab2f501858f8ada891213c769081ba"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134230-233.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134230-233.jpg",
+      "sha256": "0dca71d86d6eeaeeb12373b048f2bf1d22b29ac3be5a244f3cdde9016e3a506d"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134259-506.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134259-506.jpg",
+      "sha256": "6932f64635994b2d964516f950376bea35631668be7b08c2dfbbbe242e62b6fc"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134305-843.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134305-843.jpg",
+      "sha256": "fbde907d494d40e6c7a2952a19f024b31dc5c5c1e31a2ace2b940acf09d1d262"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134323-275.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134323-275.jpg",
+      "sha256": "0316133b1cf73cb4615068ba7531b4d944a88230d148a40a652f016bb827d648"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/001/20261228-134329-584.jpg",
+      "path": "data/raw_faces/enrollment/003/20261228-134329-584.jpg",
+      "sha256": "34013a4a6fe84e9220e5f16c327b188578b52f008394c1049f6a9b9ded3dc3c3"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-135845-999.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-135845-999.jpg",
+      "sha256": "9019e42d10eb3d7f72a801d122b69ee8bc85ca277ab34bd56992b769da56b4ec"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-135900-392.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-135900-392.jpg",
+      "sha256": "85da64983ffb6d5910930980074787c17a49c3d1362dfdb836d3b15581905398"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-135908-075.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-135908-075.jpg",
+      "sha256": "151ca15f52750fec9910e34d1ba95aca71b14e23537c6f8a6b8ee5c362187cb8"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-135916-615.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-135916-615.jpg",
+      "sha256": "e84fa8ed607a2ecded2acec9f0f02ba2918bcdb5d78c3d9bf7634d385e2bafde"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-135921-557.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-135921-557.jpg",
+      "sha256": "bd25a00929637c853fe0fd70e94e79f305f6efbac0d5ad508bc923b60ed0f8c7"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-140335-532.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-140335-532.jpg",
+      "sha256": "e0c1ba8332a15d5f43490b8b9821dcc35aa867a4f35e2b62cad514890050d5e7"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/002/20261228-140337-234.jpg",
+      "path": "data/raw_faces/enrollment/001/20261228-140337-234.jpg",
+      "sha256": "26dd832c7b29d94d8443bb3f1d47e324b74a6f793c08e6214993c01c2c586f88"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/003/20261228-140924-203.jpg",
+      "path": "data/raw_faces/enrollment/004/20261228-140924-203.jpg",
+      "sha256": "02f80b04bd97dddf29968935fe2c3eb564f20c0e65cc855b670369e99139f512"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/003/20261228-140936-030.jpg",
+      "path": "data/raw_faces/enrollment/004/20261228-140936-030.jpg",
+      "sha256": "901c1437edd59f830c61201b37d70d6e049eb82bc6db93a9aec69d52fefa10b8"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/003/20261228-140941-332.jpg",
+      "path": "data/raw_faces/enrollment/004/20261228-140941-332.jpg",
+      "sha256": "c521612c208159bd9739ce15b566fa215ad1001def2d77b22663b7c59c51a2e5"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/003/20261228-140945-907.jpg",
+      "path": "data/raw_faces/enrollment/004/20261228-140945-907.jpg",
+      "sha256": "832b983763c1aac301ebf3d7eb0a382ca2ec9b18260eb5c54d6ad4ebebe232d0"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/003/20261228-140948-097.jpg",
+      "path": "data/raw_faces/enrollment/004/20261228-140948-097.jpg",
+      "sha256": "d24dceef7a819acf5e8563c4572da6a0f4a6d311b424934f5be11b93b090de85"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/004/20261228-141244-895.jpg",
+      "path": "data/raw_faces/enrollment/002/20261228-141244-895.jpg",
+      "sha256": "11565632fd775718097337333b113b2a443d604a51a36856175bf4fc412ad81b"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/004/20261228-141251-631.jpg",
+      "path": "data/raw_faces/enrollment/002/20261228-141251-631.jpg",
+      "sha256": "c0c28429492d4bbe888da1c03055ee2efe35c2a68ceb457c6b500c9a06a36c97"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/004/20261228-141255-067.jpg",
+      "path": "data/raw_faces/enrollment/002/20261228-141255-067.jpg",
+      "sha256": "3113383088d904a63015c042b221dd32b8e908112a2efb1ffcdeb1bffb0d17db"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/004/20261228-141258-239.jpg",
+      "path": "data/raw_faces/enrollment/002/20261228-141258-239.jpg",
+      "sha256": "ca66fe62b15f0bb9051d6120112ac9cb3c6f10e85df02c8adcc560f98a8850bc"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/004/20261228-141300-377.jpg",
+      "path": "data/raw_faces/enrollment/002/20261228-141300-377.jpg",
+      "sha256": "d6fbfd147a691b3f9323b9e57d5cc20509153e55962182356dec4d62a56ad94b"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/005/20261228-141742-228.jpg",
+      "path": "data/raw_faces/enrollment/005/20261228-141742-228.jpg",
+      "sha256": "95b257cd2bb60248a3651ea03ea8200675a486e3f0852195a18dfa775ff05623"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/005/20261228-141746-257.jpg",
+      "path": "data/raw_faces/enrollment/005/20261228-141746-257.jpg",
+      "sha256": "3fcaa3a7c483770c7ef6e5cd504f269d441c4313973f8358d27bcc1ff1b3abc1"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/005/20261228-141748-027.jpg",
+      "path": "data/raw_faces/enrollment/005/20261228-141748-027.jpg",
+      "sha256": "8f632819ef7133b3b34f58ed7795f9e9c0165cfd3e5dde29f5c43cdcc0ec6fc3"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/005/20261228-141750-825.jpg",
+      "path": "data/raw_faces/enrollment/005/20261228-141750-825.jpg",
+      "sha256": "ca855877ad5e0a7b755d721cf69a1879ecd07cab97c972d0d7bf167e4366b1cd"
+    },
+    {
+      "old_path": "data/raw_faces/enrollment/005/20261228-141753-255.jpg",
+      "path": "data/raw_faces/enrollment/005/20261228-141753-255.jpg",
+      "sha256": "7b24554770991f3d2158f54f645728760bf10d5c1a97a168d147d5a8e292d880"
+    },
+    {
+      "old_path": "data/raw_faces/validation/001/20261228-135034-813.jpg",
+      "path": "data/raw_faces/validation/003/20261228-135034-813.jpg",
+      "sha256": "ebd945d30305401fdc8c69d089612370ea8f2500e8a7e4b1208fa603d8088b9b"
+    },
+    {
+      "old_path": "data/raw_faces/validation/001/20261228-135044-879.jpg",
+      "path": "data/raw_faces/validation/003/20261228-135044-879.jpg",
+      "sha256": "d12943de4ce46dd3e6df773a8eecbd027aa678d4eb4969a83eb2f8417c9d340e"
+    },
+    {
+      "old_path": "data/raw_faces/validation/001/20261228-135050-398.jpg",
+      "path": "data/raw_faces/validation/003/20261228-135050-398.jpg",
+      "sha256": "8f6373fd440590562b32ffaf34b6d89fc928ce1e562c00dbce82a666ecb42bf7"
+    },
+    {
+      "old_path": "data/raw_faces/validation/001/20261228-135055-236.jpg",
+      "path": "data/raw_faces/validation/003/20261228-135055-236.jpg",
+      "sha256": "12f00c80da9d1ac820868568250d1d91f6f8a627e34da0b0dbbf9ae644a99877"
+    },
+    {
+      "old_path": "data/raw_faces/validation/001/20261228-135113-086.jpg",
+      "path": "data/raw_faces/validation/003/20261228-135113-086.jpg",
+      "sha256": "0f62208f07f1fb0f8135bc95b850063f1a415431c6fb797fa8107f7961a4f541"
+    },
+    {
+      "old_path": "data/raw_faces/validation/001/20261228-135117-962.jpg",
+      "path": "data/raw_faces/validation/003/20261228-135117-962.jpg",
+      "sha256": "a8eba279bfd6df50b6640df99f6c067a05ae1328ae4aad0698d78ae655bc407e"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-135927-723.jpg",
+      "path": "data/raw_faces/validation/001/20261228-135927-723.jpg",
+      "sha256": "d41175509fa609db96c7a259765562b86baf4f27c467351ebf6854b835c6f1f1"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-135930-235.jpg",
+      "path": "data/raw_faces/validation/001/20261228-135930-235.jpg",
+      "sha256": "767832825cebb22281110a8bb63516d19fe6dd85b48f7aa89ef4f243562b4c3b"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-135932-575.jpg",
+      "path": "data/raw_faces/validation/001/20261228-135932-575.jpg",
+      "sha256": "13c17a972e971dcd491192b40b0f001ee56676dc9724de13d5ba3659630e05d1"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-135935-626.jpg",
+      "path": "data/raw_faces/validation/001/20261228-135935-626.jpg",
+      "sha256": "530629d9fa2fb6c011d47a39ad7c1d81085fb0d9f892470f476cc4b5a38d74cd"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-135937-886.jpg",
+      "path": "data/raw_faces/validation/001/20261228-135937-886.jpg",
+      "sha256": "bfa67ab1ed0972fd4b53b69c92813f455a43dd88d0602c78cf450474155ad6a9"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-140341-506.jpg",
+      "path": "data/raw_faces/validation/001/20261228-140341-506.jpg",
+      "sha256": "290d0e839892838f3b09ef1a5c97ec5bb2f6154f786fa35412b059df25fc7b01"
+    },
+    {
+      "old_path": "data/raw_faces/validation/002/20261228-140343-032.jpg",
+      "path": "data/raw_faces/validation/001/20261228-140343-032.jpg",
+      "sha256": "89f3a5c1ccca6ba50982c9cd918b58b3ea85b8c3e06dc4f499c369d6cb020a38"
+    },
+    {
+      "old_path": "data/raw_faces/validation/003/20261228-140951-029.jpg",
+      "path": "data/raw_faces/validation/004/20261228-140951-029.jpg",
+      "sha256": "b0acd150d49bfbee2652fc0275195e58249c0d4347988811bd930952d465d2a6"
+    },
+    {
+      "old_path": "data/raw_faces/validation/003/20261228-140953-002.jpg",
+      "path": "data/raw_faces/validation/004/20261228-140953-002.jpg",
+      "sha256": "f80ec8bf34a3e66444aebc3adf4daf6378afcfa3c8cff859aeb837eb1f47b34b"
+    },
+    {
+      "old_path": "data/raw_faces/validation/003/20261228-140957-262.jpg",
+      "path": "data/raw_faces/validation/004/20261228-140957-262.jpg",
+      "sha256": "d42297ef3ca379adbcbb4093e48d08b7aeb54e1cd8fd8f69d8daecc1ebf09591"
+    },
+    {
+      "old_path": "data/raw_faces/validation/003/20261228-141000-277.jpg",
+      "path": "data/raw_faces/validation/004/20261228-141000-277.jpg",
+      "sha256": "584e73fa161a25c776c3ec3b51dcdea51f0818c4dd6be2bfd9ebc484aa3649a3"
+    },
+    {
+      "old_path": "data/raw_faces/validation/003/20261228-141004-057.jpg",
+      "path": "data/raw_faces/validation/004/20261228-141004-057.jpg",
+      "sha256": "b89ef641afc48b575e55c7fbd9fe2ee7525327a0b2368afe4d1c61ca73576cbf"
+    },
+    {
+      "old_path": "data/raw_faces/validation/004/20261228-141321-430.jpg",
+      "path": "data/raw_faces/validation/002/20261228-141321-430.jpg",
+      "sha256": "68e96dfd8e982a182f904f1f63e3b45efaeddf2ff69096a713840196a6c46ace"
+    },
+    {
+      "old_path": "data/raw_faces/validation/004/20261228-141323-574.jpg",
+      "path": "data/raw_faces/validation/002/20261228-141323-574.jpg",
+      "sha256": "f6a4d826f22c6d1dfe5b7e99aec1810d87d843d96ece48c2e4db5e16c3821267"
+    },
+    {
+      "old_path": "data/raw_faces/validation/004/20261228-141325-427.jpg",
+      "path": "data/raw_faces/validation/002/20261228-141325-427.jpg",
+      "sha256": "b72de8b30d87d43575e630be20cf7b4913cd31ff66e2228689d1bca08a9b4832"
+    },
+    {
+      "old_path": "data/raw_faces/validation/004/20261228-141328-248.jpg",
+      "path": "data/raw_faces/validation/002/20261228-141328-248.jpg",
+      "sha256": "ff63e0579a399958d7b04539d4b61d203290708089de9031574d444e29d93bca"
+    },
+    {
+      "old_path": "data/raw_faces/validation/004/20261228-141330-236.jpg",
+      "path": "data/raw_faces/validation/002/20261228-141330-236.jpg",
+      "sha256": "7a054d9e53dd48430a245139b4c04cf1487b64d13923358581653cca16c8b6dd"
+    },
+    {
+      "old_path": "data/raw_faces/validation/005/20261228-141704-045.jpg",
+      "path": "data/raw_faces/validation/005/20261228-141704-045.jpg",
+      "sha256": "2b29109ba8f3c23af3a13590de4fadc985a48e6519548f2f064b824ec97ef0dc"
+    },
+    {
+      "old_path": "data/raw_faces/validation/005/20261228-141718-364.jpg",
+      "path": "data/raw_faces/validation/005/20261228-141718-364.jpg",
+      "sha256": "4b75cad8449c6f18cf8eb4c4a8f9e0609c72bf44c1f1f24057b4cbe4e4d6832d"
+    },
+    {
+      "old_path": "data/raw_faces/validation/005/20261228-141722-518.jpg",
+      "path": "data/raw_faces/validation/005/20261228-141722-518.jpg",
+      "sha256": "7c40bf46ccd84c2831996354dd236bdb3d31775d9d3b44ecce77887b1c8321a8"
+    },
+    {
+      "old_path": "data/raw_faces/validation/005/20261228-141730-094.jpg",
+      "path": "data/raw_faces/validation/005/20261228-141730-094.jpg",
+      "sha256": "46b3b546a68b2688a7832e7ae0aea8797e3c850b94784b98518d71b1bd67e4fd"
+    },
+    {
+      "old_path": "data/raw_faces/validation/005/20261228-141735-030.jpg",
+      "path": "data/raw_faces/validation/005/20261228-141735-030.jpg",
+      "sha256": "6ea4338b23581bd0907823dfbd4ce8630928b760ba767a670e204fa2107270da"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/01098397_1.jpg",
+      "path": "data/raw_faces/validation/unknown/01098397_1.jpg",
+      "sha256": "00c7ba3b5ca6254afa1f41b59b4b0ef5760fa13e93897274045df02111394a4b"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/562c11dfa9ec8a136327b361b752868fa0ec09fa6aaa.webp",
+      "path": "data/raw_faces/validation/unknown/562c11dfa9ec8a136327b361b752868fa0ec09fa6aaa.webp",
+      "sha256": "cd8c0d2437409216b7bf8ec05c028353edda8ed8aea03171758a1061dfa0538e"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/OIP-C.jpg",
+      "path": "data/raw_faces/validation/unknown/OIP-C.jpg",
+      "sha256": "d9b05d5d381d81e0b64d2c161ed5767a33a724c7e7f30b7adae829f646c26bb8"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/OIP-C.webp",
+      "path": "data/raw_faces/validation/unknown/OIP-C.webp",
+      "sha256": "720f5a62fc8a1a6501d4be18d9a242c4561c025922a8a94a55ce51d2e6122b96"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/v2-543bb84d5358a15e7b5bcc8877dfafea_1440w.jpg",
+      "path": "data/raw_faces/validation/unknown/v2-543bb84d5358a15e7b5bcc8877dfafea_1440w.jpg",
+      "sha256": "c91fc7915f7a4e1d58ad21aaacb71031ba2666f3335e1e9862736e36c22a9eeb"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/v2-9011a2ad601570067e5dbc0debaadb38_1440w.jpg",
+      "path": "data/raw_faces/validation/unknown/v2-9011a2ad601570067e5dbc0debaadb38_1440w.jpg",
+      "sha256": "c1050bd9bb8fcd77931db6ef7852335b3e6bb46d66d28fce802cf158896e1d4a"
+    },
+    {
+      "old_path": "data/raw_faces/validation/unknown/v2-cf35491c7d99f83564a11352b6726a80_1440w.jpg",
+      "path": "data/raw_faces/validation/unknown/v2-cf35491c7d99f83564a11352b6726a80_1440w.jpg",
+      "sha256": "79c822d1b517c9ffb5048a20905badcf30c19417b915ac62b756cd3829828789"
+    },
+    {
+      "old_path": "data/raw_faces/test/001/20261228-135314-099.jpg",
+      "path": "data/raw_faces/test/003/20261228-135314-099.jpg",
+      "sha256": "659d9d7a45c0f2a5ee98170f1c52e55b25fbaedcb55be551d9057dd9dc936473"
+    },
+    {
+      "old_path": "data/raw_faces/test/001/20261228-135326-001.jpg",
+      "path": "data/raw_faces/test/003/20261228-135326-001.jpg",
+      "sha256": "8e53384d5ebc0c75358821fd0d0028fbf8e2d358dbf9f181063c12009272a50b"
+    },
+    {
+      "old_path": "data/raw_faces/test/001/20261228-135334-011.jpg",
+      "path": "data/raw_faces/test/003/20261228-135334-011.jpg",
+      "sha256": "477047bb104448783bec546696f0eaadf53ea2db91b75c23785564cc128e94a7"
+    },
+    {
+      "old_path": "data/raw_faces/test/001/20261228-135413-124.jpg",
+      "path": "data/raw_faces/test/003/20261228-135413-124.jpg",
+      "sha256": "c3e43ccb629c799671fe06c534799aaf745b5baee5eeef25f61645b7dde8dc38"
+    },
+    {
+      "old_path": "data/raw_faces/test/001/20261228-135421-787.jpg",
+      "path": "data/raw_faces/test/003/20261228-135421-787.jpg",
+      "sha256": "bce9fb88ed458a8ca2eada5628149cf327e105f9cb7701895c7f821ea42e9307"
+    },
+    {
+      "old_path": "data/raw_faces/test/001/20261228-135424-795.jpg",
+      "path": "data/raw_faces/test/003/20261228-135424-795.jpg",
+      "sha256": "dabfe57896c7832f4c36c022f23d8d5c6587b335f8229e7b633efda0c9591fa3"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-135944-726.jpg",
+      "path": "data/raw_faces/test/001/20261228-135944-726.jpg",
+      "sha256": "cb212a38ff40e65949856ee523e6fe2d0b6ca011c86e2c11e3a8733e1d7b6b43"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-135949-758.jpg",
+      "path": "data/raw_faces/test/001/20261228-135949-758.jpg",
+      "sha256": "cdd689a6011b2fbe9c818caac609af30382330eff4da5247356cee5d10f942aa"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-135952-805.jpg",
+      "path": "data/raw_faces/test/001/20261228-135952-805.jpg",
+      "sha256": "6d82ca0b7d74ea50bb0035b554d68da6fec7a7ec9020b57c4458fb24caf0cdc8"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-135955-316.jpg",
+      "path": "data/raw_faces/test/001/20261228-135955-316.jpg",
+      "sha256": "04539ecdb7e9cc5c52d1d18b853d137cf26ea05cb0c78b5a016cde8e3b30f221"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-135957-266.jpg",
+      "path": "data/raw_faces/test/001/20261228-135957-266.jpg",
+      "sha256": "136bb8a264292376cef56d23f0e3cf1709c48c3c3acf38368ab3fee4d3796bb5"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-140345-784.jpg",
+      "path": "data/raw_faces/test/001/20261228-140345-784.jpg",
+      "sha256": "9b1616ce986b57fffaa934f329c44d509bcc6c2119b08b7e8ee94bdedf4f3d2b"
+    },
+    {
+      "old_path": "data/raw_faces/test/002/20261228-140347-606.jpg",
+      "path": "data/raw_faces/test/001/20261228-140347-606.jpg",
+      "sha256": "2c8e33c32365d1aa7c5c876c55c7a63e4b6ed139311f0464cedab49174bc4ab8"
+    },
+    {
+      "old_path": "data/raw_faces/test/003/20261228-141007-410.jpg",
+      "path": "data/raw_faces/test/004/20261228-141007-410.jpg",
+      "sha256": "a3c30d1647838dc11b4cec98f752bf64fdf1cb2d6c777172010ab7acb723b64f"
+    },
+    {
+      "old_path": "data/raw_faces/test/003/20261228-141012-008.jpg",
+      "path": "data/raw_faces/test/004/20261228-141012-008.jpg",
+      "sha256": "2f762cc0e44a09a7ec98ba5df433f286b1a81a56e70d911b26be512fa5e99b96"
+    },
+    {
+      "old_path": "data/raw_faces/test/003/20261228-141016-383.jpg",
+      "path": "data/raw_faces/test/004/20261228-141016-383.jpg",
+      "sha256": "078e957d22be61f7c33dcae512e7b7ec93cb7c95c25585cf6628a62f6c8c3538"
+    },
+    {
+      "old_path": "data/raw_faces/test/003/20261228-141019-433.jpg",
+      "path": "data/raw_faces/test/004/20261228-141019-433.jpg",
+      "sha256": "7dee792b66b9e166a469dcb9ee559a11e4842d64881b1044b3fef1852e68e93a"
+    },
+    {
+      "old_path": "data/raw_faces/test/003/20261228-141022-890.jpg",
+      "path": "data/raw_faces/test/004/20261228-141022-890.jpg",
+      "sha256": "31f752dd492e9932bd41d80afe0ff86438ebedb91ece56039831d2e2315f4503"
+    },
+    {
+      "old_path": "data/raw_faces/test/004/20261228-141303-032.jpg",
+      "path": "data/raw_faces/test/002/20261228-141303-032.jpg",
+      "sha256": "8f451147ae9d7324f717448a4b038e7382ddc6f4311835bc83b6abd4dad06a7f"
+    },
+    {
+      "old_path": "data/raw_faces/test/004/20261228-141311-080.jpg",
+      "path": "data/raw_faces/test/002/20261228-141311-080.jpg",
+      "sha256": "0b7534a3bc422e2de3a8eba3f998e11dd8063411be4261fe7ce77b0edbf1a368"
+    },
+    {
+      "old_path": "data/raw_faces/test/004/20261228-141313-390.jpg",
+      "path": "data/raw_faces/test/002/20261228-141313-390.jpg",
+      "sha256": "c34610a19ff9af7baf6fc64cc4b9ccfa7b13b5a485c1e754d613d54b7208835e"
+    },
+    {
+      "old_path": "data/raw_faces/test/004/20261228-141316-510.jpg",
+      "path": "data/raw_faces/test/002/20261228-141316-510.jpg",
+      "sha256": "26d0e585faf9a2f236be6665e8b2bdd650a6465715d36ab62ea494c07b9273f1"
+    },
+    {
+      "old_path": "data/raw_faces/test/004/20261228-141318-550.jpg",
+      "path": "data/raw_faces/test/002/20261228-141318-550.jpg",
+      "sha256": "fc02b8a31ba11e3c01de958f980114b640c099e62b767bcd055fd316b2ab02b3"
+    },
+    {
+      "old_path": "data/raw_faces/test/005/20261228-141757-313.jpg",
+      "path": "data/raw_faces/test/005/20261228-141757-313.jpg",
+      "sha256": "8f04acad7f7da5f98c14a17eb9474f9b0a6d967d88d9ef7641699b526afe0de0"
+    },
+    {
+      "old_path": "data/raw_faces/test/005/20261228-141759-638.jpg",
+      "path": "data/raw_faces/test/005/20261228-141759-638.jpg",
+      "sha256": "38233a266c1f379ae519ba6163946950667529ee8f2428561c113433906869f2"
+    },
+    {
+      "old_path": "data/raw_faces/test/005/20261228-141802-310.jpg",
+      "path": "data/raw_faces/test/005/20261228-141802-310.jpg",
+      "sha256": "31dffb2cff49d7ed3e8cd57cf880ca6ab4b84203474e598f34b8f79953d54010"
+    },
+    {
+      "old_path": "data/raw_faces/test/005/20261228-141804-498.jpg",
+      "path": "data/raw_faces/test/005/20261228-141804-498.jpg",
+      "sha256": "fc8b37403802f5b2012a0bb68d044525b86166c7725c29d3cd43c24beddf543c"
+    },
+    {
+      "old_path": "data/raw_faces/test/005/20261228-141806-096.jpg",
+      "path": "data/raw_faces/test/005/20261228-141806-096.jpg",
+      "sha256": "196eb09668f86f6ae3a47de98b6b44ab32cf9eddac1036589ffc5d4d1fa2c4b6"
+    },
+    {
+      "old_path": "data/raw_faces/test/unknown/.jpg",
+      "path": "data/raw_faces/test/unknown/.jpg",
+      "sha256": "a71ce39210b5d5a0b19a169f886470f73cb2ef7c3921fa923fe63fa2ad5bffb0"
+    },
+    {
+      "old_path": "data/raw_faces/test/unknown/007uilLnly1gaxkrjo533j30ca09v405.jpg",
+      "path": "data/raw_faces/test/unknown/007uilLnly1gaxkrjo533j30ca09v405.jpg",
+      "sha256": "8986905c823a97c0b01fa1ae2368e66910132b7eedb19aa60c6c12067782e47c"
+    },
+    {
+      "old_path": "data/raw_faces/test/unknown/OIP-C.jpg",
+      "path": "data/raw_faces/test/unknown/OIP-C.jpg",
+      "sha256": "e62df2989c402424a91a0059380a6e9bd4b5e7af866e1b03d0307b603450ccb2"
+    }
+  ],
+  "archived_duplicates": [
+    {
+      "old_path": "data/templates/001/face/071800502eed4652846a11c85de6222e.npz",
+      "retained_path": "data/templates/003/face/071800502eed4652846a11c85de6222e.npz",
+      "sha256": "ae74bbf0918aa6b389e3fbff79f2426a67f08f604fa4a0cfef7039f15787f790"
+    },
+    {
+      "old_path": "data/templates/001/face/2700618a7ef44d58ad7d07e623e33653.npz",
+      "retained_path": "data/templates/003/face/2700618a7ef44d58ad7d07e623e33653.npz",
+      "sha256": "03a64bc4ff9508696872c23fa59d84140d69316847f16e0fff8c9351182922aa"
+    },
+    {
+      "old_path": "data/templates/001/face/615e35103b0648109cd01baa24f50005.npz",
+      "retained_path": "data/templates/003/face/615e35103b0648109cd01baa24f50005.npz",
+      "sha256": "3feeb84fa56b2f836363db6f8222f05fc7892528aa3f441c87efb6620a79c335"
+    },
+    {
+      "old_path": "data/templates/001/face/85249e7c766b4026a9248f66635801e2.npz",
+      "retained_path": "data/templates/003/face/85249e7c766b4026a9248f66635801e2.npz",
+      "sha256": "5979ff04096921532bfa30af173118aad823fee2755c66fda8603819491d0b47"
+    },
+    {
+      "old_path": "data/templates/001/face/ce193387742347ef843adff96539e9f7.npz",
+      "retained_path": "data/templates/003/face/ce193387742347ef843adff96539e9f7.npz",
+      "sha256": "bd7be270ec55edad27f5fe890dc67928acac2aaf91f5c2cde55402f44853a27c"
+    },
+    {
+      "old_path": "data/templates/001/face/f92d752e2a00497b81130b073ac4f7f0.npz",
+      "retained_path": "data/templates/003/face/f92d752e2a00497b81130b073ac4f7f0.npz",
+      "sha256": "065052685e0b4bebf0b36f6fdb0ec5304558a821626d0b3c5c98cc103ea9f91b"
+    },
+    {
+      "old_path": "data/templates/001/face/fdee50f015ac42bab70a2c724d58a9d5.npz",
+      "retained_path": "data/templates/003/face/fdee50f015ac42bab70a2c724d58a9d5.npz",
+      "sha256": "8d066ee57b267ba59c5d30f3767d9c9bdb109fc54662265ba8654ca488732f0f"
+    },
+    {
+      "old_path": "data/templates/002/face/12e1e0782a3641db9e3b59bc5852e86f.npz",
+      "retained_path": "data/templates/001/face/12e1e0782a3641db9e3b59bc5852e86f.npz",
+      "sha256": "9d69c3435d23bd3a3dcf8d90f28daff845481c70ee558d31abe07e8e57590ee9"
+    },
+    {
+      "old_path": "data/templates/002/face/83656d41eb294fd2b6d100298526a8e9.npz",
+      "retained_path": "data/templates/001/face/83656d41eb294fd2b6d100298526a8e9.npz",
+      "sha256": "da66c5991d4332f79d9f5fcea9aa5be2a2d979bec91793485ec72df71a86cf65"
+    },
+    {
+      "old_path": "data/templates/002/face/8b46369fc4f746ca8c2ae5ffb7fc0054.npz",
+      "retained_path": "data/templates/001/face/8b46369fc4f746ca8c2ae5ffb7fc0054.npz",
+      "sha256": "c8fbe609d129f80be00f8a6b7029ecb4e94b0b82b95e4c8333b5d1ffc46c0583"
+    },
+    {
+      "old_path": "data/templates/002/face/955bfffacab24b109229a1794f443f04.npz",
+      "retained_path": "data/templates/001/face/955bfffacab24b109229a1794f443f04.npz",
+      "sha256": "f0524f646bf009b0a371f5f145a9f7ad47d4d1180710f7d63e34ded972fc0efd"
+    },
+    {
+      "old_path": "data/templates/002/face/a2c5e56fa25b4f08a47eab35cf4a8294.npz",
+      "retained_path": "data/templates/001/face/a2c5e56fa25b4f08a47eab35cf4a8294.npz",
+      "sha256": "4cbd7c079f6214ba913983df05f48ff202b003d32909b7afcb9d523cbf98fbe0"
+    },
+    {
+      "old_path": "data/templates/003/face/0c5de4cfa8d54654aafa7ce80cd613be.npz",
+      "retained_path": "data/templates/004/face/0c5de4cfa8d54654aafa7ce80cd613be.npz",
+      "sha256": "d0464114f2db132d3522363f992d3715d11b25d7dc7dcb4ffa4acdcdc46edb9e"
+    },
+    {
+      "old_path": "data/templates/003/face/3327688d32aa423d953dd2a94e5caa71.npz",
+      "retained_path": "data/templates/004/face/3327688d32aa423d953dd2a94e5caa71.npz",
+      "sha256": "8f2b8be5187fe22d8d79eb05b3505580b5ad80909c5028f118d41451b5d67f87"
+    },
+    {
+      "old_path": "data/templates/003/face/8a7166b467414c9d865d1c1a7c3c9e2f.npz",
+      "retained_path": "data/templates/004/face/8a7166b467414c9d865d1c1a7c3c9e2f.npz",
+      "sha256": "1eaa2c3f548ff044494c6ecac1d8de36f49cefcba915411c638ec05a068db068"
+    },
+    {
+      "old_path": "data/templates/003/face/cf055b38646943e286894cfc57fdac29.npz",
+      "retained_path": "data/templates/004/face/cf055b38646943e286894cfc57fdac29.npz",
+      "sha256": "296fc62396208eb73d2fab90fcb78d153136dc0551921d3963b0cfd23744be34"
+    },
+    {
+      "old_path": "data/templates/003/face/d6c44ce8cc274aad978c8c173094bd8d.npz",
+      "retained_path": "data/templates/004/face/d6c44ce8cc274aad978c8c173094bd8d.npz",
+      "sha256": "6771d3e7084211191c2a8f4f8695809611efc665d964e08a951f2f71778d0132"
+    },
+    {
+      "old_path": "data/templates/004/face/0f0f2ca6d36a44079b8eafa7b2372bce.npz",
+      "retained_path": "data/templates/002/face/0f0f2ca6d36a44079b8eafa7b2372bce.npz",
+      "sha256": "f2e544717b93e0a21f599f1e6a2077351a304b9cc8a951753a11acfaa71cc251"
+    },
+    {
+      "old_path": "data/templates/004/face/33fd6689ecfa41fabdee838b6206e324.npz",
+      "retained_path": "data/templates/002/face/33fd6689ecfa41fabdee838b6206e324.npz",
+      "sha256": "cc6d1eab4ec498cb821eb75e159a9e05226d73e57550fdd8d46e316465b10e2b"
+    },
+    {
+      "old_path": "data/templates/004/face/6e46f4ae7066433191d504fa72e4ecb7.npz",
+      "retained_path": "data/templates/002/face/6e46f4ae7066433191d504fa72e4ecb7.npz",
+      "sha256": "08a549707b335b71023ff10f0c056ee7355050ed85525983a844274a6b04b67a"
+    },
+    {
+      "old_path": "data/templates/004/face/83644f985e0b4576bdb8f640d8896589.npz",
+      "retained_path": "data/templates/002/face/83644f985e0b4576bdb8f640d8896589.npz",
+      "sha256": "0d892a0840270a9ff17da3fc68aa0311dcf4a5ec6c11700c2533ae98f016e491"
+    },
+    {
+      "old_path": "data/templates/004/face/99cf9fe6e6444cf79fa6947c782b6222.npz",
+      "retained_path": "data/templates/002/face/99cf9fe6e6444cf79fa6947c782b6222.npz",
+      "sha256": "1324f47155656eea3211fdab5595506e5ea303fe1a4d7b777fa0b2b9a9eba9b6"
+    },
+    {
+      "old_path": "data/enrollment/001/face/014218ded2be4d089ad74fbfd00cc692.png",
+      "retained_path": "data/enrollment/003/face/014218ded2be4d089ad74fbfd00cc692.png",
+      "sha256": "cd78f4b7f7a656a151d32e6f155ab59a8c14fabe7c570e2a492096f261d2aad1"
+    },
+    {
+      "old_path": "data/enrollment/001/face/624b90144f3647ca96f7c1ae7fdc2132.png",
+      "retained_path": "data/enrollment/003/face/624b90144f3647ca96f7c1ae7fdc2132.png",
+      "sha256": "7a9b56a0cdaa3ced87f38cc8df798d9df09f52c8bef5d54a23ae2b7ce61eb5d1"
+    },
+    {
+      "old_path": "data/enrollment/001/face/637a026470e84de2ae986ddcf99061a3.png",
+      "retained_path": "data/enrollment/003/face/637a026470e84de2ae986ddcf99061a3.png",
+      "sha256": "f817bc46bff34e653d1ccf0aa4fa004fd034f4f3e9b39d793451cfa33d090b97"
+    },
+    {
+      "old_path": "data/enrollment/001/face/aa727425d57f4328a87691e477232c38.png",
+      "retained_path": "data/enrollment/003/face/aa727425d57f4328a87691e477232c38.png",
+      "sha256": "d23be3032b2d80740bb0e91b7f4941d4cb223cd8baa9cf3d3de6a5b9127cb748"
+    },
+    {
+      "old_path": "data/enrollment/001/face/c4fe35fb562b4f969fb8a50f21d57890.png",
+      "retained_path": "data/enrollment/003/face/c4fe35fb562b4f969fb8a50f21d57890.png",
+      "sha256": "6f250d53e7639f97f865f3fca79f1feb2c772218eda8927498cc4cbe81764e3b"
+    },
+    {
+      "old_path": "data/enrollment/001/face/ea430293bb514979beb773a0b4bca999.png",
+      "retained_path": "data/enrollment/003/face/ea430293bb514979beb773a0b4bca999.png",
+      "sha256": "342fc142b19fec36f1cf03fe7a18475928d55f222f2d0950e1d0d9ef4e24bd12"
+    },
+    {
+      "old_path": "data/enrollment/001/face/fab328d135794a869936524fda2f0fd6.png",
+      "retained_path": "data/enrollment/003/face/fab328d135794a869936524fda2f0fd6.png",
+      "sha256": "71776c5911294f23e63f9a825b44c975f9b66574e6de08dc0fd88b982f10243f"
+    },
+    {
+      "old_path": "data/enrollment/002/face/14db34ff2aa84c99a92daa5e24e31934.png",
+      "retained_path": "data/enrollment/001/face/14db34ff2aa84c99a92daa5e24e31934.png",
+      "sha256": "5ae227963a5bff60fb1b9c26a870bad355a25785ce81f673fd4216d29f627f15"
+    },
+    {
+      "old_path": "data/enrollment/002/face/1d9e6c37ea2b4600b3a1b5a49a2d8784.png",
+      "retained_path": "data/enrollment/001/face/1d9e6c37ea2b4600b3a1b5a49a2d8784.png",
+      "sha256": "26f6f27b96d9a3b938a30b16b22f321dd6e9811c0ba1398d1f15511ef969f0d8"
+    },
+    {
+      "old_path": "data/enrollment/002/face/863a874222a146e88b110499c5b1dfa4.png",
+      "retained_path": "data/enrollment/001/face/863a874222a146e88b110499c5b1dfa4.png",
+      "sha256": "a7f9b8e5e7fb75a89ac1b59e03e302aa050147e8f551d52cd13f30b0e73b531e"
+    },
+    {
+      "old_path": "data/enrollment/002/face/941b56a7b0b340af95fe8f412118b50e.png",
+      "retained_path": "data/enrollment/001/face/941b56a7b0b340af95fe8f412118b50e.png",
+      "sha256": "dd9ebc7f8277b40dd2012b412aeb1a069f63b2f46234ea417438fe2867addd72"
+    },
+    {
+      "old_path": "data/enrollment/002/face/ba176e1aa6b34f68ac54dbb91d520191.png",
+      "retained_path": "data/enrollment/001/face/ba176e1aa6b34f68ac54dbb91d520191.png",
+      "sha256": "9c9d3d2f8e7b8bd8ff7f9aaff2a5a8e23e1253b0ed2318dd2bc98af49dcc508e"
+    },
+    {
+      "old_path": "data/enrollment/003/face/1afc10164f8b4496bd6efb45a19b7a37.png",
+      "retained_path": "data/enrollment/004/face/1afc10164f8b4496bd6efb45a19b7a37.png",
+      "sha256": "ea5c98635300577b571f24a2aee1068a20f4a9209281c5ec5677405fda71e6b2"
+    },
+    {
+      "old_path": "data/enrollment/003/face/52b6a48bc73f4ae188f2d577158514b7.png",
+      "retained_path": "data/enrollment/004/face/52b6a48bc73f4ae188f2d577158514b7.png",
+      "sha256": "56a8ee35cf86316d3b4381f90ce9569f6081901b836ce9e9515c17240738a99a"
+    },
+    {
+      "old_path": "data/enrollment/003/face/648c0c8be34e4266a4aae4b02ebe2b66.png",
+      "retained_path": "data/enrollment/004/face/648c0c8be34e4266a4aae4b02ebe2b66.png",
+      "sha256": "6766f175249e893958643c3b789076363d9eff3abc69171df9836bad76acab7d"
+    },
+    {
+      "old_path": "data/enrollment/003/face/8d88bb26808841d2ae89d02f2bca99f7.png",
+      "retained_path": "data/enrollment/004/face/8d88bb26808841d2ae89d02f2bca99f7.png",
+      "sha256": "78ac9727de3c8a1cface7bd926da1612a9b35f7ca2b645ea67ec4addfb2111b1"
+    },
+    {
+      "old_path": "data/enrollment/003/face/edacb1d3320b4fe9980f1b84ba6f4236.png",
+      "retained_path": "data/enrollment/004/face/edacb1d3320b4fe9980f1b84ba6f4236.png",
+      "sha256": "36eac228a957115cf2c590e645d3338408a1bbe4bd0959b521e17f997cee8ce2"
+    },
+    {
+      "old_path": "data/enrollment/004/face/1ffb04b1c50441ce9ad07abc793cc391.png",
+      "retained_path": "data/enrollment/002/face/1ffb04b1c50441ce9ad07abc793cc391.png",
+      "sha256": "cfc152561e98ef098acc46a0c80f33852f0b9c5c97a2b32a35bb16ec3ea05c39"
+    },
+    {
+      "old_path": "data/enrollment/004/face/460e3821360e442a8963cc010614f2df.png",
+      "retained_path": "data/enrollment/002/face/460e3821360e442a8963cc010614f2df.png",
+      "sha256": "b80aa8c41745732bc4f078128f8fa500cd916582edd26971235bde3fcd4de60a"
+    },
+    {
+      "old_path": "data/enrollment/004/face/9032d3e47d3c4b75a12e627087b3c534.png",
+      "retained_path": "data/enrollment/002/face/9032d3e47d3c4b75a12e627087b3c534.png",
+      "sha256": "6634b114eee0d340da62b11347c13f97f5cb46ca0d11cf348dc61402b6fca3bf"
+    },
+    {
+      "old_path": "data/enrollment/004/face/ea1de5708c7848c688b160484d92f0b4.png",
+      "retained_path": "data/enrollment/002/face/ea1de5708c7848c688b160484d92f0b4.png",
+      "sha256": "98297070d319b5b6e1323136e322476fd0fa1238aace549db4d6529acc91e9b5"
+    },
+    {
+      "old_path": "data/enrollment/004/face/eba5382d227b4cd9a6e12d600c78068b.png",
+      "retained_path": "data/enrollment/002/face/eba5382d227b4cd9a6e12d600c78068b.png",
+      "sha256": "755af3c58cc2c213123af792a3de0083395070bad86d3ec48d79600fcc544fd0"
+    }
+  ],
+  "additional_archives_confirmed_by_user": "旧人脸编号，按指纹标准一并统一",
+  "additional_unregistered_face_sources": 93,
+  "additional_face_source_manifest": [
+    {
+      "old_path": "data/enrollment/001/face/093094e830cd47e9937cc39c69ebc18a.png",
+      "path": "data/enrollment/003/face/093094e830cd47e9937cc39c69ebc18a.png",
+      "sha256": "ca86126bd100c8ce3a1b024ef8746dca91fee154e34db0b68ee9c37cdebf8595",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/09630cbd345d4438aaed3960d290c844.png",
+      "path": "data/enrollment/003/face/09630cbd345d4438aaed3960d290c844.png",
+      "sha256": "9bdf19865f4739017ddfe6261ed9211a92964daeac99cfc3b01b58ac7ed21096",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/0bc3578ac9904517b71f273bd6b917cd.png",
+      "path": "data/enrollment/003/face/0bc3578ac9904517b71f273bd6b917cd.png",
+      "sha256": "ddd2acef524c8e23729680f56bc84a2dd8eb61e61ecc6351b0994bbb44d1c75d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/0f7223cf7ccb4925bd942700c591989c.png",
+      "path": "data/enrollment/003/face/0f7223cf7ccb4925bd942700c591989c.png",
+      "sha256": "b9c0beaf866edbb50f90fe640b231b6004b9ac5ddaca1b28c7f837e1cab99300",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/1c78f23f78634856a46d5bd5cb972800.png",
+      "path": "data/enrollment/003/face/1c78f23f78634856a46d5bd5cb972800.png",
+      "sha256": "77cd4c319d1fb759d7b923612c61e1b95fc15de9795da5d26e46bb57946d07c5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/278dfbf0ac6e42fdadd7b261629d0f8c.png",
+      "path": "data/enrollment/003/face/278dfbf0ac6e42fdadd7b261629d0f8c.png",
+      "sha256": "a1ce565585597a923a2dbe1efb14bd6dcb528c9cffaefd824c73dd3ada681e74",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/3e7343b3abcd4aedb50e93928be356bd.png",
+      "path": "data/enrollment/003/face/3e7343b3abcd4aedb50e93928be356bd.png",
+      "sha256": "d8d49a9034f97db568b29e8c6bd5e9293fc5a09d90747d9aa8db5b7f82f634a8",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/45ec6e4f7c94489c895409478e5d2edf.png",
+      "path": "data/enrollment/003/face/45ec6e4f7c94489c895409478e5d2edf.png",
+      "sha256": "1acc5eb71eee65c24b2f556d954e22444a1d02ce3fc5808be781dca674af2663",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/5a1f5c3b43ee4d3f9199bc85b5eb3f8b.png",
+      "path": "data/enrollment/003/face/5a1f5c3b43ee4d3f9199bc85b5eb3f8b.png",
+      "sha256": "f7e3615bcd3f5854aa927cc16fdacef8905a239688f503511453a4c384ca0cb5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/638671b690f0405a93d84ab19042fd7b.png",
+      "path": "data/enrollment/003/face/638671b690f0405a93d84ab19042fd7b.png",
+      "sha256": "fcf5028e66594aad749d517ba1d6738f637aa07a6aa47075f3689cf5b541443f",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/71d58831bf2342e182e0874ce966706a.png",
+      "path": "data/enrollment/003/face/71d58831bf2342e182e0874ce966706a.png",
+      "sha256": "2909373bdf7e34ade01ffa14dcd4021876471ddac749f3c9b969a7c5317b3821",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/847fcf88dd2940ea93f8dabcac6444e1.png",
+      "path": "data/enrollment/003/face/847fcf88dd2940ea93f8dabcac6444e1.png",
+      "sha256": "16bf2735dac36f8ff305fef744b2deed6dedf0a851d7afb20cf90baf1983c57f",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/849a564d3fb94b9fac4665f10803cf3d.png",
+      "path": "data/enrollment/003/face/849a564d3fb94b9fac4665f10803cf3d.png",
+      "sha256": "b49f54e2b95e2141ad619d3fcef04aa7b6853f74cb509b1e14d124c2edaa6ff9",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/8dc7628e9dca485787d72f9a373e40e3.png",
+      "path": "data/enrollment/003/face/8dc7628e9dca485787d72f9a373e40e3.png",
+      "sha256": "3686ebebacd9f479002c7be0fa3cdcf8a724a7fa00291becfd66830065122e00",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/ab238903d74949f0aebd5e1823bd4556.png",
+      "path": "data/enrollment/003/face/ab238903d74949f0aebd5e1823bd4556.png",
+      "sha256": "f6372385eebdf669716e7cbd2552073681bca8ef3918563396bd3b936817fad5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/b0e62fee7dd745ada6c6d4658ff88875.png",
+      "path": "data/enrollment/003/face/b0e62fee7dd745ada6c6d4658ff88875.png",
+      "sha256": "2a1b76c5a75a3c5b14b4e3f1bf04d9067d602d9343a14333b2228b3e1d798a0e",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/b20e553552f14ff587791805bdb12725.png",
+      "path": "data/enrollment/003/face/b20e553552f14ff587791805bdb12725.png",
+      "sha256": "7c6f86de2d74aeac2dd97f96ba0b02d9d1745d8aa7cce11771dd74e26685c955",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/be17f19243ee4de8987fcd9010d39606.png",
+      "path": "data/enrollment/003/face/be17f19243ee4de8987fcd9010d39606.png",
+      "sha256": "e957565e75051bcf42bc267e5adfc0393b57266669f6d1abda6430fea5b9b752",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/c5fb7adef43941788b4f59e2f19f8df9.png",
+      "path": "data/enrollment/003/face/c5fb7adef43941788b4f59e2f19f8df9.png",
+      "sha256": "a0ee81eefee22be795ce78bc54e46a72a26c8e619fff5d650f192c54e548b44d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/e21fb51cdd954539a9f49c833210f829.png",
+      "path": "data/enrollment/003/face/e21fb51cdd954539a9f49c833210f829.png",
+      "sha256": "8b47d9b68457ae76c2a784634190df6477a40baf8ca8a83f3f3a47b6bc54f3d7",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/eb37fc95c7914b7d998f6d5695e1e1dc.png",
+      "path": "data/enrollment/003/face/eb37fc95c7914b7d998f6d5695e1e1dc.png",
+      "sha256": "cc1bac1a1f86fdd67e8f396b2f3c66615bf2a38139928c417210d71cbf0f5b90",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/001/face/fcc19b93168e4a5d96b2cd6b2bc284b1.png",
+      "path": "data/enrollment/003/face/fcc19b93168e4a5d96b2cd6b2bc284b1.png",
+      "sha256": "4bef89e8020cb56a1876ed65ad3cd175a994e238b7964f28300f4d0ef480e242",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/0885fdff46174155ac771a0fbe97dfae.png",
+      "path": "data/enrollment/001/face/0885fdff46174155ac771a0fbe97dfae.png",
+      "sha256": "90fc6d866e753ecb94a081808835df1affbd544eaaab8954bc2605cec58f4806",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/0a758143683a490bba5de118c0b3c00e.png",
+      "path": "data/enrollment/001/face/0a758143683a490bba5de118c0b3c00e.png",
+      "sha256": "bda57497f7bad05b2b8e950ae00ca2293dfc60cef1abaf08393bc05bc940c779",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/1b7ceb67f4fb4a88890800f61f45f9a9.png",
+      "path": "data/enrollment/001/face/1b7ceb67f4fb4a88890800f61f45f9a9.png",
+      "sha256": "8809e34e8a558d608fe4822825d5c69de87d721b3e8d5d51ec9b595bb77d64d9",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/4575d202b51e47018ffea78e497433f5.png",
+      "path": "data/enrollment/001/face/4575d202b51e47018ffea78e497433f5.png",
+      "sha256": "1774d0a0ec69db98036ecdbb2fda485d1661f8235aafc0822d76b8b382c2e7fd",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/45d44477907a4684a0c3cb4ac137991a.png",
+      "path": "data/enrollment/001/face/45d44477907a4684a0c3cb4ac137991a.png",
+      "sha256": "49d37d6e510cec352bcbe0433e4b4dad5811282e11dc1a6a48c099403d1363e2",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/5cbfc556fb2947dea733241379dc0240.png",
+      "path": "data/enrollment/001/face/5cbfc556fb2947dea733241379dc0240.png",
+      "sha256": "44bca9e22876691c186908a86e211aa025bd7711abde138229b586ef55529a62",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/635c9496bae74cbca525290a65856e96.png",
+      "path": "data/enrollment/001/face/635c9496bae74cbca525290a65856e96.png",
+      "sha256": "30ea5a42858fcfb0b9cefcdf27c44b990b367f18c564b9752f6b04739ecdb4b1",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/825e659d9c674177ba341a1388e631ca.png",
+      "path": "data/enrollment/001/face/825e659d9c674177ba341a1388e631ca.png",
+      "sha256": "b2bfe1c9aa2d70f4b6838d8ae705acef3fd1f4c4b40b09230cb1839b6cb49e6b",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/8762fdcce2d646d391765f6ceeb6c613.png",
+      "path": "data/enrollment/001/face/8762fdcce2d646d391765f6ceeb6c613.png",
+      "sha256": "1eb39ad327496fb825ee3087c91d42bdea25788c68575e9a42ef71831c3b1359",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/87bac52ec7f5436bb5acbeac8378fb18.png",
+      "path": "data/enrollment/001/face/87bac52ec7f5436bb5acbeac8378fb18.png",
+      "sha256": "ecf015b9fe46313d87a9ccf2a3e98b8ad858001934474d699495ea00b74fa156",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/9e5b1d5ae631461aa4a973e0ee39bbc7.png",
+      "path": "data/enrollment/001/face/9e5b1d5ae631461aa4a973e0ee39bbc7.png",
+      "sha256": "6458b5e28d43c319d643e23527a8be60fd31a63e2f87e83030f484818a9e8fc5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/9ff7d6211c2745fab49f4f6e4419dacc.png",
+      "path": "data/enrollment/001/face/9ff7d6211c2745fab49f4f6e4419dacc.png",
+      "sha256": "b2cd25e6c2f4e4b1d99ed833b87f7042951d6af01c1784cc764051faab7f6b3e",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/a819e439056e442da58ae97984a7715e.png",
+      "path": "data/enrollment/001/face/a819e439056e442da58ae97984a7715e.png",
+      "sha256": "10f6119ab8e5a6987cedffbc7b0411e65487ba1dca4e04a43e4b8e259d90b03e",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/a9ba074f56ee444eb54946f767bb977a.png",
+      "path": "data/enrollment/001/face/a9ba074f56ee444eb54946f767bb977a.png",
+      "sha256": "930b9b04cc36bcc3ce53191cca5311ce6012ae2f9d3ec046b807db642b52d772",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/d1859f22417c4c748a072b1933e2d5d9.png",
+      "path": "data/enrollment/001/face/d1859f22417c4c748a072b1933e2d5d9.png",
+      "sha256": "c512573d3407f0d787caf13a377c43bd4c1f45af0c9d8356dc77aa2e5e0a38cd",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/f215d44e83c3405d94d68e5025dfbea7.png",
+      "path": "data/enrollment/001/face/f215d44e83c3405d94d68e5025dfbea7.png",
+      "sha256": "7ee2001d62a5e9351a26b47d318f254427dbcd968ebe84fd06290934716f1f2e",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/f7e20f1d38d244f1b232ff5dd90c4dcf.png",
+      "path": "data/enrollment/001/face/f7e20f1d38d244f1b232ff5dd90c4dcf.png",
+      "sha256": "e2dce48f6e7aa99172ca1428794dd9dff1da8fab87e1a82b8f9822b131f539f7",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/002/face/f83e404c80b74f0087f7ed812775ef43.png",
+      "path": "data/enrollment/001/face/f83e404c80b74f0087f7ed812775ef43.png",
+      "sha256": "841f9a56fa86f67871d20d69fbb99e81117e570173230c52b982651f02ed7080",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/0377169cfc0f474ea3ae4ab4603c574d.png",
+      "path": "data/enrollment/004/face/0377169cfc0f474ea3ae4ab4603c574d.png",
+      "sha256": "6ef16dee2cf2d15d7313868f40fdf7703a5227a78a618d930a67003ba6ff0a7b",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/0b1ff9779bf045868a4d8d8a643d5bc9.png",
+      "path": "data/enrollment/004/face/0b1ff9779bf045868a4d8d8a643d5bc9.png",
+      "sha256": "b11a5ba07601edad5ba5ac0634480e18f8239c9ff9e3aaaa2c806356dfa5b7d3",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/100d7abb33574922bff953e4812a7cf1.png",
+      "path": "data/enrollment/004/face/100d7abb33574922bff953e4812a7cf1.png",
+      "sha256": "80ea1d1c8cf717ece229da093f7d175172222b042ebc1e44e1b55f24c1114988",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/201fe1905eb34a9bbcfd83c7c1856aff.png",
+      "path": "data/enrollment/004/face/201fe1905eb34a9bbcfd83c7c1856aff.png",
+      "sha256": "ff562e593276af79ae0e1be7b0d6d74fcaa36b07e2b9344b42afdbe51551cecf",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/245e7642c9084ce5b8f348edfaf1c3cc.png",
+      "path": "data/enrollment/004/face/245e7642c9084ce5b8f348edfaf1c3cc.png",
+      "sha256": "bf6821ced9394eadc73a6082c2c81ac591988911015bf736d886921db43160c5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/61fff16983f54bd9a6df688eed7f735a.png",
+      "path": "data/enrollment/004/face/61fff16983f54bd9a6df688eed7f735a.png",
+      "sha256": "2c4ff96c85bb322f39a33cb9a0962fe639e1b88d180199cbe8514576450cc9f9",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/7461a79a174e498291a15f481fa65d2c.png",
+      "path": "data/enrollment/004/face/7461a79a174e498291a15f481fa65d2c.png",
+      "sha256": "0ce3a91ffffabffd085d3e2737e75d3d1af5dca079f844c6441237d923011892",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/7c21c80045a34dc0bcfc08afec52f9e7.png",
+      "path": "data/enrollment/004/face/7c21c80045a34dc0bcfc08afec52f9e7.png",
+      "sha256": "aeb508e9b2e62bd23b5213cc882662c07267e7b2d3a039426b27fc62f89320ec",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/80e4366c4cd84056a6debf3aadfa45e1.png",
+      "path": "data/enrollment/004/face/80e4366c4cd84056a6debf3aadfa45e1.png",
+      "sha256": "91dc9891e8e578a85593ddb75b0d3d94cbde37fbdd36ebb3e1b0f805d2ddb6fa",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/ba734bd8efbf422eaac745d1506c1096.png",
+      "path": "data/enrollment/004/face/ba734bd8efbf422eaac745d1506c1096.png",
+      "sha256": "4649b9d414692d4e66ee30ec0060c1d23b78fb3d34ce421e76a4fd7e373f8ac5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/c2ab441a1325446b95d6ccdaeb0c7a12.png",
+      "path": "data/enrollment/004/face/c2ab441a1325446b95d6ccdaeb0c7a12.png",
+      "sha256": "c5b3ab18b4d89b5d7d2d0a5e46c0d72c9b6dfbc3cc8d5ed64a62cb6475e1c0dc",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/dc9b9b84070b4f17adab2565b57b9dd2.png",
+      "path": "data/enrollment/004/face/dc9b9b84070b4f17adab2565b57b9dd2.png",
+      "sha256": "3f120911152ffe8d7e3b2219d34f907c674272fd32da49cd95d7ee4b0a3ba377",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/df5fab8544fe4b7a908705b50761c3f8.png",
+      "path": "data/enrollment/004/face/df5fab8544fe4b7a908705b50761c3f8.png",
+      "sha256": "d66b9e7e110796d8eed029f1a82dfc312e6d382bee382707a37329faf37062ac",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/e2826e2a779a4e1c80f2470736dfbf6d.png",
+      "path": "data/enrollment/004/face/e2826e2a779a4e1c80f2470736dfbf6d.png",
+      "sha256": "879efcc9a39ca3b8cae6b1787f699c1aea1e14fe8780a48a5ed239db934c2ea2",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/eb40c73bd2904ac789707b22344b9b8f.png",
+      "path": "data/enrollment/004/face/eb40c73bd2904ac789707b22344b9b8f.png",
+      "sha256": "c191756a86b3c59292827c01becfd7fb81e37ad85dbe19cbad0776e5d87beb75",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/003/face/eb56fbea107046b5abe00ad3d3b719b2.png",
+      "path": "data/enrollment/004/face/eb56fbea107046b5abe00ad3d3b719b2.png",
+      "sha256": "ac597cc6cbb692c6e2e62a376bfbd68f04ace7a84e22213657ac1fbd42d936f9",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/03ca28d7537e46b5903aa75b11c049c0.png",
+      "path": "data/enrollment/002/face/03ca28d7537e46b5903aa75b11c049c0.png",
+      "sha256": "17b8ac1d66dc8705d3082fca0c7d6e879fe2c7ff63a893f4e367311a93146580",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/081e9db9b8824034a23e855bd1c2a6b4.png",
+      "path": "data/enrollment/002/face/081e9db9b8824034a23e855bd1c2a6b4.png",
+      "sha256": "ee5be9cff54a653cad10938e6945b3c4a6fcdd4f2bb70a9980b6acb0bac7111d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/189a8c9be6a54f29b3e465d994e74721.png",
+      "path": "data/enrollment/002/face/189a8c9be6a54f29b3e465d994e74721.png",
+      "sha256": "7e91b16234d3d828cdff0b1d9b51bf3be2c87bd43228abe86fd0b1eb1123aeac",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/19f325150aae42a0a59bdb726c577755.png",
+      "path": "data/enrollment/002/face/19f325150aae42a0a59bdb726c577755.png",
+      "sha256": "a1e0518007ba4b93ef0a15eb2ed85550f76eb2c8b99cf1a24cb33f86153b1243",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/1fd11bf7e34341628d8a44b543445001.png",
+      "path": "data/enrollment/002/face/1fd11bf7e34341628d8a44b543445001.png",
+      "sha256": "33865fac4be10f31ecb0218f3bd7f81945b2218655d3c5e7fbf98d82f2af86fa",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/25dbee1d29d642f09d9d6f332c934baf.png",
+      "path": "data/enrollment/002/face/25dbee1d29d642f09d9d6f332c934baf.png",
+      "sha256": "a1fe2d66fa0fbf77e67157cf632ecba64dfd201547f7b53dd6d90611da4f6dc6",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/2ab54fcd2cec4e3fb7ff3f9539df6a9f.png",
+      "path": "data/enrollment/002/face/2ab54fcd2cec4e3fb7ff3f9539df6a9f.png",
+      "sha256": "d7358a381cee8c21e9ced424c79577f2a7533e5c075fcf54b772ef3f97fc9827",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/3a7eac02f1964b8db2d43f5393073d8f.png",
+      "path": "data/enrollment/002/face/3a7eac02f1964b8db2d43f5393073d8f.png",
+      "sha256": "4bcbff62929c8975779204bfb6a37ed59fe8cce72d4c3999a087299a0d47bc5d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/3bf62c7e1789401c9530fe2d9512300b.png",
+      "path": "data/enrollment/002/face/3bf62c7e1789401c9530fe2d9512300b.png",
+      "sha256": "0aa8b9dd55a57d1f18c65ebae862853f79cce87a1832b36b2bebab293dba381a",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/48c59889464b463d8e71cb4b12bbfe01.png",
+      "path": "data/enrollment/002/face/48c59889464b463d8e71cb4b12bbfe01.png",
+      "sha256": "56c5190330067d9884c91bd00f6be52549689c7e9f8c885aecdae6419882ab3e",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/4ed754560a9f405b99d5ea4e2000050c.png",
+      "path": "data/enrollment/002/face/4ed754560a9f405b99d5ea4e2000050c.png",
+      "sha256": "6316a85bcf40ce5db7a1c9531ffb1bfe05064833cc86be59789eab83e61d9b26",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/7c6fa3e5d2bc4f1abb52ec5bc1f103af.png",
+      "path": "data/enrollment/002/face/7c6fa3e5d2bc4f1abb52ec5bc1f103af.png",
+      "sha256": "0fa10ba54e2503bdcc2fa9fb3a0093ba8ef3a973041015bd622b739bdf8ff379",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/89c9f91f0cdd4ed88d59b553978e4b1c.png",
+      "path": "data/enrollment/002/face/89c9f91f0cdd4ed88d59b553978e4b1c.png",
+      "sha256": "c3d75c5534c37e56389aa855cfd6fd96ccec62f0c36090f702a912f2e0f181e5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/8bdb65c4a89c4c38865b3c43f3f69a80.png",
+      "path": "data/enrollment/002/face/8bdb65c4a89c4c38865b3c43f3f69a80.png",
+      "sha256": "a3f147306875c469806bc261b562c6afe72a50144139c651474c58f191c22756",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/a98065dcb422413b93147a0eb9d78333.png",
+      "path": "data/enrollment/002/face/a98065dcb422413b93147a0eb9d78333.png",
+      "sha256": "4f800f1faebee1cbd0e63b1a576781449622928e617c0d3ef4943b85d674dd8d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/a9b50886fe5a4e3999d63850a09eabd0.png",
+      "path": "data/enrollment/002/face/a9b50886fe5a4e3999d63850a09eabd0.png",
+      "sha256": "be294aaa8c3c18010379f03704341f1c1e35e6ca2fbcfede8193af97bda0a3b8",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/b9c4143aee434ca2ad29c9e85f73b8f5.png",
+      "path": "data/enrollment/002/face/b9c4143aee434ca2ad29c9e85f73b8f5.png",
+      "sha256": "a8dc650565d555c1786a921d212762226ca826647845c82bb662ab1f9d6b829a",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/c12664549b9747a2acc6435094f1d89a.png",
+      "path": "data/enrollment/002/face/c12664549b9747a2acc6435094f1d89a.png",
+      "sha256": "bca6835677e00691a5b9203ab791a4fe28710dbc5ff70350d727c05f64f9d3c2",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/ca0cadceb2964dc284f8952c47a52349.png",
+      "path": "data/enrollment/002/face/ca0cadceb2964dc284f8952c47a52349.png",
+      "sha256": "8101a5ca057104a4635b0db0a03ce1d45445f07450619fd4350af84260af394e",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/d28b73bda03b4759af24c7ad276fca41.png",
+      "path": "data/enrollment/002/face/d28b73bda03b4759af24c7ad276fca41.png",
+      "sha256": "913682a039a2f0a7d3dd4fd85cddde6433b7711ddb390d499cf7f98be35de6c1",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/e9d8cd4c5adb48bda0e3f39cf21ce513.png",
+      "path": "data/enrollment/002/face/e9d8cd4c5adb48bda0e3f39cf21ce513.png",
+      "sha256": "572e5dbf27a5b6d60beaf74b367d9bab4440c4f1a05e80a378eb788affbe8f33",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/004/face/eb8809edbbdc4651b45aacb72b2d51aa.png",
+      "path": "data/enrollment/002/face/eb8809edbbdc4651b45aacb72b2d51aa.png",
+      "sha256": "40d6a90c5eacb60acbedad469c7a710db3c7a07bbf3ac755b8ad47a71ee097cf",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/14ba92576485486db01688a7934ba309.png",
+      "path": "data/enrollment/005/face/14ba92576485486db01688a7934ba309.png",
+      "sha256": "2b9b4bc1efd4faea7846469c510f3f86857e58c1d95e688949f2ca266d533c2a",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/1f25ee6b1b354c9c89c66709c474c45c.png",
+      "path": "data/enrollment/005/face/1f25ee6b1b354c9c89c66709c474c45c.png",
+      "sha256": "09cff7eb9743fb5669a3ed882072cf4189336738cae5edb7ea4e044c93b31534",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/4e6677a4f1924f3aacd438aa96d51f44.png",
+      "path": "data/enrollment/005/face/4e6677a4f1924f3aacd438aa96d51f44.png",
+      "sha256": "1bbcf0d63d18e890a7c0d69835fd4b70ada6f807750f46e105953dc2f9b11d0d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/534184e8d41649efbbc0d80fbe76bc83.png",
+      "path": "data/enrollment/005/face/534184e8d41649efbbc0d80fbe76bc83.png",
+      "sha256": "3f75cd9e64ff7c899b430a0c6464363ed6d2edece026bb82243909becd94803f",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/70f689b08b294a3bab38a13f603baf37.png",
+      "path": "data/enrollment/005/face/70f689b08b294a3bab38a13f603baf37.png",
+      "sha256": "4724eb75ab6c371016487d6e477845fe040dc97760c86594058b76df5c5dd985",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/7901043b6f45420784eaf8cbf4c83634.png",
+      "path": "data/enrollment/005/face/7901043b6f45420784eaf8cbf4c83634.png",
+      "sha256": "35949ef70660db0c6750c639b8ef1c18fb5cfecb885e514d075136dc062043e0",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/7e075ad8ce5541538822f60d88a29ac8.png",
+      "path": "data/enrollment/005/face/7e075ad8ce5541538822f60d88a29ac8.png",
+      "sha256": "a1d2b2ca06aa7d79a93e7ef30032d7cc63e60378177f5fc9086de054ae39782d",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/86f517304b974c5eae6feccd4b049ee6.png",
+      "path": "data/enrollment/005/face/86f517304b974c5eae6feccd4b049ee6.png",
+      "sha256": "fc30ef2044bfcbb3a7f7f6e5df2bd1c092a40d66c031f845220b9942923192cf",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/9941aa6d22fb48cd98f9358c9fa0abef.png",
+      "path": "data/enrollment/005/face/9941aa6d22fb48cd98f9358c9fa0abef.png",
+      "sha256": "832c4e7d01f9b6025ade6b134b6757dfe045b657bd2c645492f6a70555f2565a",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/a3c38c59280e4f48acbe7a20cc7a2642.png",
+      "path": "data/enrollment/005/face/a3c38c59280e4f48acbe7a20cc7a2642.png",
+      "sha256": "28120d63ed38e6d20f4f4fd91059ab1032cc54d6da92f9f384533af568e0e798",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/b880655cb883426abe554b5e2cd97a04.png",
+      "path": "data/enrollment/005/face/b880655cb883426abe554b5e2cd97a04.png",
+      "sha256": "2aa9d16a7bfff41b0bf73e7fcc0a7806a611aeb666c7b3f7c455c21cadaaaf9a",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/bb4545cd97814ed798a45cb6374e35d4.png",
+      "path": "data/enrollment/005/face/bb4545cd97814ed798a45cb6374e35d4.png",
+      "sha256": "01cdfb4342a69994e759f8f8f96a21ff3450997f127ac51f0f557bf70e781298",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/e919a2bfcfe54229abd0fe94b1373dc1.png",
+      "path": "data/enrollment/005/face/e919a2bfcfe54229abd0fe94b1373dc1.png",
+      "sha256": "32d9391a28ebbc25b3d93cd52ec5e8e615df26aa8d7c1aacd2fb8b4bddf1daa5",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/eada791db743465b8e038797ae155aff.png",
+      "path": "data/enrollment/005/face/eada791db743465b8e038797ae155aff.png",
+      "sha256": "92015329e81b9d6f780987455f46fa9b6bd56741f75962731eb2f6d53def8d7c",
+      "kind": "additional_unregistered_source"
+    },
+    {
+      "old_path": "data/enrollment/005/face/ec972dc65b07475fb4f37548307772b6.png",
+      "path": "data/enrollment/005/face/ec972dc65b07475fb4f37548307772b6.png",
+      "sha256": "845734ff1e0a6a7f739c4fa867ccf4c33b4a0cf63937a16e7980a25f8dd4d953",
+      "kind": "additional_unregistered_source"
+    }
+  ],
+  "registered_source_files_restored": 0,
+  "all_face_archive_bytes_preserved": true
+}

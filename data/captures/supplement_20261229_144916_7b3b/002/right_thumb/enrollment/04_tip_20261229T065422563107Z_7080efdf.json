@@ -1,0 +1,25 @@
+{
+  "sample_id": "20261229T065422563107Z_7080efdf",
+  "member_id": "002",
+  "name": "杨星晨",
+  "finger": "右手拇指",
+  "purpose": "supplemental_enrollment",
+  "planned_pose": "指腹靠指尖区域",
+  "pose_index": 3,
+  "actual_pose_verified": false,
+  "captured_at_utc": "2026-12-29T06:54:22.563107+00:00",
+  "quality_passed": true,
+  "quality_reasons": [],
+  "quality_metrics": {
+    "foreground_fraction": 0.6435,
+    "foreground_contrast": 234.0,
+    "foreground_laplacian_variance": 14811.31,
+    "foreground_orb_points": 2000,
+    "gate_version": "local-basic-quality-v1"
+  },
+  "raw_pixel_sha256": "ca83845d974b4ba69b6ec795fa44e53058ec29f96480349381b0cd8710f27d6e",
+  "image_path": "data/captures/supplement_20261229_144916_7b3b/002/right_thumb/enrollment/04_tip_20261229T065422563107Z_7080efdf.png",
+  "note": "基础质量筛查通过不保证身份匹配；采集身份及指腹部位由操作者核对。",
+  "batch_id": "supplement_20261229_144916_7b3b",
+  "sha256": "e5aaaa883d55697e0d7c38fe32f138857115eda17d4b5647357ff406071db834"
+}
