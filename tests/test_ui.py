@@ -23,7 +23,7 @@ class UiTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         data = Path(temp.name)
-        self.enterContext(patch.multiple(config, DATA_DIR=data, DB_PATH=data / "members.db"))
+        self.enterContext(patch.multiple(config, PROJECT_ROOT=data, DATA_DIR=data, DB_PATH=data / "members.db"))
         member_store.init_db()
         for mid in ("001", "002"):
             member_store.create_member(mid, "成员" + mid)
@@ -43,6 +43,31 @@ class UiTests(unittest.TestCase):
 
     def html(self):
         return "".join(e.value for e in self.page.get("html"))
+
+    def test_student_profile(self):
+        self.click("成员管理")
+        for field in self.page.text_input:
+            if field.label == "学号":
+                field.input("00081234")
+            elif field.label == "专业":
+                field.input("计算机科学与技术")
+        self.click("保存学籍信息")
+        self.click("身份识别")
+        for inputs in ((0,), (1,), (0, 1)):
+            for index in inputs:
+                self.upload(index)
+            self.click("开始识别")
+            html = self.html()
+            self.assertIn("学号　00081234", html)
+            self.assertIn("专业　计算机科学与技术", html)
+            self.assertNotIn("成员编号", html)
+            self.assertNotIn("（001）", html)
+            self.click("重置")
+        self.query.return_value = result("002")
+        self.upload(0)
+        self.click("开始识别")
+        self.assertIn("学号　未填写", self.html())
+        self.assertNotIn("00081234", self.html())
 
     def test_empty_result_panel(self):
         self.assertIn("识别结果", self.html())
