@@ -273,15 +273,25 @@ def unknown_card():
             '<div><b>匹配失败</b><strong>非组内成员</strong></div></div>')
 
 
+STUDENT_PROFILES = {
+    ("001", "雷铠荣"): ("2412020412", "机器人工程 24-4"),
+    ("002", "杨星晨"): ("2412020414", "机器人工程 24-4"),
+    ("003", "赵亿"): ("2412020416", "机器人工程 24-4"),
+    ("004", "李天硕"): ("2412020316", "机器人工程 24-3"),
+    ("005", "王艺琳"): ("2412020304", "机器人工程 24-3"),
+}
+
+
 def student_info(member):
+    default = STUDENT_PROFILES.get((member["member_id"], member["name"]), ("", ""))
     if not PROFILE_DB.is_file():
-        return "", ""
+        return default
     with closing(sqlite3.connect(PROFILE_DB)) as db:
         info = db.execute(
             "SELECT student_no, major FROM profiles WHERE member_id=? AND created_at=?",
             (member["member_id"], member["created_at"]),
         ).fetchone()
-    return info or ("", "")
+    return info or default
 
 
 def save_student_info(member, student_no, major):
