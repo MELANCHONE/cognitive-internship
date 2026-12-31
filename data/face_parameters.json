@@ -46,11 +46,5 @@
     "f80ec8bf34a3e66444aebc3adf4daf6378afcfa3c8cff859aeb837eb1f47b34b",
     "ff63e0579a399958d7b04539d4b61d203290708089de9031574d444e29d93bca"
   ],
-  "member_id_mapping": {
-    "001": "003",
-    "002": "001",
-    "003": "004",
-    "004": "002",
-    "005": "005"
-  }
+  "member_id_standard": "fingerprint"
 }

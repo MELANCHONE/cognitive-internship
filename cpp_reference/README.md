@@ -6,6 +6,8 @@
 
 请先阅读核心模块。进阶验收脚本是控制流讲义，一些 Python 框架能力用抽象接口表示，不是全部完成的可运行移植。不要把 Python 原有测试结论套用到这些未经测试的 C++ 文件。
 
+编号规则更新（2026-12-30）：正式 Python 已改用 `member_ids.py` 和直接目录编号，取消旧映射。本目录的 `member_mapping.cpp` 及部分验收流程保留为早期教学快照，不接入当前系统，也不能用于重命名当前数据。
+
 ## 1. 从哪里开始读
 
 推荐顺序：
@@ -31,7 +33,7 @@
 | [integration.py](../integration.py) | [integration.hpp](integration.hpp)、[integration.cpp](integration.cpp) | 算法加载边界、调用、返回值校验、登记核对和综合判定 |
 | [image_utils.py](../image_utils.py) | [image_utils.hpp](image_utils.hpp)、[image_utils.cpp](image_utils.cpp) | 图片字节读取、OpenCV 编解码和保存 |
 | [template_utils.py](../template_utils.py) | [template_utils.hpp](template_utils.hpp)、[template_utils.cpp](template_utils.cpp) | 数组 dtype、shape、有限值和归一化校验 |
-| [member_mapping.py](../member_mapping.py) | [member_mapping.hpp](member_mapping.hpp)、[member_mapping.cpp](member_mapping.cpp) | JSON 映射、恒等回退、用户确认及五人一一对应 |
+| [旧版 member_mapping.py](https://github.com/MELANCHONE/cognitive-internship/blob/ee53f3f/member_mapping.py) | [member_mapping.hpp](member_mapping.hpp)、[member_mapping.cpp](member_mapping.cpp) | JSON 映射、恒等回退、用户确认及五人一一对应 |
 | [member_debug.py](../member_debug.py) | [member_debug.hpp](member_debug.hpp)、[member_debug.cpp](member_debug.cpp) | 独立 Qt 教学页，包含成员、模板、检查三个区域 |
 | [scripts/debug_members.py](../scripts/debug_members.py) | [scripts/debug_members.cpp](scripts/debug_members.cpp) | 原 Debug 流程、异常检查、沙盒作用域及参数解析的阅读表示 |
 | [scripts/verify_fingerprint_api.py](../scripts/verify_fingerprint_api.py) | [scripts/verify_fingerprint_api.cpp](scripts/verify_fingerprint_api.cpp) | 批次读取、仅登记 enrollment、独立查询及统计的主要流程 |
@@ -166,7 +168,7 @@ template_utils.cpp 对照原有 NPZ 字段约定：
 
 npz_io 是外部库适配的教学补充，第一次阅读可以先跳过。它只展示本项目使用的普通小端 float32／uint8、C 顺序、扁平具名数组，不是通用 NumPy 格式实现，不加载 Python 对象，也没有做与现有 NPZ 的实际兼容性测试。
 
-member_mapping.cpp 按源文件核对用户确认、一一对应及字符串编号。当前项目确认关系为：人脸原编号 001→003、002→001、003→004、004→002、005→005。代码读取 JSON，不把这份映射强行写死到业务函数里。
+member_mapping.cpp 保留早期 JSON 编号转换的教学示例。当前项目已实际统一目录编号，该示例不再对应正式 Python 运行流程；请勿将旧转换再次应用到现有数据。
 
 ## 7. Qt 教学页与真实界面的区别
 

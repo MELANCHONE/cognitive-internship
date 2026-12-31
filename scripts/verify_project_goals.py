@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from streamlit.testing.v1 import AppTest
 
 import config
-from member_mapping import IDS, face_member_mapping
+from member_ids import IDS
 import member_store
 from scripts import face_experiment
 from scripts.verify_release_v1 import (digest, fingerprint_samples, prepared_snapshot,
@@ -47,7 +47,7 @@ def check_unknown_page(mode, path):
 def verify_goals(report):
     source = config.DATA_DIR.resolve()
     protected = [ROOT / name for name in ("AGENTS.md", "integration.py", "member_store.py", "app.py")]
-    protected.extend(source / name for name in ("members.db", "face_parameters.json", "member_names.json", "member_id_map.json"))
+    protected.extend(source / name for name in ("members.db", "face_parameters.json", "member_names.json"))
     protected.extend((source / "outputs").glob("fingerprint_*.png"))
     before = {path: digest(path) for path in protected}
     for name in ("integration.py", "member_store.py"):
@@ -89,11 +89,10 @@ def verify_goals(report):
     confirmed_ids = {row["member_id"] for row in base["combined"]["evaluation"]["results"] if row["status"] == "matched"}
     report["goals"]["same_person_combined_success_for_all_five"] = confirmed_ids == set(IDS)
 
-    mapping = face_member_mapping()
     samples = fingerprint_samples(source)
     face_tests = list(face_experiment.inputs("test"))
     report["registered_member_gui"] = []
-    with prepared_snapshot(source, mapping):
+    with prepared_snapshot(source):
         # UI展示测试选已核对成功的图，准确率仍由上面的全量查询独立统计。
         known = base["fingerprint"]["evaluation"]["results"]
         for mid in IDS:
@@ -110,7 +109,7 @@ def verify_goals(report):
 
     report["fingerprint_holdout"] = []
     for mid in IDS:
-        with prepared_snapshot(source, mapping):
+        with prepared_snapshot(source):
             held = member_store.list_templates("fingerprint", mid)
             for template in held:
                 assert member_store.delete_template(template["template_id"])
